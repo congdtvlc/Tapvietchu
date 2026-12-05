@@ -20,8 +20,14 @@ Khi phát hành bản mới, hãy đổi `VERSION` trong `sw.js` (ví dụ `tapv
 
 ## Cấu trúc
 ```
-index.html            # toàn bộ app (đã nhúng phông)
+index.html            # giao diện + xử lý (không cần sửa)
+data/thu-vien.js      # ⭐ DỮ LIỆU: chữ cái, vần + từ ghép, bài Câu·Thơ — sửa/bổ sung ở đây
+fonts/                # các phông chữ (HP001, UNI Tập viết, Borel)
 manifest.webmanifest  # thông tin cài đặt PWA
 sw.js                 # service worker: lưu app để dùng offline
 icons/                # biểu tượng app
 ```
+
+## Tự bổ sung dữ liệu
+Mở `data/thu-vien.js` (trên GitHub bấm biểu tượng ✏️ *Edit*), thêm dòng theo mẫu có ghi chú sẵn trong file, rồi *Commit changes*.
+Sau đó đổi `VERSION` trong `sw.js` (vd. `tapviet-v4`) để máy đã cài app nhận bản mới.

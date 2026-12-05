@@ -1,9 +1,12 @@
 /* Service worker – Tập Viết. Đổi VERSION mỗi lần phát hành bản mới. */
-const VERSION = 'tapviet-v2';
+const VERSION = 'tapviet-v3';
 const SHELL = [
   './',
   './index.html',
   './manifest.webmanifest',
+  './data/thu-vien.js',
+  './fonts/hp4.ttf', './fonts/hp4b.ttf', './fonts/hp5.ttf', './fonts/hp5b.ttf',
+  './fonts/Borel-Regular.ttf', './fonts/uni0.ttf', './fonts/uni5.ttf',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/maskable-512.png',
