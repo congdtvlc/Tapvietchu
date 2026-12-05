@@ -9,3 +9,18 @@
 
 ## Dùng thử
 Mở file `index.html` bằng Chrome hoặc Edge, hoặc truy cập trang GitHub Pages của repo.
+
+## Cài như app (PWA)
+Khi mở qua link GitHub Pages (https), app có thể cài lên máy và dùng không cần mạng:
+- **Chrome / Edge (PC, Android):** bấm nút **Cài app** trên thanh tiêu đề, hoặc biểu tượng cài đặt ở thanh địa chỉ.
+- **iPhone / iPad (Safari):** bấm **Chia sẻ** → **Thêm vào MH chính**.
+
+Khi phát hành bản mới, hãy đổi `VERSION` trong `sw.js` (ví dụ `tapviet-v2`) để người dùng nhận thông báo “Đã có phiên bản mới”.
+
+## Cấu trúc
+```
+index.html            # toàn bộ app (đã nhúng phông)
+manifest.webmanifest  # thông tin cài đặt PWA
+sw.js                 # service worker: lưu app để dùng offline
+icons/                # biểu tượng app
+```

@@ -2,7 +2,16 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Tạo bài tập viết chữ mờ / nét đứt trên giấy ô li A4 cho trẻ">
+<meta name="theme-color" content="#6b4fc8">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Tập Viết">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>Tập Viết – Tạo bài luyện chữ nét đứt</title>
 <style>
   :root{
@@ -80,6 +89,10 @@
   .page-tag{position:absolute;left:0;top:-19px;font-size:12px;color:var(--muted)}
   .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#2b2a33;color:#fff;padding:9px 16px;border-radius:8px;font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none}
   .toast.on{opacity:.95}
+  .install{color:var(--accent);border-color:#d8cdf6;background:var(--accent-soft)}
+  .updbar{position:fixed;top:66px;left:50%;transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:12px;background:#2b2a33;color:#fff;padding:8px 8px 8px 16px;border-radius:10px;font-size:13px;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+  .updbar[hidden]{display:none}
+  .updbar button{padding:6px 12px}
   #printArea{display:none}
   @media print{
     @page{size:A4;margin:0}
@@ -91,7 +104,8 @@
   }
   @media (max-width:820px){
     .app{display:flex;flex-direction:column;height:auto;min-height:100vh}
-    header{order:0;padding:10px 14px;position:sticky;top:0;z-index:20}
+    header{order:0;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;position:sticky;top:0;z-index:20}
+    .install{padding:6px 10px}
     header h1 span{display:none}
     .resizer{display:none}
     .stage{order:1;overflow:visible}
@@ -108,13 +122,14 @@
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></symbol><symbol id="i-logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.4 3.6a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></symbol><symbol id="i-printer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8" rx="1"/></symbol><symbol id="i-image" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></symbol><symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></symbol><symbol id="i-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></symbol><symbol id="i-pen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.6 7.6"/><circle cx="11" cy="11" r="2"/></symbol><symbol id="i-type" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/></symbol><symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></symbol><symbol id="i-rows" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M3 12h18" stroke-dasharray="2 2"/><path d="M3 16h18" stroke-dasharray="2 2"/><path d="M3 20h12"/></symbol><symbol id="i-heading" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4v16M18 4v16M6 12h12"/></symbol><symbol id="i-settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></symbol><symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M17 8l-5-5-5 5"/><path d="M12 3v12"/></symbol><symbol id="i-fade" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 10 4l6 16"/><path d="M6.5 14h7" /><path d="M18 8v12" opacity=".35"/><path d="M21 8v12" opacity=".2"/></symbol><symbol id="i-dash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20c2-6 4-14 8-14s4 8 8 14" stroke-dasharray="2.5 2.5"/></symbol><symbol id="i-page1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="3" width="10" height="18" rx="1.5"/></symbol><symbol id="i-page2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="8.5" height="16" rx="1.2"/><rect x="13" y="4" width="8.5" height="16" rx="1.2"/></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></symbol><symbol id="i-install" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 7v7"/><path d="m9 11 3 3 3-3"/></symbol><symbol id="i-logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.4 3.6a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></symbol><symbol id="i-printer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8" rx="1"/></symbol><symbol id="i-image" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></symbol><symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></symbol><symbol id="i-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></symbol><symbol id="i-pen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.6 7.6"/><circle cx="11" cy="11" r="2"/></symbol><symbol id="i-type" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/></symbol><symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></symbol><symbol id="i-rows" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M3 12h18" stroke-dasharray="2 2"/><path d="M3 16h18" stroke-dasharray="2 2"/><path d="M3 20h12"/></symbol><symbol id="i-heading" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4v16M18 4v16M6 12h12"/></symbol><symbol id="i-settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></symbol><symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M17 8l-5-5-5 5"/><path d="M12 3v12"/></symbol><symbol id="i-fade" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 10 4l6 16"/><path d="M6.5 14h7" /><path d="M18 8v12" opacity=".35"/><path d="M21 8v12" opacity=".2"/></symbol><symbol id="i-dash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20c2-6 4-14 8-14s4 8 8 14" stroke-dasharray="2.5 2.5"/></symbol><symbol id="i-page1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="3" width="10" height="18" rx="1.5"/></symbol><symbol id="i-page2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="8.5" height="16" rx="1.2"/><rect x="13" y="4" width="8.5" height="16" rx="1.2"/></symbol></svg>
 <div class="app">
   <header>
     <div class="logo"><svg class="ic"><use href="#i-logo"/></svg></div>
     <h1>Tập Viết <span>· tạo bài luyện chữ</span></h1>
     <div class="sp"></div>
     <span class="pages" id="pageInfo"></span>
+    <button id="btnInstall" class="install" hidden><svg class="ic"><use href="#i-install"/></svg>Cài app</button>
     <div class="actions">
     <button id="btnPrint"><svg class="ic"><use href="#i-printer"/></svg>In</button>
     <button id="btnPng"><svg class="ic"><use href="#i-image"/></svg>PNG</button>
@@ -194,7 +209,7 @@
 
     <section>
       <button id="btnReset" class="small-btn"><svg class="ic"><use href="#i-settings"/></svg>Khôi phục cài đặt mặc định</button>
-      <p class="hint">Nội dung và cài đặt được tự động lưu trên trình duyệt này. Phông tự thêm từ máy cần thêm lại mỗi lần mở.</p>
+      <p class="hint">Nội dung và cài đặt được tự động lưu trên trình duyệt này. Phông thêm từ máy cũng được lưu lại trên thiết bị này.</p>
     </section>
   </aside>
 
@@ -210,6 +225,7 @@
 </div>
 <div id="printArea"></div>
 <div class="toast" id="toast"></div>
+<div class="updbar" id="updBar" hidden><span>Đã có phiên bản mới.</span><button id="btnUpdate" class="primary">Tải lại</button></div>
 
 <script>
 /* ===== Phông nhúng sẵn (base64) ===== */
@@ -776,15 +792,27 @@ async function doPrint(){
 }
 
 /* ===== Thêm phông từ máy ===== */
+/* Lưu phông người dùng vào IndexedDB để lần sau mở app vẫn còn */
+function idb(){ return new Promise((res,rej)=>{ const r=indexedDB.open('tapviet',1); r.onupgradeneeded=()=>r.result.createObjectStore('fonts',{keyPath:'id'}); r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error); }); }
+async function idbPut(rec){ try{ const db=await idb(); await new Promise((res,rej)=>{ const tx=db.transaction('fonts','readwrite'); tx.objectStore('fonts').put(rec); tx.oncomplete=res; tx.onerror=()=>rej(tx.error); }); }catch(e){ console.warn(e); } }
+async function idbAll(){ try{ const db=await idb(); return await new Promise((res,rej)=>{ const r=db.transaction('fonts').objectStore('fonts').getAll(); r.onsuccess=()=>res(r.result||[]); r.onerror=()=>rej(r.error); }); }catch(e){ return []; } }
+async function registerUserFont(id, name, buf){
+  const face = new FontFace('U-'+id, buf);
+  await face.load(); document.fonts.add(face);
+  if(!FONTS.find(f=>f.id===id)) FONTS.push({id, name:name+' (từ máy)', fam:'U-'+id});
+}
+async function loadSavedFonts(){
+  for(const r of await idbAll()){ try{ await registerUserFont(r.id, r.name, r.buf); }catch(e){} }
+}
 async function addUserFonts(files){
   let last=null;
   for(const f of files){
     const name = f.name.replace(/\.(ttf|otf|woff2?)$/i,'');
-    const id = 'u_' + name.replace(/[^\w]+/g,'_') + '_' + Math.random().toString(36).slice(2,6);
+    const id = 'u_' + name.replace(/[^\w]+/g,'_');
     try{
-      const face = new FontFace('U-'+id, await f.arrayBuffer());
-      await face.load(); document.fonts.add(face);
-      FONTS.push({id, name:name+' (từ máy)', fam:'U-'+id}); last=id;
+      const buf = await f.arrayBuffer();
+      await registerUserFont(id, name, buf.slice(0));
+      await idbPut({id, name, buf}); last=id;
     }catch(e){ toast('Không đọc được phông: '+f.name); }
   }
   if(last){ cfg.font = last; fillFontSelect(); schedule(); toast('Đã thêm phông.'); }
@@ -853,10 +881,39 @@ function bindCollapse(){
   });
 }
 
+/* ===== PWA: cài đặt & cập nhật ===== */
+function setupPWA(){
+  const btn = $('btnInstall');
+  const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  let deferred = null;
+  window.addEventListener('beforeinstallprompt', e=>{ e.preventDefault(); deferred=e; btn.hidden=false; });
+  window.addEventListener('appinstalled', ()=>{ btn.hidden=true; deferred=null; toast('Đã cài app Tập Viết.'); });
+  const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
+  if(isIOS && !standalone) btn.hidden=false;
+  btn.addEventListener('click', async ()=>{
+    if(deferred){ deferred.prompt(); await deferred.userChoice; deferred=null; btn.hidden=true; }
+    else if(isIOS) toast('Trên iPhone/iPad: bấm nút Chia sẻ ⎋ rồi chọn “Thêm vào MH chính”.');
+  });
+  if(!('serviceWorker' in navigator) || !(location.protocol==='https:' || ['localhost','127.0.0.1'].includes(location.hostname))) return;
+  let reloading=false;
+  navigator.serviceWorker.addEventListener('controllerchange', ()=>{ if(reloading) return; reloading=true; location.reload(); });
+  navigator.serviceWorker.register('sw.js').then(reg=>{
+    const showUpdate = w => { $('updBar').hidden=false; $('btnUpdate').onclick = ()=> w.postMessage('SKIP_WAITING'); };
+    if(reg.waiting && navigator.serviceWorker.controller) showUpdate(reg.waiting);
+    reg.addEventListener('updatefound', ()=>{
+      const w = reg.installing;
+      w.addEventListener('statechange', ()=>{ if(w.state==='installed' && navigator.serviceWorker.controller) showUpdate(w); });
+    });
+    setInterval(()=>reg.update().catch(()=>{}), 60*60*1000);
+  }).catch(e=>console.warn('SW', e));
+}
+
 (async function init(){
   syncUI(); bind(); bindCollapse(); bindResizer(); applySideW();
   await loadEmbeddedFonts();
+  await loadSavedFonts(); fillFontSelect();
   await document.fonts.ready;
+  setupPWA();
   renderPreview();
 })();
 </script>

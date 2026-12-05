@@ -1,0 +1,52 @@
+/* Service worker – Tập Viết. Đổi VERSION mỗi lần phát hành bản mới. */
+const VERSION = 'tapviet-v1';
+const SHELL = [
+  './',
+  './index.html',
+  './manifest.webmanifest',
+  './icons/icon-192.png',
+  './icons/icon-512.png',
+  './icons/maskable-512.png',
+  './icons/apple-touch-icon.png',
+  './icons/favicon-32.png'
+];
+
+self.addEventListener('install', e => {
+  e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)));
+});
+
+self.addEventListener('activate', e => {
+  e.waitUntil((async () => {
+    for (const k of await caches.keys()) if (k !== VERSION) await caches.delete(k);
+    await self.clients.claim();
+  })());
+});
+
+self.addEventListener('message', e => { if (e.data === 'SKIP_WAITING') self.skipWaiting(); });
+
+self.addEventListener('fetch', e => {
+  const req = e.request;
+  if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
+  // Trang chính: lấy bản mới từ mạng, mất mạng thì dùng bản đã lưu
+  if (req.mode === 'navigate') {
+    e.respondWith((async () => {
+      try {
+        const res = await fetch(req);
+        const c = await caches.open(VERSION); c.put('./index.html', res.clone());
+        return res;
+      } catch {
+        return (await caches.match('./index.html')) || (await caches.match('./'));
+      }
+    })());
+    return;
+  }
+  // Tài nguyên khác: dùng bản đã lưu, đồng thời cập nhật ngầm
+  e.respondWith((async () => {
+    const cached = await caches.match(req);
+    const net = fetch(req).then(async res => {
+      if (res.ok) { const c = await caches.open(VERSION); c.put(req, res.clone()); }
+      return res;
+    }).catch(() => cached);
+    return cached || net;
+  })());
+});
