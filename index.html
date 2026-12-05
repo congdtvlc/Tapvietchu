@@ -89,12 +89,12 @@
   .page-tag{position:absolute;left:0;top:-19px;font-size:12px;color:var(--muted)}
   .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#2b2a33;color:#fff;padding:9px 16px;border-radius:8px;font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none}
   .toast.on{opacity:.95}
-  .kindtabs{position:sticky;top:0;z-index:4;background:var(--panel);display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:10px 0 10px;border-bottom:1px solid var(--line);margin:0 0 2px}
-  .kindtabs button{flex-direction:column;gap:3px;padding:8px 2px;font-size:12px;border-color:transparent;background:#f7f5f1;color:#55525e}
+  .kindtabs{position:sticky;top:0;z-index:4;background:var(--panel);display:grid;grid-template-columns:repeat(5,1fr);gap:3px;padding:10px 0 10px;border-bottom:1px solid var(--line);margin:0 0 2px}
+  .kindtabs button{flex-direction:column;gap:3px;padding:8px 1px;font-size:11.5px;white-space:nowrap;border-color:transparent;background:#f7f5f1;color:#55525e}
   .kindtabs button .ic{width:19px;height:19px}
   .kindtabs button.on{background:var(--accent-soft);color:var(--accent);border-color:#d8cdf6;font-weight:600}
   aside[data-kind] .kx{display:none}
-  aside[data-kind="letter"] .kx.k-letter, aside[data-kind="rhyme"] .kx.k-rhyme, aside[data-kind="text"] .kx.k-text, aside[data-kind="number"] .kx.k-number{display:block}
+  aside[data-kind="stroke"] .kx.k-stroke, aside[data-kind="letter"] .kx.k-letter, aside[data-kind="rhyme"] .kx.k-rhyme, aside[data-kind="text"] .kx.k-text, aside[data-kind="number"] .kx.k-number{display:block}
   .chips{display:flex;flex-wrap:wrap;gap:5px;margin:4px 0 8px}
   .chip{min-width:34px;justify-content:center;padding:5px 8px;font-size:14px;border-radius:7px;background:#fff}
   .chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
@@ -107,6 +107,16 @@
   .install{color:var(--accent);border-color:#d8cdf6;background:var(--accent-soft)}
   .updbar{position:fixed;top:66px;left:50%;transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:12px;background:#2b2a33;color:#fff;padding:8px 8px 8px 16px;border-radius:10px;font-size:13px;box-shadow:0 8px 24px rgba(0,0,0,.2)}
   .updbar[hidden]{display:none}
+  .zoom{position:fixed;inset:0;z-index:60;background:rgba(30,26,45,.45);display:grid;place-items:center;padding:16px}
+  .zoom[hidden]{display:none}
+  .zbox{background:#fff;border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.3);padding:14px;width:min(560px,100%);display:flex;flex-direction:column;gap:10px}
+  .zhead{display:flex;align-items:center;justify-content:space-between;font-size:16px}
+  .zbox canvas{width:100%;aspect-ratio:1/1;border:1px solid var(--line);border-radius:8px;display:block}
+  .zfoot{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}
+  .zsp{flex:1}
+  .zdot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#e03b3b;vertical-align:-1px}
+  .zarr{font-style:normal;color:#1d64c8;font-weight:700}
+  .page-wrap canvas.hot{cursor:zoom-in}
   .updbar button{padding:6px 12px}
   #printArea{display:none}
   @media print{
@@ -138,7 +148,7 @@
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-abc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 19 7 5l4.5 14M4.3 14h5.4"/><circle cx="17.5" cy="15.5" r="3.5"/><path d="M21 12v7"/></symbol><symbol id="i-rhyme" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="8" height="10" rx="2"/><rect x="14" y="7" width="8" height="10" rx="2"/><path d="M10 12h4"/></symbol><symbol id="i-num" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 8 8 5.5V19"/><path d="M12.5 9a3.2 3.2 0 1 1 5.6 2.1L12.5 19H19"/></symbol><symbol id="i-math" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h6M7 4v6M14 7h6M14 15h6M14 19h6M5 15l4 4M9 15l-4 4"/></symbol><symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></symbol><symbol id="i-shuffle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></symbol><symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></symbol><symbol id="i-install" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 7v7"/><path d="m9 11 3 3 3-3"/></symbol><symbol id="i-logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.4 3.6a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></symbol><symbol id="i-printer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8" rx="1"/></symbol><symbol id="i-image" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></symbol><symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></symbol><symbol id="i-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></symbol><symbol id="i-pen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.6 7.6"/><circle cx="11" cy="11" r="2"/></symbol><symbol id="i-type" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/></symbol><symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></symbol><symbol id="i-rows" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M3 12h18" stroke-dasharray="2 2"/><path d="M3 16h18" stroke-dasharray="2 2"/><path d="M3 20h12"/></symbol><symbol id="i-heading" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4v16M18 4v16M6 12h12"/></symbol><symbol id="i-settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></symbol><symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M17 8l-5-5-5 5"/><path d="M12 3v12"/></symbol><symbol id="i-fade" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 10 4l6 16"/><path d="M6.5 14h7" /><path d="M18 8v12" opacity=".35"/><path d="M21 8v12" opacity=".2"/></symbol><symbol id="i-dash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20c2-6 4-14 8-14s4 8 8 14" stroke-dasharray="2.5 2.5"/></symbol><symbol id="i-page1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="3" width="10" height="18" rx="1.5"/></symbol><symbol id="i-page2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="8.5" height="16" rx="1.2"/><rect x="13" y="4" width="8.5" height="16" rx="1.2"/></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-abc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 19 7 5l4.5 14M4.3 14h5.4"/><circle cx="17.5" cy="15.5" r="3.5"/><path d="M21 12v7"/></symbol><symbol id="i-rhyme" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="8" height="10" rx="2"/><rect x="14" y="7" width="8" height="10" rx="2"/><path d="M10 12h4"/></symbol><symbol id="i-num" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 8 8 5.5V19"/><path d="M12.5 9a3.2 3.2 0 1 1 5.6 2.1L12.5 19H19"/></symbol><symbol id="i-math" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h6M7 4v6M14 7h6M14 15h6M14 19h6M5 15l4 4M9 15l-4 4"/></symbol><symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></symbol><symbol id="i-shuffle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></symbol><symbol id="i-strokes" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 9 4"/><path d="M12 6c2-3 6-2 6 2v12"/><path d="M15 15a3 3 0 1 0 6 0"/></symbol><symbol id="i-save" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></symbol><symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></symbol><symbol id="i-install" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 7v7"/><path d="m9 11 3 3 3-3"/></symbol><symbol id="i-logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.4 3.6a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></symbol><symbol id="i-printer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8" rx="1"/></symbol><symbol id="i-image" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></symbol><symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></symbol><symbol id="i-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></symbol><symbol id="i-pen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.6 7.6"/><circle cx="11" cy="11" r="2"/></symbol><symbol id="i-type" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/></symbol><symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></symbol><symbol id="i-rows" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M3 12h18" stroke-dasharray="2 2"/><path d="M3 16h18" stroke-dasharray="2 2"/><path d="M3 20h12"/></symbol><symbol id="i-heading" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4v16M18 4v16M6 12h12"/></symbol><symbol id="i-settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></symbol><symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M17 8l-5-5-5 5"/><path d="M12 3v12"/></symbol><symbol id="i-fade" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 10 4l6 16"/><path d="M6.5 14h7" /><path d="M18 8v12" opacity=".35"/><path d="M21 8v12" opacity=".2"/></symbol><symbol id="i-dash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20c2-6 4-14 8-14s4 8 8 14" stroke-dasharray="2.5 2.5"/></symbol><symbol id="i-page1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="3" width="10" height="18" rx="1.5"/></symbol><symbol id="i-page2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="8.5" height="16" rx="1.2"/><rect x="13" y="4" width="8.5" height="16" rx="1.2"/></symbol></svg>
 <div class="app">
   <header>
     <div class="logo"><svg class="ic"><use href="#i-logo"/></svg></div>
@@ -156,11 +166,19 @@
 
   <aside id="aside">
     <div class="kindtabs" id="kindTabs">
+      <button data-v="stroke"><svg class="ic"><use href="#i-strokes"/></svg><span>Luyện nét</span></button>
       <button data-v="letter"><svg class="ic"><use href="#i-abc"/></svg><span>Chữ cái</span></button>
       <button data-v="rhyme"><svg class="ic"><use href="#i-rhyme"/></svg><span>Vần</span></button>
       <button data-v="text"><svg class="ic"><use href="#i-text"/></svg><span>Câu · Thơ</span></button>
       <button data-v="number"><svg class="ic"><use href="#i-num"/></svg><span>Chữ số</span></button>
     </div>
+
+    <section class="coll kx k-stroke">
+      <h2 tabindex="0" role="button"><svg class="ic"><use href="#i-strokes"/></svg>Chọn nét cơ bản<svg class="ic chev"><use href="#i-chev"/></svg></h2>
+      <div class="chips" id="strokeChips"></div>
+      <div class="quick" id="strokeQuick"></div>
+      <label class="check"><input type="checkbox" data-ck="showName"> Ghi tên nét ở đầu mỗi nhóm dòng</label>
+    </section>
 
     <section class="coll kx k-letter">
       <h2 tabindex="0" role="button"><svg class="ic"><use href="#i-abc"/></svg>Chọn chữ cái<svg class="ic chev"><use href="#i-chev"/></svg></h2>
@@ -209,7 +227,7 @@
       <div class="quick"><button class="small-btn" id="btnNewMath"><svg class="ic"><use href="#i-shuffle"/></svg>Tạo đề khác</button></div>
     </section>
 
-    <section class="coll kx k-letter k-rhyme k-number">
+    <section class="coll kx k-stroke k-letter k-rhyme k-number">
       <h2 tabindex="0" role="button"><svg class="ic"><use href="#i-rows"/></svg>Bố cục ô<svg class="ic chev"><use href="#i-chev"/></svg></h2>
       <div class="row"><label>Số chữ / dòng</label><div class="ctl"><input type="range" data-ck="perRow" min="0" max="16" step="1"></div><span class="val"></span></div>
       <div class="row"><label>Rộng mỗi chữ</label><div class="ctl"><select data-ck="span"><option value="auto">Tự động</option><option value="1">1 ô lớn</option><option value="2">2 ô lớn</option><option value="3">3 ô lớn</option><option value="4">4 ô lớn</option></select></div></div>
@@ -296,8 +314,12 @@
     </section>
 
     <section>
-      <button id="btnReset" class="small-btn"><svg class="ic"><use href="#i-settings"/></svg>Khôi phục cài đặt mặc định</button>
-      <p class="hint">Nội dung và cài đặt được tự động lưu trên trình duyệt này. Phông thêm từ máy cũng được lưu lại trên thiết bị này.</p>
+      <div class="quick">
+        <button id="btnSaveDef" class="small-btn"><svg class="ic"><use href="#i-save"/></svg>Lưu cài đặt làm mặc định</button>
+        <button id="btnReset" class="small-btn"><svg class="ic"><use href="#i-settings"/></svg>Khôi phục cài đặt mặc định</button>
+      </div>
+      <p class="hint" id="defInfo"></p>
+      <p class="hint">Nội dung và cài đặt đang dùng được tự động lưu trên trình duyệt này. “Lưu cài đặt làm mặc định” ghi lại phông, giấy, kiểu tô, bố cục… để nút Khôi phục quay về đúng các cài đặt đó. Phông thêm từ máy cũng được lưu lại trên thiết bị này.</p>
     </section>
   </aside>
 
@@ -313,6 +335,14 @@
 </div>
 <div id="printArea"></div>
 <div class="toast" id="toast"></div>
+<div class="zoom" id="zoom" hidden>
+  <div class="zbox" role="dialog" aria-modal="true">
+    <div class="zhead"><b id="zTitle"></b><button id="zClose" class="small-btn" aria-label="Đóng">✕</button></div>
+    <canvas id="zCanvas"></canvas>
+    <div class="zfoot"><span><i class="zdot"></i> điểm đặt bút</span><span><i class="zarr">→</i> số thứ tự &amp; hướng đi của nét</span>
+      <span class="zsp"></span><button id="zMode" class="small-btn">Xem chữ để tô</button></div>
+  </div>
+</div>
 <div class="updbar" id="updBar" hidden><span>Đã có phiên bản mới.</span><button id="btnUpdate" class="primary">Tải lại</button></div>
 
 <script src="data/thu-vien.js"></script>
@@ -339,17 +369,37 @@ const DEFAULTS = {
   startDot:true, strokeGuide:true, font:'hp4b', autoFit:true, pt:40, spacing:0.4,
   paper:'oli4', li:2.5, rowCells:'2', gridColor:'tim',
   model:true, repeat:2, blankAfter:1, title:'', header:true, view:'1', sideW:360,
-  kind:'letter', marginL:25, duplex:false,
+  kind:'stroke', marginL:25, duplex:false,
   k:{
+    stroke:{sel:['ngang','so','xientrai','xienphai'], showName:true, perRow:0, span:'auto', rowsEach:2, style:'model', empty:1, blank:0},
     letter:{letters:['a','ă','â','b','c'], case:'lower', tones:false, perRow:0, span:'auto', rowsEach:2, style:'model', empty:2, blank:0},
     rhyme:{sel:['ai','an','ang'], group:1, lvV:true, lvT:true, lvW:true, custom:'', perRow:0, span:'auto', rowsEach:1, style:'model', empty:1, blank:1},
     number:{nums:[1,2,3], dots:true, math:true, range:'10', types:['add','sub','cmp'], count:8, mathStyle:'model', answers:false, seed:1,
             perRow:0, span:'auto', rowsEach:2, style:'model', empty:1, blank:0}
   }
 };
-const STORE_KEY = 'tapviet.v1';
+const STORE_KEY = 'tapviet.v1', DEF_KEY = 'tapviet.mydefaults';
 let cfg = {...DEFAULTS};
-try{ const s = JSON.parse(localStorage.getItem(STORE_KEY)||'null'); if(s) cfg = {...DEFAULTS, ...s}; }catch(e){}
+/* Cài đặt mặc định của người dùng (chỉ phần cài đặt, không gồm nội dung) */
+const TOP_CONTENT = ['text','title','titleAuto','kind','sideW','view','sLoai','sChude'];
+const K_CONTENT = ['letters','sel','nums','custom','seed','group'];
+function settingsOnly(c){
+  const o = JSON.parse(JSON.stringify(c));
+  TOP_CONTENT.forEach(k=>delete o[k]);
+  for(const kk in (o.k||{})) K_CONTENT.forEach(k=>delete o.k[kk][k]);
+  return o;
+}
+function mergeCfg(...parts){
+  const out = {}; out.k = {};
+  for(const p of parts){ if(!p) continue;
+    for(const [k,v] of Object.entries(p)) if(k!=='k') out[k]=v;
+    for(const [kk,v] of Object.entries(p.k||{})) out.k[kk] = {...(out.k[kk]||{}), ...v};
+  }
+  return out;
+}
+function myDefaults(){ try{ return JSON.parse(localStorage.getItem(DEF_KEY)||'null'); }catch(e){ return null; } }
+cfg = mergeCfg(DEFAULTS, myDefaults());
+try{ const s = JSON.parse(localStorage.getItem(STORE_KEY)||'null'); if(s) cfg = mergeCfg(cfg, s); }catch(e){}
 cfg.k = Object.fromEntries(Object.entries(DEFAULTS.k).map(([kk,v])=>[kk, {...v, ...((cfg.k||{})[kk]||{})}]));
 if(cfg.mode!=='fade' && cfg.mode!=='dash') cfg.mode='dash';
 
@@ -664,7 +714,8 @@ function computeLayout(){
     baseline: r => gridTop + (topPad + r*rowLi + baseLi)*li};
 
   let rows;
-  if(cfg.kind==='letter') rows = rowsLetter(G);
+  if(cfg.kind==='stroke') rows = rowsStroke(G);
+  else if(cfg.kind==='letter') rows = rowsLetter(G);
   else if(cfg.kind==='rhyme') rows = rowsRhyme(G);
   else if(cfg.kind==='number') rows = rowsNumber(G);
   else rows = rowsText(G);
@@ -723,6 +774,69 @@ function cellRow(text, span, G, o, extra){
 function blanks(n){ return Array.from({length:+n||0}, ()=>({kind:'blank'})); }
 function caseOf(g, c){ const U = g.toLocaleUpperCase('vi'); return c==='upper' ? U : c==='pair' ? U+g : g; }
 function withTones(v){ return ['', '́','̀','̉','̃','̣'].map(m=>(v+m).normalize('NFC')); }
+
+/* ===== Luyện nét: nét cơ bản vẽ bằng đường vector ===== */
+const SK_CACHE = new Map();
+function strokePoints(sk){
+  if(SK_CACHE.has(sk.id)) return SK_CACHE.get(sk.id);
+  const pts=[]; let cx=0, cy=0;
+  for(const c of sk.path){
+    if(c[0]==='M'){ cx=c[1]; cy=c[2]; pts.push([cx,cy]); }
+    else if(c[0]==='L'){ cx=c[1]; cy=c[2]; pts.push([cx,cy]); }
+    else if(c[0]==='C'){ const [ ,x1,y1,x2,y2,x,y]=c;
+      for(let i=1;i<=24;i++){ const t=i/24, u=1-t;
+        pts.push([u*u*u*cx+3*u*u*t*x1+3*u*t*t*x2+t*t*t*x, u*u*u*cy+3*u*u*t*y1+3*u*t*t*y2+t*t*t*y]); }
+      cx=x; cy=y; }
+    else if(c[0]==='E'){ const [ ,ex,ey,rx,ry,a0,a1]=c, n=Math.max(12,Math.round(Math.abs(a1-a0)/6));
+      for(let i=0;i<=n;i++){ const a=(a0+(a1-a0)*i/n)*Math.PI/180; pts.push([ex+rx*Math.cos(a), ey+ry*Math.sin(a)]); }
+      cx=pts[pts.length-1][0]; cy=pts[pts.length-1][1]; }
+  }
+  SK_CACHE.set(sk.id, pts); return pts;
+}
+const strokeById = id => (typeof BASIC_STROKES!=='undefined' ? BASIC_STROKES : []).find(x=>x.id===id);
+function rowsStroke(G){
+  const o = cfg.k.stroke, rows = [];
+  const list = (typeof BASIC_STROKES!=='undefined' ? BASIC_STROKES : []).filter(x=>o.sel.includes(x.id));
+  if(!list.length) return [{kind:'heading', text:'Hãy chọn ít nhất một nét ở thanh bên.'}];
+  for(const sk of list){
+    const span = (o.span && o.span!=='auto') ? +o.span : Math.max(1, Math.ceil((sk.w*G.li + G.li*1.6)/G.cell));
+    if(o.showName) rows.push({kind:'heading', text:sk.ten});
+    for(let r=0;r<o.rowsEach;r++){
+      const row = cellRow('', span, G, o);
+      row.items.forEach(it=>it.sk = sk.id);
+      rows.push(row);
+    }
+    rows.push(...blanks(o.blank));
+  }
+  return rows;
+}
+function drawStrokeItem(ctx, s, it, cx, yMM, L){
+  const sk = strokeById(it.sk); if(!sk) return;
+  const pts = strokePoints(sk), li = L.li, x0 = cx - sk.w*li/2;
+  const P = p => [(x0 + p[0]*li)*s, (yMM - p[1]*li)*s];
+  ctx.save(); ctx.lineCap='round'; ctx.lineJoin='round';
+  ctx.beginPath(); pts.forEach((p,i)=>{ const [x,y]=P(p); i?ctx.lineTo(x,y):ctx.moveTo(x,y); });
+  const a = it.alpha==null ? 1 : it.alpha;
+  if(it.style==='model'){ ctx.strokeStyle = MODEL_COLOR; ctx.lineWidth = Math.max(li*0.17*s, 1); ctx.stroke(); }
+  else if(cfg.mode==='fade' || fontOf(cfg.font).dotted){ ctx.globalAlpha = Math.max(0.05, cfg.fade/100*a); ctx.strokeStyle = cfg.traceColor; ctx.lineWidth = Math.max(li*0.17*s,1); ctx.stroke(); }
+  else { ctx.globalAlpha = Math.max(0.15,a); ctx.strokeStyle = cfg.traceColor; ctx.lineWidth = Math.max(cfg.stroke*s,0.6); ctx.setLineDash([cfg.dash*s, cfg.gap*s]); ctx.stroke(); }
+  ctx.restore();
+  // hướng đi trên nét mẫu: mũi tên nhỏ ở khoảng 40% chiều dài nét
+  if(it.style==='model' && cfg.strokeGuide && pts.length>2){
+    let tot=0; for(let i=1;i<pts.length;i++) tot+=Math.hypot(pts[i][0]-pts[i-1][0], pts[i][1]-pts[i-1][1]);
+    let acc=0, k=1; for(;k<pts.length;k++){ acc+=Math.hypot(pts[k][0]-pts[k-1][0], pts[k][1]-pts[k-1][1]); if(acc>=tot*0.4) break; }
+    k=Math.min(k,pts.length-1);
+    const [ax,ay]=P(pts[k-1]), [bx,by]=P(pts[k]), ang=Math.atan2(by-ay,bx-ax), nx=-Math.sin(ang), ny=Math.cos(ang), off=li*0.55*s, len=li*0.9*s, head=li*0.32*s;
+    const ex=bx+nx*off, ey=by+ny*off, sx0=ex-Math.cos(ang)*len, sy0=ey-Math.sin(ang)*len;
+    ctx.save(); ctx.strokeStyle=ctx.fillStyle='#1d64c8'; ctx.lineWidth=Math.max(0.13*s,li*0.05*s,0.6); ctx.lineCap='round';
+    ctx.beginPath(); ctx.moveTo(sx0,sy0); ctx.lineTo(ex,ey); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(ex,ey); ctx.lineTo(ex-head*Math.cos(ang-0.45), ey-head*Math.sin(ang-0.45)); ctx.lineTo(ex-head*Math.cos(ang+0.45), ey-head*Math.sin(ang+0.45)); ctx.closePath(); ctx.fill(); ctx.restore();
+  }
+  if(cfg.startDot && it.style!=='empty'){
+    const [x,y]=P(pts[0]); ctx.save(); ctx.beginPath(); ctx.arc(x,y,Math.max(0.36*li,0.7)*s,0,Math.PI*2);
+    ctx.fillStyle='#e03b3b'; ctx.fill(); ctx.lineWidth=Math.max(0.15*s,0.5); ctx.strokeStyle='#fff'; ctx.stroke(); ctx.restore();
+  }
+}
 
 function rowsLetter(G){
   const o = cfg.k.letter, rows = [];
@@ -1084,6 +1198,7 @@ function drawCells(ctx, s, row, yMM, L){
       ctx.restore(); continue;
     }
     if(it.style==='empty') continue;
+    if(it.sk){ drawStrokeItem(ctx, s, it, cx, yMM, L); continue; }
     if(it.style==='box'){
       const pad = L.li*0.5, top = yMM - Math.min(L.rowLi-1, 5)*L.li, bot = yMM + L.li*0.6;
       ctx.save(); ctx.strokeStyle='#3a3842'; ctx.lineWidth=Math.max(0.3*s,1);
@@ -1170,6 +1285,68 @@ let timer=null;
 function schedule(){ clearTimeout(timer); timer=setTimeout(()=>{ save(); renderPreview(); }, 120); }
 function save(){ try{ localStorage.setItem(STORE_KEY, JSON.stringify(cfg)); }catch(e){} }
 
+/* ===== Phóng to chữ mẫu khi bấm ===== */
+function hitItem(pageIdx, xMM, yMM){
+  const L = layout; if(!L) return null;
+  if(cfg.duplex && pageIdx%2===1) xMM -= (M.r - L.ml);
+  const rows = L.pages[pageIdx] || [];
+  for(let r=0;r<rows.length;r++){
+    const row = rows[r]; if(row.kind!=='cells') continue;
+    const top = L.gridTop + (L.topPad + r*L.rowLi)*L.li, bot = top + L.rowLi*L.li;
+    if(yMM < top || yMM > bot) continue;
+    for(const it of row.items){
+      if(it.kind==='dots' || ['box','op','comma'].includes(it.style)) continue;
+      const x0 = L.ml + it.col*L.cell;
+      if(xMM >= x0 && xMM <= x0 + it.span*L.cell) return it;
+    }
+  }
+  return null;
+}
+let zItem = null, zTrace = false;
+function openZoom(it){ zItem = it; zTrace = false; $('zoom').hidden = false; drawZoom(); }
+function drawZoom(){
+  const it = zItem, L = layout, c = $('zCanvas');
+  const css = c.clientWidth || 500, dpr = Math.min(window.devicePixelRatio||1, 2.5);
+  c.width = c.height = Math.round(css*dpr);
+  const li = L.li, H = 11;                                   // vùng nhìn cao 11 li: 7.5 li trên chân chữ, 3.5 li dưới
+  const s = c.width / (H*li), base = 7.5*li, W = c.width/s;  // s: px/mm
+  const ctx = c.getContext('2d'); ctx.fillStyle='#fff'; ctx.fillRect(0,0,c.width,c.height);
+  const P = PALETTE[cfg.gridColor] || PALETTE.tim;
+  for(let k=-4;k<=8;k++){ const y=(base - k*li)*s; ctx.strokeStyle = k%L.K===0 ? P.thick : P.thin; ctx.lineWidth = k%L.K===0 ? 2 : 1; line(ctx,0,y,c.width,y); }
+  for(let x=li; x<W; x+=li){ ctx.strokeStyle=P.thin; ctx.lineWidth=1; line(ctx,x*s,0,x*s,c.height); }
+  const style = zTrace ? 'trace' : 'model', cx = W/2;
+  if(it.sk){
+    const sk = strokeById(it.sk); $('zTitle').textContent = sk ? sk.ten : '';
+    drawStrokeItem(ctx, s, {sk:it.sk, style}, cx, base, L);
+  } else {
+    const txt = it.t; $('zTitle').textContent = (/^\d+$/.test(txt) ? 'Số ' : 'Chữ ') + txt;
+    const tw = textWidthMM(txt, L.font.fam, L.fontMM, +cfg.spacing);
+    const x = (cx - tw/2)*s, y = base*s;
+    drawGlyphsRaw(ctx, s, txt, x, y, style, 1, L);
+    if(typeof START_POINTS!=='undefined') drawStartDots(ctx, s, txt, x, y, L, true);
+    if(!zTrace && typeof STROKES!=='undefined') drawStrokeGuide(ctx, s, txt, x, y, L);
+  }
+  $('zMode').textContent = zTrace ? 'Xem chữ mẫu' : 'Xem chữ để tô';
+}
+function bindZoom(){
+  const close = ()=>{ $('zoom').hidden = true; zItem = null; };
+  $('zClose').onclick = close;
+  $('zoom').addEventListener('click', e=>{ if(e.target.id==='zoom') close(); });
+  document.addEventListener('keydown', e=>{ if(e.key==='Escape' && !$('zoom').hidden) close(); });
+  $('zMode').onclick = ()=>{ zTrace = !zTrace; drawZoom(); };
+  const pos = (e, c) => { const r = c.getBoundingClientRect(); return [(e.clientX-r.left)/r.width*PAGE_W, (e.clientY-r.top)/r.height*PAGE_H]; };
+  $('preview').addEventListener('click', e=>{
+    const c = e.target.closest('canvas'); if(!c) return;
+    const idx = [...$('preview').querySelectorAll('canvas')].indexOf(c);
+    const it = hitItem(idx, ...pos(e,c)); if(it) openZoom(it);
+  });
+  $('preview').addEventListener('mousemove', e=>{
+    const c = e.target.closest('canvas'); if(!c) return;
+    const idx = [...$('preview').querySelectorAll('canvas')].indexOf(c);
+    c.classList.toggle('hot', !!hitItem(idx, ...pos(e,c)));
+  });
+}
+
 /* ===== Xuất file ===== */
 const DPI = 300, PX_PER_MM = DPI/25.4;
 function renderHiRes(i){
@@ -1185,7 +1362,7 @@ function download(blob, name){
   setTimeout(()=>URL.revokeObjectURL(a.href), 4000);
 }
 function baseName(){
-  const kindName = {letter:'chu-cai', rhyme:'van', number:'chu-so'}[cfg.kind];
+  const kindName = {stroke:'luyen-net', letter:'chu-cai', rhyme:'van', number:'chu-so'}[cfg.kind];
   const t = (cfg.title.trim() || kindName || cfg.text.trim().split('\n')[0] || 'tap-viet').slice(0,40);
   return 'tap-viet-' + t.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').replace(/[^\w]+/g,'-').replace(/^-|-$/g,'').toLowerCase();
 }
@@ -1319,7 +1496,17 @@ function bind(){
   document.querySelectorAll('#viewSeg button').forEach(b=>b.addEventListener('click', ()=>{ cfg.view=b.dataset.v; updateMode(); schedule(); }));
   $('btnFont').addEventListener('click', ()=>$('fontFile').click());
   $('fontFile').addEventListener('change', e=>{ addUserFonts([...e.target.files]); e.target.value=''; });
-  $('btnReset').addEventListener('click', ()=>{ const keep={text:cfg.text, kind:cfg.kind, k:cfg.k, sideW:cfg.sideW, view:cfg.view}; cfg={...DEFAULTS, ...keep}; syncUI(); applySideW(); schedule(); toast('Đã khôi phục cài đặt (giữ nguyên nội dung).'); });
+  const contentOf = c => { const o = {k:{}}; TOP_CONTENT.forEach(k=>{ if(k in c) o[k]=c[k]; });
+    for(const kk in c.k){ o.k[kk]={}; K_CONTENT.forEach(k=>{ if(k in c.k[kk]) o.k[kk][k]=c.k[kk][k]; }); } return o; };
+  const updDefInfo = () => { const d = myDefaults();
+    $('defInfo').innerHTML = d ? 'Đang dùng <b>mặc định của bạn</b>. <a href="#" id="clearDef">Xoá, dùng lại mặc định gốc</a>' : 'Đang dùng mặc định gốc của app.';
+    const a = $('clearDef'); if(a) a.onclick = e => { e.preventDefault(); try{ localStorage.removeItem(DEF_KEY); }catch(_){}
+      updDefInfo(); toast('Đã xoá mặc định của bạn. Nút Khôi phục sẽ dùng mặc định gốc.'); }; };
+  $('btnSaveDef').addEventListener('click', ()=>{ try{ localStorage.setItem(DEF_KEY, JSON.stringify(settingsOnly(cfg))); }catch(e){}
+    updDefInfo(); toast('Đã lưu cài đặt hiện tại làm mặc định.'); });
+  $('btnReset').addEventListener('click', ()=>{ cfg = mergeCfg(DEFAULTS, myDefaults(), contentOf(cfg)); syncUI(); applySideW(); schedule();
+    toast(myDefaults() ? 'Đã khôi phục mặc định của bạn (giữ nguyên nội dung).' : 'Đã khôi phục mặc định gốc (giữ nguyên nội dung).'); });
+  updDefInfo();
   bindKind();
   $('btnPdf').addEventListener('click', e=>busy(e.currentTarget, exportPDF));
   $('btnPng').addEventListener('click', e=>busy(e.currentTarget, ()=>exportImages('image/png')));
@@ -1336,7 +1523,9 @@ const valFmt = {perRow: v=> +v ? v : 'Tự động', count: v=>v, rowsEach: v=>v
 function chip(label, on, cls){ const b=document.createElement('button'); b.className='chip'+(on?' on':'')+(cls?' '+cls:''); b.textContent=label; return b; }
 function toggleIn(arr, v){ const i=arr.indexOf(v); if(i>=0) arr.splice(i,1); else arr.push(v); }
 function renderChips(){
-  const L = cfg.k.letter, N = cfg.k.number, R = cfg.k.rhyme;
+  const L = cfg.k.letter, N = cfg.k.number, R = cfg.k.rhyme, S = cfg.k.stroke;
+  const sc = $('strokeChips'); sc.innerHTML='';
+  (typeof BASIC_STROKES!=='undefined' ? BASIC_STROKES : []).forEach(x=>{ const b=chip(x.ten.replace(/^Nét /,''), S.sel.includes(x.id), 'wide'); b.title=x.ten; b.onclick=()=>{ toggleIn(S.sel,x.id); S.sel.sort((p,q)=>BASIC_STROKES.findIndex(z=>z.id===p)-BASIC_STROKES.findIndex(z=>z.id===q)); renderChips(); schedule(); }; sc.appendChild(b); });
   const lc = $('letterChips'); lc.innerHTML='';
   LETTERS.forEach(g=>{ const b=chip(caseOf(g, L.case==='upper'?'upper':'lower'), L.letters.includes(g)); b.onclick=()=>{ toggleIn(L.letters,g); renderChips(); schedule(); }; lc.appendChild(b); });
   const nc = $('numChips'); nc.innerHTML='';
@@ -1377,6 +1566,10 @@ function bindKind(){
         const v = el.closest('.row')?.querySelector('.val'); if(v) v.textContent=(valFmt[k]||(x=>x))(ko()[k]); schedule(); });
     }
   });
+  // nút chọn nhanh nét cơ bản
+  const sq = $('strokeQuick'), BS = (typeof BASIC_STROKES!=='undefined' ? BASIC_STROKES : []);
+  [['Tất cả',()=>BS.map(x=>x.id)],['Bỏ chọn',()=>[]], ...[...new Set(BS.map(x=>x.nhom))].map(g=>[g,()=>BS.filter(x=>x.nhom===g).map(x=>x.id)])]
+    .forEach(([label,fn])=>{ const b=document.createElement('button'); b.className='small-btn'; b.textContent=label; b.onclick=()=>{ cfg.k.stroke.sel=fn(); renderChips(); schedule(); }; sq.appendChild(b); });
   // nút chọn nhanh chữ cái
   const q = $('letterQuick'), L = cfg.k;
   const quick = [['Tất cả',()=>LETTERS],['Bỏ chọn',()=>[]],['Nguyên âm',()=>VOWELS],['Phụ âm',()=>LETTERS.filter(x=>!VOWELS.includes(x))],
@@ -1433,7 +1626,7 @@ function bindResizer(){
 /* ===== Thu gọn / mở rộng các mục ===== */
 function bindCollapse(){
   document.querySelectorAll('section.coll').forEach((sec,i)=>{
-    const isContent = sec.querySelector('#letterChips,#rhymeChips,#numChips,#text');
+    const isContent = sec.querySelector('#strokeChips,#letterChips,#rhymeChips,#numChips,#text');
     if(!isContent) sec.classList.add('collapsed');     // mặc định: chỉ mở mục chọn nội dung
     const h = sec.querySelector('h2');
     const tog = ()=>sec.classList.toggle('collapsed');
@@ -1470,7 +1663,7 @@ function setupPWA(){
 }
 
 (async function init(){
-  syncUI(); bind(); syncKind(); bindCollapse(); bindResizer(); applySideW();
+  syncUI(); bind(); syncKind(); bindCollapse(); bindResizer(); applySideW(); bindZoom();
   await loadEmbeddedFonts();
   await loadSavedFonts(); fillFontSelect();
   await document.fonts.ready;

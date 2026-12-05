@@ -380,3 +380,28 @@ const STROKES = {
   x:{w:3.0, m:[['n','1',0.29,1.15],['a',0.77,1.15,0.5,150,-60],['n','2',2.84,1.15],['a',2.24,1.15,0.5,30,240]]},
   y:{w:2.63, m:[['n','1',-0.38,1.47],['l',-0.26,1.09,0.19,1.9],['n','2',0.79,2.33],['l',0.79,1.99,0.79,1.15],['l',0.83,0.32,1.54,0.77],['n','3',2.36,2.41],['l',2.36,1.99,2.36,1.15],['l',1.28,-2.82,1.6,-2.44]]},
 };
+
+/* ---------- 6. NÉT CƠ BẢN (chế độ Luyện nét) ----------
+   Mỗi nét: { id, ten, nhom, w: bề rộng (li), path: [...] }
+   Đơn vị li; x tính từ mép trái, y tính từ dòng kẻ chân chữ (ĐK1 = 0, ĐK3 = 2).
+   Lệnh vẽ (theo đúng thứ tự viết – điểm đầu là điểm đặt bút):
+     ['M', x, y]                       đặt bút
+     ['L', x, y]                       kẻ thẳng tới
+     ['C', x1,y1, x2,y2, x,y]          đường cong (Bézier)
+     ['E', cx,cy, rx,ry, gócĐầu, gócCuối]  cung elip (độ; 0 = phải, 90 = lên; tăng = ngược chiều kim đồng hồ) */
+const BASIC_STROKES = [
+  {id:'ngang',   ten:'Nét ngang',      nhom:'Nét thẳng', w:2,   path:[['M',0,1],['L',2,1]]},
+  {id:'so',      ten:'Nét sổ',         nhom:'Nét thẳng', w:0.6, path:[['M',0.3,2],['L',0.3,0]]},
+  {id:'xientrai',ten:'Nét xiên trái',  nhom:'Nét thẳng', w:1,   path:[['M',0,2],['L',1,0]]},
+  {id:'xienphai',ten:'Nét xiên phải',  nhom:'Nét thẳng', w:1,   path:[['M',1,2],['L',0,0]]},
+  {id:'mocxuoi', ten:'Nét móc xuôi',   nhom:'Nét móc',   w:1.5, path:[['M',0,1.6],['C',0.25,2.05, 1.05,2.2, 1.2,1.55],['L',1.2,0]]},
+  {id:'mocnguoc',ten:'Nét móc ngược',  nhom:'Nét móc',   w:1.5, path:[['M',0.2,2],['L',0.2,0.55],['C',0.2,-0.15, 1.0,-0.15, 1.5,1]]},
+  {id:'mochaidau',ten:'Nét móc hai đầu',nhom:'Nét móc',  w:2.4, path:[['M',0,1.6],['C',0.25,2.05, 1.05,2.2, 1.2,1.55],['L',1.2,0.55],['C',1.2,-0.15, 2.0,-0.15, 2.4,1]]},
+  {id:'conghophai',ten:'Nét cong hở phải',nhom:'Nét cong', w:1.4, path:[['E',0.75,1, 0.75,1, 45,315]]},
+  {id:'conghotrai',ten:'Nét cong hở trái',nhom:'Nét cong', w:1.4, path:[['E',0.65,1, 0.75,1, 135,-135]]},
+  {id:'congkin', ten:'Nét cong kín',   nhom:'Nét cong',  w:1.5, path:[['E',0.75,1, 0.75,1, 60,420]]},
+  {id:'khuyettren',ten:'Nét khuyết trên',nhom:'Nét khuyết', w:1.4, path:[['M',0,1],['C',0.5,2.2, 1.35,3.9, 1.25,4.55],['C',1.15,5.15, 0.45,5.1, 0.5,4.3],['L',0.5,0]]},
+  {id:'khuyetduoi',ten:'Nét khuyết dưới',nhom:'Nét khuyết', w:1.9, path:[['M',0.8,2],['L',0.8,-2.3],['C',0.8,-3.2, 0.05,-3.15, 0.2,-2.4],['C',0.4,-1.5, 1.2,-0.3, 1.9,1]]},
+  {id:'thattren',ten:'Nét thắt trên',  nhom:'Nét thắt',  w:2,   path:[['M',0.1,0],['L',0.75,1.75],['C',0.85,2.15, 0.45,2.25, 0.45,1.95],['C',0.45,1.7, 0.9,1.65, 1.3,1.75],['C',1.7,1.85, 1.95,1.5, 2,1.2]]},
+  {id:'thatgiua',ten:'Nét thắt giữa',  nhom:'Nét thắt',  w:2.2, path:[['E',0.75,1, 0.75,1, 45,300],['C',1.05,0.05, 1.5,0.6, 1.1,0.95],['C',0.85,1.2, 1.45,1.35, 2.2,1.3]]},
+];
