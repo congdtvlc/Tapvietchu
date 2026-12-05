@@ -104,6 +104,7 @@
   .checks{flex-wrap:wrap;gap:12px}
   .checks .check{margin:0}
   textarea.short{min-height:90px;font-size:13.5px}
+  [hidden]{display:none!important}
   .install{color:var(--accent);border-color:#d8cdf6;background:var(--accent-soft)}
   .updbar{position:fixed;top:66px;left:50%;transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:12px;background:#2b2a33;color:#fff;padding:8px 8px 8px 16px;border-radius:10px;font-size:13px;box-shadow:0 8px 24px rgba(0,0,0,.2)}
   .updbar[hidden]{display:none}
@@ -1700,15 +1701,23 @@ function bindCollapse(){
 /* ===== PWA: cài đặt & cập nhật ===== */
 function setupPWA(){
   const btn = $('btnInstall');
-  const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  const FLAG = 'tapviet.installed';
+  const setFlag = v => { try{ v ? localStorage.setItem(FLAG,'1') : localStorage.removeItem(FLAG); }catch(e){} };
+  const flagged = () => { try{ return localStorage.getItem(FLAG)==='1'; }catch(e){ return false; } };
+  const standalone = matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: window-controls-overlay)').matches || navigator.standalone === true;
+  btn.hidden = true;                                   // mặc định ẩn; chỉ hiện khi chắc chắn chưa cài
+  if(standalone){ setFlag(true); }                     // đang chạy trong app đã cài
   let deferred = null;
-  window.addEventListener('beforeinstallprompt', e=>{ e.preventDefault(); deferred=e; btn.hidden=false; });
-  window.addEventListener('appinstalled', ()=>{ btn.hidden=true; deferred=null; toast('Đã cài app Tập Viết.'); });
+  // Chrome/Edge chỉ phát sự kiện này khi app CHƯA được cài
+  window.addEventListener('beforeinstallprompt', e=>{ e.preventDefault(); deferred=e; setFlag(false); if(!standalone) btn.hidden=false; });
+  window.addEventListener('appinstalled', ()=>{ btn.hidden=true; deferred=null; setFlag(true); toast('Đã cài app Tập Viết.'); });
+  matchMedia('(display-mode: standalone)').addEventListener?.('change', ev=>{ if(ev.matches){ btn.hidden=true; setFlag(true); } });
   const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
-  if(isIOS && !standalone) btn.hidden=false;
+  const isSafari = /safari/i.test(navigator.userAgent) && !/crios|fxios|edgios|chrome|android/i.test(navigator.userAgent);
+  if(isIOS && isSafari && !standalone && !flagged()) btn.hidden=false;   // iPhone/iPad: không có sự kiện cài đặt
   btn.addEventListener('click', async ()=>{
-    if(deferred){ deferred.prompt(); await deferred.userChoice; deferred=null; btn.hidden=true; }
-    else if(isIOS) toast('Trên iPhone/iPad: bấm nút Chia sẻ ⎋ rồi chọn “Thêm vào MH chính”.');
+    if(deferred){ deferred.prompt(); const r = await deferred.userChoice; deferred=null; if(r && r.outcome==='accepted'){ btn.hidden=true; setFlag(true); } }
+    else if(isIOS){ toast('Trên iPhone/iPad: bấm nút Chia sẻ ⎋ rồi chọn “Thêm vào MH chính”. Đã cài rồi thì nút này sẽ tự ẩn.'); setFlag(true); setTimeout(()=>{ btn.hidden=true; }, 6000); }
   });
   if(!('serviceWorker' in navigator) || !(location.protocol==='https:' || ['localhost','127.0.0.1'].includes(location.hostname))) return;
   let reloading=false;
