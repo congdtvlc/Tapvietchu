@@ -89,6 +89,21 @@
   .page-tag{position:absolute;left:0;top:-19px;font-size:12px;color:var(--muted)}
   .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#2b2a33;color:#fff;padding:9px 16px;border-radius:8px;font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none}
   .toast.on{opacity:.95}
+  .kindtabs{position:sticky;top:0;z-index:4;background:var(--panel);display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:10px 0 10px;border-bottom:1px solid var(--line);margin:0 0 2px}
+  .kindtabs button{flex-direction:column;gap:3px;padding:8px 2px;font-size:12px;border-color:transparent;background:#f7f5f1;color:#55525e}
+  .kindtabs button .ic{width:19px;height:19px}
+  .kindtabs button.on{background:var(--accent-soft);color:var(--accent);border-color:#d8cdf6;font-weight:600}
+  aside[data-kind] .kx{display:none}
+  aside[data-kind="letter"] .kx.k-letter, aside[data-kind="rhyme"] .kx.k-rhyme, aside[data-kind="text"] .kx.k-text, aside[data-kind="number"] .kx.k-number{display:block}
+  .chips{display:flex;flex-wrap:wrap;gap:5px;margin:4px 0 8px}
+  .chip{min-width:34px;justify-content:center;padding:5px 8px;font-size:14px;border-radius:7px;background:#fff}
+  .chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+  .chip.wide{min-width:auto;font-size:13px}
+  .quick{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}
+  .quick .small-btn{padding:4px 9px;font-size:12px}
+  .checks{flex-wrap:wrap;gap:12px}
+  .checks .check{margin:0}
+  textarea.short{min-height:90px;font-size:13.5px}
   .install{color:var(--accent);border-color:#d8cdf6;background:var(--accent-soft)}
   .updbar{position:fixed;top:66px;left:50%;transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:12px;background:#2b2a33;color:#fff;padding:8px 8px 8px 16px;border-radius:10px;font-size:13px;box-shadow:0 8px 24px rgba(0,0,0,.2)}
   .updbar[hidden]{display:none}
@@ -106,6 +121,7 @@
     .app{display:flex;flex-direction:column;height:auto;min-height:100vh}
     header{order:0;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;position:sticky;top:0;z-index:20}
     .install{padding:6px 10px}
+    .kindtabs{position:static}
     header h1 span{display:none}
     .resizer{display:none}
     .stage{order:1;overflow:visible}
@@ -122,7 +138,7 @@
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></symbol><symbol id="i-install" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 7v7"/><path d="m9 11 3 3 3-3"/></symbol><symbol id="i-logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.4 3.6a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></symbol><symbol id="i-printer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8" rx="1"/></symbol><symbol id="i-image" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></symbol><symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></symbol><symbol id="i-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></symbol><symbol id="i-pen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.6 7.6"/><circle cx="11" cy="11" r="2"/></symbol><symbol id="i-type" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/></symbol><symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></symbol><symbol id="i-rows" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M3 12h18" stroke-dasharray="2 2"/><path d="M3 16h18" stroke-dasharray="2 2"/><path d="M3 20h12"/></symbol><symbol id="i-heading" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4v16M18 4v16M6 12h12"/></symbol><symbol id="i-settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></symbol><symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M17 8l-5-5-5 5"/><path d="M12 3v12"/></symbol><symbol id="i-fade" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 10 4l6 16"/><path d="M6.5 14h7" /><path d="M18 8v12" opacity=".35"/><path d="M21 8v12" opacity=".2"/></symbol><symbol id="i-dash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20c2-6 4-14 8-14s4 8 8 14" stroke-dasharray="2.5 2.5"/></symbol><symbol id="i-page1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="3" width="10" height="18" rx="1.5"/></symbol><symbol id="i-page2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="8.5" height="16" rx="1.2"/><rect x="13" y="4" width="8.5" height="16" rx="1.2"/></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-abc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 19 7 5l4.5 14M4.3 14h5.4"/><circle cx="17.5" cy="15.5" r="3.5"/><path d="M21 12v7"/></symbol><symbol id="i-rhyme" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="8" height="10" rx="2"/><rect x="14" y="7" width="8" height="10" rx="2"/><path d="M10 12h4"/></symbol><symbol id="i-num" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 8 8 5.5V19"/><path d="M12.5 9a3.2 3.2 0 1 1 5.6 2.1L12.5 19H19"/></symbol><symbol id="i-math" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h6M7 4v6M14 7h6M14 15h6M14 19h6M5 15l4 4M9 15l-4 4"/></symbol><symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></symbol><symbol id="i-shuffle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></symbol><symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></symbol><symbol id="i-install" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 7v7"/><path d="m9 11 3 3 3-3"/></symbol><symbol id="i-logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.4 3.6a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></symbol><symbol id="i-printer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8" rx="1"/></symbol><symbol id="i-image" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></symbol><symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></symbol><symbol id="i-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></symbol><symbol id="i-pen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.6 7.6"/><circle cx="11" cy="11" r="2"/></symbol><symbol id="i-type" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/></symbol><symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></symbol><symbol id="i-rows" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M3 12h18" stroke-dasharray="2 2"/><path d="M3 16h18" stroke-dasharray="2 2"/><path d="M3 20h12"/></symbol><symbol id="i-heading" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4v16M18 4v16M6 12h12"/></symbol><symbol id="i-settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></symbol><symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M17 8l-5-5-5 5"/><path d="M12 3v12"/></symbol><symbol id="i-fade" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 10 4l6 16"/><path d="M6.5 14h7" /><path d="M18 8v12" opacity=".35"/><path d="M21 8v12" opacity=".2"/></symbol><symbol id="i-dash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20c2-6 4-14 8-14s4 8 8 14" stroke-dasharray="2.5 2.5"/></symbol><symbol id="i-page1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="3" width="10" height="18" rx="1.5"/></symbol><symbol id="i-page2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="8.5" height="16" rx="1.2"/><rect x="13" y="4" width="8.5" height="16" rx="1.2"/></symbol></svg>
 <div class="app">
   <header>
     <div class="logo"><svg class="ic"><use href="#i-logo"/></svg></div>
@@ -138,9 +154,74 @@
     </div>
   </header>
 
-  <aside>
-    <section class="coll">
+  <aside id="aside">
+    <div class="kindtabs" id="kindTabs">
+      <button data-v="letter"><svg class="ic"><use href="#i-abc"/></svg><span>Chữ cái</span></button>
+      <button data-v="rhyme"><svg class="ic"><use href="#i-rhyme"/></svg><span>Vần</span></button>
+      <button data-v="text"><svg class="ic"><use href="#i-text"/></svg><span>Câu · Thơ</span></button>
+      <button data-v="number"><svg class="ic"><use href="#i-num"/></svg><span>Chữ số</span></button>
+    </div>
+
+    <section class="coll kx k-letter">
+      <h2 tabindex="0" role="button"><svg class="ic"><use href="#i-abc"/></svg>Chọn chữ cái<svg class="ic chev"><use href="#i-chev"/></svg></h2>
+      <div class="chips" id="letterChips"></div>
+      <div class="quick" id="letterQuick"></div>
+      <div class="row"><label>Kiểu chữ</label><div class="ctl"><div class="seg" data-ck="case">
+        <button data-v="lower">thường</button><button data-v="upper">HOA</button><button data-v="pair">Hoa-thường</button></div></div></div>
+      <label class="check"><input type="checkbox" data-ck="tones"> Thêm dòng nguyên âm có dấu thanh (a á à ả ã ạ)</label>
+    </section>
+
+    <section class="coll kx k-rhyme">
+      <h2 tabindex="0" role="button"><svg class="ic"><use href="#i-rhyme"/></svg>Chọn vần<svg class="ic chev"><use href="#i-chev"/></svg></h2>
+      <div class="row"><label>Nhóm vần</label><div class="ctl"><select id="rhymeGroup"></select></div></div>
+      <div class="chips" id="rhymeChips"></div>
+      <div class="quick"><button class="small-btn" id="rhymeAll">Chọn cả nhóm</button><button class="small-btn" id="rhymeNone">Bỏ chọn tất cả</button></div>
+      <p class="hint" id="rhymeSelInfo"></p>
+      <div class="row"><label>Luyện</label><div class="ctl checks">
+        <label class="check"><input type="checkbox" data-ck="lvV"> Vần</label>
+        <label class="check"><input type="checkbox" data-ck="lvT"> Tiếng</label>
+        <label class="check"><input type="checkbox" data-ck="lvW"> Từ</label></div></div>
+    </section>
+
+    <section class="coll kx k-rhyme">
+      <h2 tabindex="0" role="button"><svg class="ic"><use href="#i-book"/></svg>Từ ghép vần (tự nhập)<svg class="ic chev"><use href="#i-chev"/></svg></h2>
+      <textarea id="rhymeCustom" class="short" spellcheck="false" placeholder="an: bàn, lan | cái bàn, hoa lan"></textarea>
+      <div class="quick"><button class="small-btn" id="rhymeFill">Chép bộ từ của các vần đã chọn vào đây</button></div>
+      <p class="hint">Mỗi dòng theo mẫu <b>vần: tiếng, tiếng | từ, từ</b>. Dòng ở đây sẽ <b>thay</b> bộ từ soạn sẵn của vần đó. Mọi vần gõ ở đây đều được đưa vào bài, kể cả vần chưa có trong thư viện.</p>
+    </section>
+
+    <section class="coll kx k-number">
+      <h2 tabindex="0" role="button"><svg class="ic"><use href="#i-num"/></svg>Chọn số<svg class="ic chev"><use href="#i-chev"/></svg></h2>
+      <div class="chips" id="numChips"></div>
+      <div class="quick"><button class="small-btn" data-nq="0-9">0 – 9</button><button class="small-btn" data-nq="1-5">1 – 5</button><button class="small-btn" data-nq="6-10">6 – 10</button><button class="small-btn" data-nq="11-20">11 – 20</button><button class="small-btn" data-nq="none">Bỏ chọn</button></div>
+      <label class="check"><input type="checkbox" data-ck="dots"> Vòng tròn đếm cạnh số (để trẻ đếm, tô màu)</label>
+    </section>
+
+    <section class="coll kx k-number">
+      <h2 tabindex="0" role="button"><svg class="ic"><use href="#i-math"/></svg>Bài toán<svg class="ic chev"><use href="#i-chev"/></svg></h2>
+      <label class="check"><input type="checkbox" data-ck="math"> Thêm bài toán với các số vừa tô</label>
+      <div class="row"><label>Phạm vi</label><div class="ctl"><select data-ck="range">
+        <option value="5">Trong phạm vi 5</option><option value="10">Trong phạm vi 10</option><option value="20">Trong phạm vi 20</option><option value="100">Trong phạm vi 100</option><option value="1000">Trong phạm vi 1000</option></select></div></div>
+      <div class="chips" id="mathTypes"></div>
+      <div class="row"><label>Số bài</label><div class="ctl"><input type="range" data-ck="count" min="2" max="40" step="1"></div><span class="val"></span></div>
+      <div class="row"><label>Số trong bài</label><div class="ctl"><div class="seg" data-ck="mathStyle"><button data-v="model">In đậm</button><button data-v="trace">Để tô</button></div></div></div>
+      <label class="check"><input type="checkbox" data-ck="answers"> Thêm trang đáp án cho phụ huynh</label>
+      <div class="quick"><button class="small-btn" id="btnNewMath"><svg class="ic"><use href="#i-shuffle"/></svg>Tạo đề khác</button></div>
+    </section>
+
+    <section class="coll kx k-letter k-rhyme k-number">
+      <h2 tabindex="0" role="button"><svg class="ic"><use href="#i-rows"/></svg>Bố cục ô<svg class="ic chev"><use href="#i-chev"/></svg></h2>
+      <div class="row"><label>Số chữ / dòng</label><div class="ctl"><input type="range" data-ck="perRow" min="0" max="16" step="1"></div><span class="val"></span></div>
+      <div class="row"><label>Rộng mỗi chữ</label><div class="ctl"><select data-ck="span"><option value="auto">Tự động</option><option value="1">1 ô lớn</option><option value="2">2 ô lớn</option><option value="3">3 ô lớn</option><option value="4">4 ô lớn</option></select></div></div>
+      <div class="row"><label>Số dòng mỗi chữ</label><div class="ctl"><input type="range" data-ck="rowsEach" min="1" max="10" step="1"></div><span class="val"></span></div>
+      <div class="row"><label>Cách tô</label><div class="ctl"><div class="seg" data-ck="style"><button data-v="model">Mẫu đầu dòng</button><button data-v="fade">Mờ dần</button><button data-v="all">Tô cả dòng</button></div></div></div>
+      <div class="row"><label>Ô trống cuối</label><div class="ctl"><input type="range" data-ck="empty" min="0" max="8" step="1"></div><span class="val"></span></div>
+      <div class="row"><label>Dòng trống sau</label><div class="ctl"><input type="range" data-ck="blank" min="0" max="4" step="1"></div><span class="val"></span></div>
+    </section>
+
+    <section class="coll kx k-text">
       <h2 tabindex="0" role="button"><svg class="ic"><use href="#i-text"/></svg>Nội dung<svg class="ic chev"><use href="#i-chev"/></svg></h2>
+      <div class="row"><label>Bài mẫu</label><div class="ctl"><select id="sample"><option value="">— Chọn bài có sẵn —</option></select></div></div>
       <textarea id="text" spellcheck="false"></textarea>
       <p class="hint">Mỗi dòng gõ ở đây là một dòng luyện. Dòng quá dài sẽ tự xuống dòng. Để trống một dòng nếu muốn chèn một dòng kẻ trống.</p>
     </section>
@@ -192,9 +273,11 @@
         <option value="xanh">Xanh dương</option>
         <option value="xam">Xám</option>
       </select></div></div>
+      <div class="row"><label>Lề trái (gáy)</label><div class="ctl"><input type="range" id="marginL" min="12" max="35" step="1"></div><span class="val" id="marginLV"></span></div>
+      <label class="check"><input type="checkbox" id="duplex"> In 2 mặt (trang chẵn đổi lề gáy sang phải)</label>
     </section>
 
-    <section class="coll">
+    <section class="coll kx k-text">
       <h2 tabindex="0" role="button"><svg class="ic"><use href="#i-rows"/></svg>Bố cục luyện viết<svg class="ic chev"><use href="#i-chev"/></svg></h2>
       <label class="check"><input type="checkbox" id="model"> Dòng mẫu chữ đậm ở đầu mỗi câu</label>
       <div class="row"><label>Số dòng tô</label><div class="ctl"><input type="range" id="repeat" min="0" max="10" step="1"></div><span class="val" id="repeatV"></span></div>
@@ -251,22 +334,198 @@ const DEFAULTS = {
   text: DEFAULT_TEXT, mode:'fade', fade:28, stroke:0.35, dash:1.2, gap:0.9, traceColor:'#555555',
   font:'hp4b', autoFit:true, pt:40, spacing:0.4,
   paper:'oli4', li:2.5, rowCells:'2', gridColor:'tim',
-  model:true, repeat:2, blankAfter:1, title:'', header:true, view:'1', sideW:360
+  model:true, repeat:2, blankAfter:1, title:'', header:true, view:'1', sideW:360,
+  kind:'letter', marginL:25, duplex:false,
+  k:{
+    letter:{letters:['a','ă','â','b','c'], case:'lower', tones:false, perRow:0, span:'auto', rowsEach:2, style:'model', empty:2, blank:0},
+    rhyme:{sel:['ai','an','ang'], group:1, lvV:true, lvT:true, lvW:true, custom:'', perRow:0, span:'auto', rowsEach:1, style:'model', empty:1, blank:1},
+    number:{nums:[1,2,3], dots:true, math:true, range:'10', types:['add','sub','cmp'], count:8, mathStyle:'model', answers:false, seed:1,
+            perRow:0, span:'auto', rowsEach:2, style:'model', empty:1, blank:0}
+  }
 };
 const STORE_KEY = 'tapviet.v1';
 let cfg = {...DEFAULTS};
 try{ const s = JSON.parse(localStorage.getItem(STORE_KEY)||'null'); if(s) cfg = {...DEFAULTS, ...s}; }catch(e){}
+cfg.k = Object.fromEntries(Object.entries(DEFAULTS.k).map(([kk,v])=>[kk, {...v, ...((cfg.k||{})[kk]||{})}]));
 if(cfg.mode!=='fade' && cfg.mode!=='dash') cfg.mode='dash';
 
 const $ = id => document.getElementById(id);
 const PAGE_W = 210, PAGE_H = 297;
-const M = {l:18, r:12, t:12, b:12};
+const M = {l:25, r:12, t:12, b:12};
 const PALETTE = {
   tim:  {thin:'#ddd2f0', thick:'#a993d8', margin:'#f0a3ad', guide:'#b9a8e2'},
   xanh: {thin:'#d3e5f4', thick:'#86b6de', margin:'#f0a3ad', guide:'#9cc2e3'},
   xam:  {thin:'#e4e4e4', thick:'#b3b3b3', margin:'#cfcfcf', guide:'#bdbdbd'},
 };
 const MODEL_COLOR = '#222222';
+
+/* ===== Dữ liệu soạn sẵn ===== */
+const LETTERS = ['a','ă','â','b','c','d','đ','e','ê','g','h','i','k','l','m','n','o','ô','ơ','p','q','r','s','t','u','ư','v','x','y'];
+const VOWELS = ['a','ă','â','e','ê','i','o','ô','ơ','u','ư','y'];
+const LETTER_GROUPS = [
+  {name:'Nét móc', items:['i','t','u','ư','p','n','m']},
+  {name:'Nét cong', items:['c','o','ô','ơ','a','ă','â','d','đ','q','x']},
+  {name:'Nét khuyết', items:['e','ê','b','h','k','l','g','y']},
+  {name:'Còn lại', items:['r','s','v']},
+];
+/* Mỗi dòng: vần: tiếng, tiếng | từ, từ   (bản soạn sẵn – cần phụ huynh/giáo viên duyệt) */
+const RHYME_GROUPS = [
+ {name:'Âm ghép', data:`ch: chó, chè, chợ | con chó, đi chợ
+nh: nhà, nho, nhím | ngôi nhà, quả nho
+th: thỏ, thư, thơ | con thỏ, lá thư
+ph: phố, phở, pha | phố cổ, bát phở
+kh: khế, khỉ, kho | quả khế, con khỉ
+gh: ghế, ghi, ghẹ | cái ghế, con ghẹ
+ngh: nghé, nghỉ, nghe | con nghé, nghỉ ngơi
+tr: tre, trà, trê | cây tre, cá trê
+gi: giỏ, giá, giò | cái giỏ, giá đỗ
+qu: quả, quê, quạ | quả na, con quạ
+ng: ngô, ngựa, ngủ | bắp ngô, con ngựa`},
+ {name:'Vần ai, oi, ao…', data:`ai: tai, gái, chai | con nai, quả vải
+oi: còi, voi, nói | con voi, cái còi
+ôi: tôi, đôi, gối | cái gối, thổi còi
+ơi: bơi, chơi, mời | đi bơi, đồ chơi
+ui: núi, túi, vui | ngọn núi, cái túi
+ưi: gửi, ngửi, cửi | gửi thư, ngửi hoa
+ay: tay, máy, bay | bàn tay, máy bay
+ây: mây, cây, dây | đám mây, cây cối
+ao: sao, cáo, bão | ngôi sao, con cáo
+eo: mèo, kéo, kẹo | con mèo, cái kéo
+au: rau, cau, cháu | rau cải, quả cau
+âu: cầu, trâu, sâu | con trâu, cây cầu
+iu: rìu, địu, níu | cái rìu, líu lo
+êu: kêu, phễu, sếu | cái phễu, con sếu
+ưu: cừu, lựu, bưu | con cừu, quả lựu`},
+ {name:'Vần am, an…', data:`am: cam, tám, lam | quả cam, số tám
+ăm: tằm, chăm, năm | con tằm, chăm chỉ
+âm: nấm, sâm, tấm | cây nấm, tấm thảm
+om: đóm, chòm, khóm | đom đóm, chòm râu
+ôm: tôm, cốm, hôm | con tôm, hạt cốm
+ơm: cơm, rơm, thơm | bát cơm, đống rơm
+em: em, tem, kem | que kem, con tem
+êm: đêm, nệm, mềm | ban đêm, cái nệm
+im: chim, kim, tím | con chim, màu tím
+um: chùm, tùm, mũm | chùm nho, um tùm
+an: bàn, lan, ngan | cái bàn, hoa lan
+ăn: khăn, chăn, ngắn | khăn mặt, cái chăn
+ân: cân, sân, chân | cái cân, sân chơi
+on: con, non, ngon | con ong, núi non
+ôn: chồn, thôn, bốn | con chồn, số bốn
+ơn: lợn, sơn, đơn | con lợn, cảm ơn
+en: sen, đèn, khen | hoa sen, đèn pin
+ên: nến, tên, sên | ngọn nến, con sên
+in: pin, xin, chín | đèn pin, số chín
+un: giun, bún, phun | con giun, bún chả`},
+ {name:'Vần ang, anh…', data:`ang: bàng, càng, trang | cây bàng, trang sách
+ăng: trăng, măng, răng | ánh trăng, cái răng
+âng: tầng, nâng, vâng | nhà tầng, vâng lời
+ong: ong, bóng, võng | con ong, quả bóng
+ông: sông, công, trống | dòng sông, cái trống
+ung: thùng, cung, sung | quả sung, cái thùng
+ưng: gừng, trứng, lưng | củ gừng, quả trứng
+anh: chanh, xanh, tranh | quả chanh, màu xanh
+ênh: kênh, bênh, lênh | con kênh, bập bênh
+inh: kính, xinh, bình | cái kính, bình hoa`},
+ {name:'Vần ap, at, ac…', data:`ap: tháp, đạp, sạp | xe đạp, ngọn tháp
+ăp: cặp, bắp, sắp | cái cặp, bắp ngô
+âp: tập, nấp, mập | học tập, ẩn nấp
+op: cọp, họp, chóp | con cọp, cuộc họp
+ôp: hộp, gộp, lốp | cái hộp, lốp xe
+ơp: lớp, chớp, đớp | lớp học, tia chớp
+ep: dép, kẹp, đẹp | đôi dép, cái kẹp
+êp: bếp, xếp, nếp | nhà bếp, gạo nếp
+ip: kịp, nhịp, bíp | đuổi kịp, nhịp nhàng
+up: búp, chụp, núp | búp bê, chụp ảnh
+at: hát, cát, mát | bãi cát, ca hát
+ăt: mắt, bắt, cắt | đôi mắt, cắt tóc
+ât: đất, mật, vật | mặt đất, con vật
+ot: hót, ngọt, rót | chim hót, ngọt ngào
+ôt: rốt, cột, một | cà rốt, số một
+ơt: ớt, vợt, thớt | quả ớt, cái vợt
+et: vẹt, két, tét | con vẹt, bánh tét
+êt: tết, dệt, rết | ngày Tết, dệt vải
+it: vịt, mít, thịt | con vịt, quả mít
+ut: bút, phút, sút | cái bút, bút chì
+ưt: mứt, đứt, nứt | mứt Tết, đứt dây
+ac: bác, nhạc, hạc | bác sĩ, âm nhạc
+ăc: mắc, sắc, lắc | mắc áo, màu sắc
+âc: gấc, bậc, nhấc | quả gấc, bậc thang
+oc: sóc, cóc, học | con sóc, đi học
+ôc: ốc, cốc, gốc | con ốc, cái cốc
+uc: cúc, xúc, trúc | hoa cúc, cây trúc
+ưc: mực, sức, nực | con mực, sức khỏe
+ach: sách, vách, khách | quyển sách, nhà khách
+êch: ếch, chếch, lệch | con ếch, chênh chếch
+ich: lịch, xích, thích | tờ lịch, chích chòe`},
+ {name:'Vần ia, iê, uô, ươ', data:`ia: mía, bìa, chia | cây mía, tờ bìa
+ua: cua, rùa, mua | con cua, con rùa
+ưa: dưa, cưa, mưa | quả dưa, trời mưa
+iêm: diêm, liềm, kiếm | que diêm, cái liềm
+yêm: yếm | cái yếm
+iên: tiên, biển, điện | bờ biển, cô tiên
+yên: yên, yến | yên xe, chim yến
+iêt: viết, biết, tiết | tập viết, chữ viết
+iêu: diều, chiếu, tiêu | cánh diều, cái chiếu
+yêu: yêu | yêu thương, đáng yêu
+uôi: chuối, muối, suối | quả chuối, dòng suối
+uôm: buồm, nhuộm, muỗm | cánh buồm, quả muỗm
+uôn: chuồn, khuôn, muốn | chuồn chuồn, khuôn mặt
+uông: chuông, xuồng, muống | cái chuông, rau muống
+uôt: chuột, suốt, tuốt | con chuột, sáng suốt
+uôc: đuốc, thuốc, cuốc | ngọn đuốc, cái cuốc
+ươi: bưởi, lưới, tươi | quả bưởi, cái lưới
+ươu: hươu, bướu, khướu | con hươu, con khướu
+ươm: bướm, gươm, cườm | con bướm, thanh gươm
+ươn: vườn, lươn, sườn | khu vườn, con lươn
+ương: giường, đường, gương | cái giường, tấm gương
+ươt: lướt, mượt, trượt | lướt sóng, cầu trượt
+ươc: nước, thước, bước | giọt nước, cái thước`},
+ {name:'Vần oa, uy, uyên…', data:`oa: hoa, loa, khoa | bông hoa, cái loa
+oe: xòe, khỏe, chòe | khỏe mạnh, chích chòe
+uê: huệ, quê, thuê | hoa huệ, quê hương
+uy: thủy, lũy, huy | tàu thủy, huy hiệu
+oai: khoai, ngoài, thoại | củ khoai, điện thoại
+oay: xoáy, xoay, ngoáy | gió xoáy, loay hoay
+oan: ngoan, khoan, toán | bé ngoan, học toán
+oăn: xoăn, ngoằn | tóc xoăn, ngoằn ngoèo
+oang: hoàng, khoang, choàng | áo choàng, hoàng hôn
+oăng: hoẵng, loằng | con hoẵng, loằng ngoằng
+oanh: doanh, khoanh, loanh | khoanh tay, loanh quanh
+oach: hoạch, xoạch | kế hoạch, thu hoạch
+oat: hoạt, thoát, loạt | hoạt hình, sinh hoạt
+oăt: choắt, ngoặt | loắt choắt, chỗ ngoặt
+uân: tuần, xuân, huân | mùa xuân, tuần lễ
+uât: thuật, khuất, xuất | nghệ thuật, võ thuật
+uyên: thuyền, chuyện, khuyên | con thuyền, kể chuyện
+uyêt: tuyết, khuyết, duyệt | bông tuyết, trăng khuyết
+uynh: huynh | phụ huynh, huynh đệ
+uych: huỵch | ngã huỵch, huỳnh huỵch`},
+];
+function parseRhymeLines(text){
+  const out = [];
+  for(const raw of String(text||'').split('\n')){
+    const line = raw.trim(); if(!line) continue;
+    const m = line.match(/^([^:|]+?)\s*:\s*(.*)$/); if(!m) continue;
+    const [t='', w=''] = m[2].split('|');
+    const list = s => s.split(',').map(x=>x.trim()).filter(Boolean);
+    out.push({v:m[1].trim(), tieng:list(t), tu:list(w)});
+  }
+  return out;
+}
+const RHYMES = RHYME_GROUPS.map(g=>({name:g.name, items:parseRhymeLines(g.data)}));
+const RHYME_MAP = new Map(); RHYMES.forEach(g=>g.items.forEach(r=>RHYME_MAP.set(r.v, r)));
+
+/* Bài mẫu: chỉ ca dao, tục ngữ, đồng dao dân gian */
+const SAMPLES = [
+  {name:'Ca dao – Công cha như núi Thái Sơn', text:"Công cha như núi Thái Sơn\nNghĩa mẹ như nước trong nguồn chảy ra\nMột lòng thờ mẹ kính cha\nCho tròn chữ hiếu mới là đạo con"},
+  {name:'Ca dao – Bầu ơi thương lấy bí cùng', text:"Bầu ơi thương lấy bí cùng\nTuy rằng khác giống nhưng chung một giàn"},
+  {name:'Ca dao – Nhiễu điều phủ lấy giá gương', text:"Nhiễu điều phủ lấy giá gương\nNgười trong một nước phải thương nhau cùng"},
+  {name:'Ca dao – Một cây làm chẳng nên non', text:"Một cây làm chẳng nên non\nBa cây chụm lại nên hòn núi cao"},
+  {name:'Đồng dao – Con cò bé bé', text:"Con cò bé bé\nNó đậu cành tre\nĐi không hỏi mẹ\nBiết đi đường nào"},
+  {name:'Đồng dao – Dung dăng dung dẻ', text:"Dung dăng dung dẻ\nDắt trẻ đi chơi\nĐến ngõ nhà trời\nLạy cậu lạy mợ\nCho cháu về quê\nCho dê đi học\nCho cóc ở nhà\nCho gà bới bếp"},
+  {name:'Tục ngữ – Uống nước nhớ nguồn', text:"Uống nước nhớ nguồn\nĂn quả nhớ kẻ trồng cây\nCó công mài sắt có ngày nên kim\nHọc thầy không tày học bạn"},
+  {name:'Câu ngắn cho bé', text:"Bé đi học\nBé chăm ngoan\nBé yêu mẹ\nBé yêu cô giáo"},
+];
 
 /* ===== Nạp phông ===== */
 function b64ToBuf(b64){ const bin = atob(b64); const u = new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) u[i]=bin.charCodeAt(i); return u.buffer; }
@@ -538,36 +797,215 @@ function computeLayout(){
   const topPad = baseLi < 6 ? K : 0;          // chừa chỗ cho chữ cao + dấu ở dòng đầu
   const xr = xHeightRatio(font.fam);
   const fontMM = cfg.autoFit ? (2*li)/xr : cfg.pt*0.3528;
-
+  const ml = +cfg.marginL || 25;
   const titleH = cfg.title.trim() ? 13 : 0;
   const headerH = cfg.header ? 10 : 0;
   const gridTop = M.t + titleH + headerH;
   let nLi = Math.floor((PAGE_H - M.b - gridTop)/li);
   nLi = Math.floor(nLi/K)*K;
   const cell = K*li;
-  const nCols = Math.floor((PAGE_W - M.l - M.r)/cell);
-  const gridRight = M.l + nCols*cell;
-  const textX = M.l + li*1.5;
+  const nCols = Math.floor((PAGE_W - ml - M.r)/cell);
+  const gridRight = ml + nCols*cell;
+  const textX = ml + li*1.5;
   const maxW = gridRight - textX - li;
   const rowsPerPage = Math.max(1, Math.floor((nLi - topPad)/rowLi));
+  const G = {font, li, K, rowLi, baseLi, topPad, fontMM, ml, titleH, headerH, gridTop, nLi, cell, nCols, gridRight, textX, maxW, rowsPerPage,
+    baseline: r => gridTop + (topPad + r*rowLi + baseLi)*li};
 
-  // dòng nội dung
+  let rows;
+  if(cfg.kind==='letter') rows = rowsLetter(G);
+  else if(cfg.kind==='rhyme') rows = rowsRhyme(G);
+  else if(cfg.kind==='number') rows = rowsNumber(G);
+  else rows = rowsText(G);
+
+  const pages = []; let cur = [];
+  for(const r of rows){
+    if(r.kind==='break'){ if(cur.length){ pages.push(cur); cur=[]; } continue; }
+    // không để tiêu đề mục nằm cuối trang
+    if(r.kind==='heading' && cur.length >= rowsPerPage-1){ pages.push(cur); cur=[]; }
+    cur.push(r);
+    if(cur.length===rowsPerPage){ pages.push(cur); cur=[]; }
+  }
+  if(cur.length || !pages.length) pages.push(cur);
+  G.pages = pages;
+  return G;
+}
+
+function rowsText(G){
   const rows = [];
-  const lines = cfg.text.replace(/\r/g,'').split('\n');
-  for(const raw of lines){
+  for(const raw of cfg.text.replace(/\r/g,'').split('\n')){
     if(!raw.trim()){ rows.push({kind:'blank'}); continue; }
-    for(const w of wrapLine(raw, maxW, font.fam, fontMM, +cfg.spacing)){
+    for(const w of wrapLine(raw, G.maxW, G.font.fam, G.fontMM, +cfg.spacing)){
       if(cfg.model) rows.push({kind:'model', text:w});
       for(let i=0;i<+cfg.repeat;i++) rows.push({kind:'trace', text:w});
     }
     for(let i=0;i<+cfg.blankAfter;i++) rows.push({kind:'blank'});
   }
-  const pages = [];
-  for(let i=0;i<rows.length;i+=rowsPerPage) pages.push(rows.slice(i,i+rowsPerPage));
-  if(!pages.length) pages.push([]);
+  return rows;
+}
 
-  return {font, li, K, rowLi, baseLi, topPad, fontMM, titleH, headerH, gridTop, nLi, cell, nCols, gridRight, textX, rowsPerPage, pages,
-    baseline: r => gridTop + (topPad + r*rowLi + baseLi)*li};
+/* Số ô lớn mà một mục chiếm */
+function spanFor(texts, G, o, gapLi){
+  if(o.span && o.span!=='auto') return Math.max(1, Math.min(G.nCols, +o.span));
+  let w = 0; for(const s of texts) w = Math.max(w, textWidthMM(s, G.font.fam, G.fontMM, +cfg.spacing));
+  return Math.max(1, Math.min(G.nCols, Math.ceil((w + G.li*(gapLi==null ? 2 : gapLi))/G.cell)));
+}
+/* Một dòng ô: lặp một mục theo kiểu tô đã chọn */
+function cellRow(text, span, G, o, extra){
+  const reserve = extra ? extra.span : 0;
+  const fit = Math.max(1, Math.floor((G.nCols - reserve)/span));
+  const n = Math.max(1, Math.min(fit, +o.perRow || fit));
+  const empty = Math.min(+o.empty||0, n-1);
+  const filled = n - empty;
+  const items = [];
+  for(let i=0;i<n;i++){
+    const it = {t:text, col:i*span, span};
+    if(i>=filled) it.style='empty';
+    else if(o.style==='all') it.style='trace';
+    else if(i===0) it.style='model';
+    else { it.style='trace'; if(o.style==='fade' && filled>2) it.alpha = 1 - 0.75*(i-1)/(filled-2); }
+    items.push(it);
+  }
+  if(extra){ extra.col = n*span; items.push(extra); }
+  return {kind:'cells', items};
+}
+function blanks(n){ return Array.from({length:+n||0}, ()=>({kind:'blank'})); }
+function caseOf(g, c){ const U = g.toLocaleUpperCase('vi'); return c==='upper' ? U : c==='pair' ? U+g : g; }
+function withTones(v){ return ['', '́','̀','̉','̃','̣'].map(m=>(v+m).normalize('NFC')); }
+
+function rowsLetter(G){
+  const o = cfg.k.letter, rows = [];
+  const list = LETTERS.filter(l=>o.letters.includes(l));
+  if(!list.length) return [{kind:'heading', text:'Hãy chọn ít nhất một chữ cái ở thanh bên.'}];
+  const texts = list.map(g=>caseOf(g,o.case));
+  const span = spanFor(texts, G, o);
+  list.forEach((g,idx)=>{
+    for(let r=0;r<o.rowsEach;r++) rows.push(cellRow(texts[idx], span, G, o));
+    if(o.tones && VOWELS.includes(g)){
+      const tv = withTones(o.case==='upper' ? g.toLocaleUpperCase('vi') : g);
+      const sp = spanFor(tv, G, {span:'auto'});
+      const per = Math.max(1, Math.floor(G.nCols/sp));
+      const items = [];
+      tv.slice(0, per).forEach((x,i)=>items.push({t:x, col:i*sp, span:sp, style: i===0 && o.style!=='all' ? 'model':'trace'}));
+      rows.push({kind:'cells', items});
+    }
+    rows.push(...blanks(o.blank));
+  });
+  return rows;
+}
+
+function rhymeEntries(){
+  const o = cfg.k.rhyme;
+  const custom = parseRhymeLines(o.custom);
+  const cmap = new Map(custom.map(r=>[r.v,r]));
+  const out = [];
+  for(const g of RHYMES) for(const r of g.items) if(o.sel.includes(r.v)) out.push(cmap.get(r.v) || r);
+  for(const r of custom) if(!o.sel.includes(r.v)) out.push(r);   // vần tự nhập luôn được đưa vào bài
+  return out;
+}
+function rowsRhyme(G){
+  const o = cfg.k.rhyme, rows = [];
+  const list = rhymeEntries();
+  if(!list.length) return [{kind:'heading', text:'Hãy chọn vần ở thanh bên, hoặc tự nhập vần và từ.'}];
+  const span = spanFor(list.map(r=>r.v), G, o);
+  const textLines = arr => wrapLine(arr.join(',  '), G.maxW, G.font.fam, G.fontMM, +cfg.spacing);
+  for(const r of list){
+    if(o.lvV) for(let i=0;i<o.rowsEach;i++) rows.push(cellRow(r.v, span, G, o));
+    for(const [on, arr] of [[o.lvT, r.tieng],[o.lvW, r.tu]]){
+      if(!on || !arr.length) continue;
+      for(const ln of textLines(arr)){
+        if(o.style!=='all') rows.push({kind:'model', text:ln});
+        for(let i=0;i<o.rowsEach;i++) rows.push({kind:'trace', text:ln, alpha: o.style==='fade' ? 0.7 : 1});
+      }
+    }
+    rows.push(...blanks(o.blank));
+  }
+  return rows;
+}
+
+function rowsNumber(G){
+  const o = cfg.k.number, rows = [];
+  const nums = [...o.nums].sort((a,b)=>a-b);
+  if(!nums.length) return [{kind:'heading', text:'Hãy chọn ít nhất một số ở thanh bên.'}];
+  const span = spanFor(nums.map(String), G, o, 0.6);
+  const dotW = n => Math.max(1, Math.ceil(((n>10 ? 10 : 5)*2.1*G.li + G.li)/G.cell));
+  for(const x of nums){
+    for(let r=0;r<o.rowsEach;r++){
+      const extra = (r===0 && o.dots && x>0 && x<=20) ? {kind:'dots', n:x, span:dotW(x)} : null;
+      rows.push(cellRow(String(x), span, G, o, extra));
+    }
+    rows.push(...blanks(o.blank));
+  }
+  if(o.math && o.types.length){
+    const probs = genMath(nums, o);
+    rows.push({kind:'heading', text:'Bài tập: tính, so sánh và điền số vào ô trống'});
+    rows.push(...mathRows(probs, G, o, false));
+    if(o.answers){
+      rows.push({kind:'break'});
+      rows.push({kind:'heading', text:'Đáp án (dành cho phụ huynh)'});
+      rows.push(...mathRows(probs, G, o, true));
+    }
+  }
+  return rows;
+}
+
+/* ===== Sinh bài toán ===== */
+function rng(seed){ let a = seed>>>0 || 1; return ()=>{ a|=0; a=a+0x6D2B79F5|0; let t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
+function genMath(nums, o){
+  const R0 = +o.range || 10, rand = rng(o.seed*7919 + nums.join('').length*31 + R0);
+  const ri = (a,b)=> a>b ? a : a + Math.floor(rand()*(b-a+1));
+  const types = o.types, out = [], seen = new Set();
+  const box = v => ({box:true, ans:String(v)});
+  for(let i=0, guard=0; out.length < o.count && guard < o.count*40; guard++, i++){
+    const x = nums[i % nums.length], R = Math.max(R0, x), ty = types[ri(0, types.length-1)];
+    let tk = null;
+    if(ty==='add'){
+      if(rand()<0.5 && x<R){ const b=ri(0,R-x); tk = rand()<0.5 ? [x,'+',b,'=',box(x+b)] : [b,'+',x,'=',box(x+b)]; }
+      else { const a=ri(0,x); tk=[a,'+',x-a,'=',box(x)]; }
+    } else if(ty==='sub'){
+      const f = ri(0,2);
+      if(f===0){ const b=ri(0,x); tk=[x,'-',b,'=',box(x-b)]; }
+      else if(f===1 && x<R){ const a=ri(x,R); tk=[a,'-',a-x,'=',box(x)]; }
+      else { const a=ri(x,R); tk=[a,'-',x,'=',box(a-x)]; }
+    } else if(ty==='cmp'){
+      let y = rand()<0.15 ? x : ri(0,R); const [p,q] = rand()<0.5 ? [x,y] : [y,x];
+      tk=[p, box(p>q?'>':p<q?'<':'='), q];
+    } else if(ty==='seq'){
+      if(R<3) continue;
+      const s = ri(Math.max(0,x-3), Math.min(x, R-3)); const pos = ri(0,3);
+      tk=[0,1,2,3].map(k=> k===pos ? box(s+k) : s+k);
+    } else if(ty==='split'){
+      if(x<1) continue; const a=ri(0,x); tk=[x,'=',a,'+',box(x-a)];
+    }
+    if(!tk) continue;
+    const key = tk.map(v=>v&&v.box ? '?'+v.ans : v).join(' ');
+    if(seen.has(key)) continue; seen.add(key); out.push({type:ty, tokens:tk});
+  }
+  return out;
+}
+function mathRows(probs, G, o, answers){
+  const tokSpan = v => {
+    if(typeof v==='string') return 1;
+    const s = v && v.box ? v.ans : String(v);
+    return Math.max(1, Math.ceil((textWidthMM(s, G.font.fam, G.fontMM, +cfg.spacing) + G.li*0.4)/G.cell));
+  };
+  const half = Math.floor(G.nCols/2);
+  const rows = []; let cur = null, slot = 0;
+  for(const p of probs){
+    const w = p.tokens.reduce((a,v)=>a+tokSpan(v),0) + (p.type==='seq' ? p.tokens.length-1 : 0);
+    const twoCol = w <= half - 1;
+    if(!twoCol || !cur || slot>=2){ cur = {kind:'cells', items:[]}; rows.push(cur); slot = 0; }
+    let col = slot * half;
+    p.tokens.forEach((v,k)=>{
+      const sp = tokSpan(v);
+      if(v && v.box) cur.items.push({t: answers ? v.ans : '', col, span:sp, style:'box', ans:answers});
+      else if(typeof v==='string') cur.items.push({t:v==='-'?'−':v, col, span:1, style:'op'});
+      else cur.items.push({t:String(v), col, span:sp, style: o.mathStyle==='trace' ? 'trace' : 'model'});
+      if(p.type==='seq' && k<p.tokens.length-1){ cur.items.push({t:',', col:col+sp, span:1, style:'comma'}); col += sp + 1; } else col += sp;
+    });
+    slot = twoCol ? slot+1 : 2;
+  }
+  return rows;
 }
 
 /* ===== Vẽ trang ===== */
@@ -576,7 +1014,7 @@ function line(ctx, x1,y1,x2,y2){ ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(
 function drawGrid(ctx, s, L){
   const P = PALETTE[cfg.gridColor] || PALETTE.tim;
   const W = (mm, minPx=0.6) => Math.max(mm*s, minPx);
-  const x1 = M.l*s, x2 = L.gridRight*s;
+  const x1 = L.ml*s, x2 = L.gridRight*s;
   ctx.save(); ctx.setLineDash([]);
   if(cfg.paper==='oli4' || cfg.paper==='oli5'){
     for(let i=0;i<=L.nLi;i++){
@@ -588,7 +1026,7 @@ function drawGrid(ctx, s, L){
     }
     ctx.strokeStyle = P.thick; ctx.lineWidth = W(0.12);
     const yT = L.gridTop*s, yB = (L.gridTop + L.nLi*L.li)*s;
-    for(let c=1;c<=L.nCols;c++){ const x=(M.l + c*L.cell)*s; line(ctx,x,yT,x,yB); }
+    for(let c=1;c<=L.nCols;c++){ const x=(L.ml + c*L.cell)*s; line(ctx,x,yT,x,yB); }
     ctx.strokeStyle = P.margin; ctx.lineWidth = W(0.3,1);
     line(ctx, x1, yT, x1, yB);
   } else if(cfg.paper==='lines3'){
@@ -616,48 +1054,47 @@ function drawHeader(ctx, s, L){
     const fam = L.font.fam;
     setFont(ctx, fam, 7.5*s, 0);
     ctx.fillStyle = '#2b2a33'; ctx.textAlign='center'; ctx.textBaseline='alphabetic';
-    ctx.fillText(cfg.title.trim(), PAGE_W/2*s, (M.t + 9)*s);
+    ctx.fillText(cfg.title.trim(), (L.ml + L.gridRight)/2*s, (M.t + 9)*s);
   }
   if(L.headerH){
     const y = (M.t + L.titleH + 6)*s;
     setFont(ctx, 'Arial', 3.6*s, 0);
     ctx.fillStyle = '#55525e'; ctx.textAlign='left'; ctx.textBaseline='alphabetic';
-    ctx.fillText('Họ và tên: ……………………………………………', M.l*s, y);
-    ctx.fillText('Lớp: ……………', 118*s, y);
-    ctx.fillText('Ngày: …… / …… / ………', 150*s, y);
+    ctx.fillText('Họ và tên: ……………………………………………', L.ml*s, y);
+    ctx.textAlign='right';
+    ctx.fillText('Lớp: ……………      Ngày: …… / …… / ………', L.gridRight*s, y);
   }
   ctx.restore();
 }
 
-function drawText(ctx, s, row, y, L){
+/* Vẽ một chuỗi chữ tại (x, y) tính bằng px; style: model | trace; a: hệ số đậm nhạt */
+function drawGlyphs(ctx, s, text, x, y, style, a, L){
   const fam = L.font.fam;
   ctx.save();
   setFont(ctx, fam, L.fontMM*s, (+cfg.spacing)*s);
   ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left';
   ctx.lineJoin = 'round'; ctx.lineCap = 'butt';
-  const x = L.textX*s;
-  if(row.kind==='model'){
-    ctx.fillStyle = MODEL_COLOR; ctx.fillText(row.text, x, y);
+  if(a==null) a = 1;
+  if(style==='model'){
+    ctx.fillStyle = MODEL_COLOR; ctx.fillText(text, x, y);
   } else {
     const col = cfg.traceColor;
     if(cfg.mode==='fade'){
-      ctx.globalAlpha = cfg.fade/100;
-      ctx.fillStyle = col; ctx.fillText(row.text, x, y);
-      ctx.globalAlpha = 1;
+      ctx.globalAlpha = Math.max(0.04, cfg.fade/100 * a);
+      ctx.fillStyle = col; ctx.fillText(text, x, y);
     } else {
-      const paths = centerline(row.text, fam, L.fontMM, +cfg.spacing);
-      ctx.strokeStyle = col;
+      ctx.globalAlpha = Math.max(0.15, a);
+      const paths = centerline(text, fam, L.fontMM, +cfg.spacing);
+      ctx.strokeStyle = col; ctx.fillStyle = col;
       ctx.lineWidth = Math.max(cfg.stroke*s, 0.6);
       ctx.lineCap = 'round';
-      ctx.setLineDash([cfg.dash*s, cfg.gap*s]);
       for(const p of paths){
-        if(p.length===1){ // chấm nhỏ (dấu chấm, chấm chữ i)
-          ctx.save(); ctx.setLineDash([]); ctx.beginPath();
-          ctx.arc(x+p[0][0]*s, y+p[0][1]*s, Math.max(cfg.stroke*s,0.6), 0, Math.PI*2);
-          ctx.fillStyle = col; ctx.fill(); ctx.restore(); continue;
+        if(p.length===1){
+          ctx.setLineDash([]); ctx.beginPath();
+          ctx.arc(x+p[0][0]*s, y+p[0][1]*s, Math.max(cfg.stroke*s,0.6), 0, Math.PI*2); ctx.fill(); continue;
         }
         let lenMM = 0; for(let i=1;i<p.length;i++) lenMM += Math.hypot(p[i][0]-p[i-1][0], p[i][1]-p[i-1][1]);
-        ctx.setLineDash(lenMM < cfg.dash*1.6 ? [] : [cfg.dash*s, cfg.gap*s]); // nét ngắn (dấu) vẽ liền
+        ctx.setLineDash(lenMM < cfg.dash*1.6 ? [] : [cfg.dash*s, cfg.gap*s]);
         ctx.beginPath(); ctx.moveTo(x+p[0][0]*s, y+p[0][1]*s);
         for(let i=1;i<p.length;i++) ctx.lineTo(x+p[i][0]*s, y+p[i][1]*s);
         if(p.closed) ctx.closePath();
@@ -667,14 +1104,74 @@ function drawText(ctx, s, row, y, L){
   }
   ctx.restore();
 }
+function drawText(ctx, s, row, y, L){
+  drawGlyphs(ctx, s, row.text, L.textX*s, y, row.kind==='model' ? 'model' : 'trace', row.alpha, L);
+}
+function drawCells(ctx, s, row, yMM, L){
+  for(const it of row.items){
+    const x0 = L.ml + it.col*L.cell, w = it.span*L.cell, cx = x0 + w/2;
+    if(it.kind==='dots'){
+      const per = it.n>10 ? 10 : 5, rowsN = Math.ceil(it.n/per);
+      const step = Math.min(L.li*2.1, (L.rowLi-1)*L.li/Math.max(rowsN,1)), r = step*0.4;
+      const bw = Math.min(it.n,per)*step, left = cx - bw/2 + step/2;
+      ctx.save(); ctx.strokeStyle='#555'; ctx.lineWidth=Math.max(0.25*s,0.6);
+      for(let i=0;i<it.n;i++){
+        const c = i%per, rr = Math.floor(i/per);
+        const yy = yMM - step/2 - (rowsN-1-rr)*step;
+        ctx.beginPath(); ctx.arc((left + c*step)*s, yy*s, r*s, 0, Math.PI*2); ctx.stroke();
+      }
+      ctx.restore(); continue;
+    }
+    if(it.style==='empty') continue;
+    if(it.style==='box'){
+      const pad = L.li*0.5, top = yMM - Math.min(L.rowLi-1, 5)*L.li, bot = yMM + L.li*0.6;
+      ctx.save(); ctx.strokeStyle='#3a3842'; ctx.lineWidth=Math.max(0.3*s,1);
+      ctx.beginPath(); ctx.roundRect ? ctx.roundRect((x0+pad)*s, top*s, (w-2*pad)*s, (bot-top)*s, L.li*0.4*s) : ctx.rect((x0+pad)*s, top*s, (w-2*pad)*s, (bot-top)*s);
+      ctx.stroke(); ctx.restore();
+      if(it.ans && it.t){
+        ctx.save(); ctx.fillStyle='#c0392b';
+        if(/^[<>=]$/.test(it.t)){ drawOp(ctx, s, it.t, cx, yMM, L, '#c0392b'); }
+        else { const tw = textWidthMM(it.t, L.font.fam, L.fontMM, +cfg.spacing); setFont(ctx, L.font.fam, L.fontMM*s, (+cfg.spacing)*s); ctx.fillText(it.t, (cx - tw/2)*s, yMM*s); }
+        ctx.restore();
+      }
+      continue;
+    }
+    if(it.style==='comma'){
+      ctx.save(); ctx.font = `${L.li*4.4*s}px Arial, sans-serif`; ctx.fillStyle = MODEL_COLOR; ctx.textAlign='center';
+      ctx.fillText(',', (x0 + w*0.3)*s, yMM*s); ctx.restore(); continue;
+    }
+    if(it.style==='op'){
+      drawOp(ctx, s, it.t, cx, yMM, L, MODEL_COLOR); continue;
+    }
+    const tw = textWidthMM(it.t, L.font.fam, L.fontMM, +cfg.spacing);
+    drawGlyphs(ctx, s, it.t, (cx - tw/2)*s, yMM*s, it.style, it.alpha, L);
+  }
+}
+function drawOp(ctx, s, ch, cx, yMM, L, color){
+  ctx.save(); ctx.font = `${L.li*4.4*s}px Arial, sans-serif`; ctx.fillStyle = color;
+  ctx.textAlign='center'; ctx.textBaseline='alphabetic';
+  const m = ctx.measureText(ch), mid = (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent)/2;
+  ctx.fillText(ch, cx*s, (yMM - L.li*1.1)*s + mid); ctx.restore();
+}
+function drawHeading(ctx, s, row, yMM, L){
+  ctx.save(); setFont(ctx, 'Arial', Math.min(4.2, L.li*1.8)*s, 0);
+  ctx.font = 'bold ' + ctx.font; ctx.fillStyle = '#3d3a48'; ctx.textBaseline='alphabetic';
+  ctx.fillText(row.text, (L.ml + L.li)*s, (yMM - L.li*0.6)*s); ctx.restore();
+}
 
 function drawPage(ctx, s, L, pageIdx){
   ctx.save();
   ctx.setTransform(1,0,0,1,0,0);
   ctx.fillStyle = '#ffffff'; ctx.fillRect(0,0,ctx.canvas.width,ctx.canvas.height);
+  if(cfg.duplex && pageIdx%2===1) ctx.translate((M.r - L.ml)*s, 0);   // trang chẵn: gáy bên phải
   drawGrid(ctx, s, L);
   drawHeader(ctx, s, L);
-  L.pages[pageIdx].forEach((row, r)=>{ if(row.kind!=='blank') drawText(ctx, s, row, L.baseline(r)*s, L); });
+  L.pages[pageIdx].forEach((row, r)=>{
+    const y = L.baseline(r);
+    if(row.kind==='cells') drawCells(ctx, s, row, y, L);
+    else if(row.kind==='heading') drawHeading(ctx, s, row, y, L);
+    else if(row.kind==='model' || row.kind==='trace') drawText(ctx, s, row, y*s, L);
+  });
   ctx.restore();
 }
 
@@ -725,7 +1222,8 @@ function download(blob, name){
   setTimeout(()=>URL.revokeObjectURL(a.href), 4000);
 }
 function baseName(){
-  const t = (cfg.title.trim() || cfg.text.trim().split('\n')[0] || 'tap-viet').slice(0,40);
+  const kindName = {letter:'chu-cai', rhyme:'van', number:'chu-so'}[cfg.kind];
+  const t = (cfg.title.trim() || kindName || cfg.text.trim().split('\n')[0] || 'tap-viet').slice(0,40);
   return 'tap-viet-' + t.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').replace(/[^\w]+/g,'-').replace(/^-|-$/g,'').toLowerCase();
 }
 async function busy(btn, fn){
@@ -822,14 +1320,15 @@ async function addUserFonts(files){
 function toast(msg){ const t=$('toast'); t.textContent=msg; t.classList.add('on'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('on'),2800); }
 const fmt = {
   fade: v=>v+'%', stroke: v=>(+v).toFixed(2)+' mm', dash: v=>(+v).toFixed(1)+' mm', gap: v=>(+v).toFixed(1)+' mm',
-  pt: v=>v+' pt', spacing: v=>(+v).toFixed(1)+' mm', li: v=>(+v).toFixed(1)+' mm', repeat: v=>v, blankAfter: v=>v
+  pt: v=>v+' pt', spacing: v=>(+v).toFixed(1)+' mm', li: v=>(+v).toFixed(1)+' mm', repeat: v=>v, blankAfter: v=>v, marginL: v=>v+' mm'
 };
 function syncUI(){
   $('text').value = cfg.text;
   for(const k of Object.keys(fmt)){ $(k).value = cfg[k]; $(k+'V').textContent = fmt[k](cfg[k]); }
   for(const k of ['traceColor','paper','rowCells','gridColor','title']) $(k).value = cfg[k];
-  for(const k of ['autoFit','model','header']) $(k).checked = !!cfg[k];
+  for(const k of ['autoFit','model','header','duplex']) $(k).checked = !!cfg[k];
   fillFontSelect();
+  syncKind();
   updateMode();
 }
 function updateMode(){
@@ -844,17 +1343,95 @@ function bind(){
   for(const k of Object.keys(fmt)) $(k).addEventListener('input', e=>{ cfg[k]=+e.target.value; $(k+'V').textContent=fmt[k](cfg[k]); schedule(); });
   for(const k of ['traceColor','paper','rowCells','gridColor','font']) $(k).addEventListener('input', e=>{ cfg[k]=e.target.value; schedule(); });
   $('title').addEventListener('input', e=>{ cfg.title=e.target.value; schedule(); });
-  for(const k of ['autoFit','model','header']) $(k).addEventListener('change', e=>{ cfg[k]=e.target.checked; updateMode(); schedule(); });
+  for(const k of ['autoFit','model','header','duplex']) $(k).addEventListener('change', e=>{ cfg[k]=e.target.checked; updateMode(); schedule(); });
   document.querySelectorAll('#modeSeg button').forEach(b=>b.addEventListener('click', ()=>{ cfg.mode=b.dataset.v; updateMode(); schedule(); }));
   document.querySelectorAll('#viewSeg button').forEach(b=>b.addEventListener('click', ()=>{ cfg.view=b.dataset.v; updateMode(); schedule(); }));
   $('btnFont').addEventListener('click', ()=>$('fontFile').click());
   $('fontFile').addEventListener('change', e=>{ addUserFonts([...e.target.files]); e.target.value=''; });
-  $('btnReset').addEventListener('click', ()=>{ const t=cfg.text; cfg={...DEFAULTS, text:t}; syncUI(); schedule(); toast('Đã khôi phục cài đặt (giữ nguyên nội dung).'); });
+  $('btnReset').addEventListener('click', ()=>{ const keep={text:cfg.text, kind:cfg.kind, k:cfg.k, sideW:cfg.sideW, view:cfg.view}; cfg={...DEFAULTS, ...keep}; syncUI(); applySideW(); schedule(); toast('Đã khôi phục cài đặt (giữ nguyên nội dung).'); });
+  bindKind();
   $('btnPdf').addEventListener('click', e=>busy(e.currentTarget, exportPDF));
   $('btnPng').addEventListener('click', e=>busy(e.currentTarget, ()=>exportImages('image/png')));
   $('btnJpg').addEventListener('click', e=>busy(e.currentTarget, ()=>exportImages('image/jpeg')));
   $('btnPrint').addEventListener('click', e=>busy(e.currentTarget, doPrint));
   window.addEventListener('resize', schedule);
+}
+
+
+/* ===== Chế độ tô: chữ cái / vần / câu / chữ số ===== */
+const MATH_TYPES = [['add','Phép cộng'],['sub','Phép trừ'],['cmp','So sánh > < ='],['seq','Điền số còn thiếu'],['split','Tách số']];
+const ko = () => cfg.k[cfg.kind];
+const valFmt = {perRow: v=> +v ? v : 'Tự động', count: v=>v, rowsEach: v=>v, empty: v=>v, blank: v=>v};
+function chip(label, on, cls){ const b=document.createElement('button'); b.className='chip'+(on?' on':'')+(cls?' '+cls:''); b.textContent=label; return b; }
+function toggleIn(arr, v){ const i=arr.indexOf(v); if(i>=0) arr.splice(i,1); else arr.push(v); }
+function renderChips(){
+  const L = cfg.k.letter, N = cfg.k.number, R = cfg.k.rhyme;
+  const lc = $('letterChips'); lc.innerHTML='';
+  LETTERS.forEach(g=>{ const b=chip(caseOf(g, L.case==='upper'?'upper':'lower'), L.letters.includes(g)); b.onclick=()=>{ toggleIn(L.letters,g); renderChips(); schedule(); }; lc.appendChild(b); });
+  const nc = $('numChips'); nc.innerHTML='';
+  for(let x=0;x<=20;x++){ const b=chip(String(x), N.nums.includes(x)); b.onclick=()=>{ toggleIn(N.nums,x); renderChips(); schedule(); }; nc.appendChild(b); }
+  const mt = $('mathTypes'); mt.innerHTML='';
+  MATH_TYPES.forEach(([id,label])=>{ const b=chip(label, N.types.includes(id), 'wide'); b.onclick=()=>{ toggleIn(N.types,id); renderChips(); schedule(); }; mt.appendChild(b); });
+  const g = RHYMES[R.group] || RHYMES[0];
+  const rc = $('rhymeChips'); rc.innerHTML='';
+  g.items.forEach(r=>{ const b=chip(r.v, R.sel.includes(r.v)); b.title = [r.tieng.join(', '), r.tu.join(', ')].filter(Boolean).join(' | '); b.onclick=()=>{ toggleIn(R.sel,r.v); renderChips(); schedule(); }; rc.appendChild(b); });
+  $('rhymeSelInfo').textContent = R.sel.length ? 'Đã chọn ('+R.sel.length+'): '+R.sel.join(', ') : 'Chưa chọn vần nào.';
+}
+function syncKind(){
+  $('aside').dataset.kind = cfg.kind;
+  document.querySelectorAll('#kindTabs button').forEach(b=>b.classList.toggle('on', b.dataset.v===cfg.kind));
+  if(cfg.kind==='text') return;
+  const o = ko();
+  document.querySelectorAll('[data-ck]').forEach(el=>{
+    const sec = el.closest('.kx'); if(sec && !sec.classList.contains('k-'+cfg.kind)) return;
+    const k = el.dataset.ck; if(!(k in o)) return;
+    if(el.classList.contains('seg')) el.querySelectorAll('button').forEach(b=>b.classList.toggle('on', b.dataset.v===String(o[k])));
+    else if(el.type==='checkbox') el.checked = !!o[k];
+    else { el.value = o[k]; const v = el.closest('.row')?.querySelector('.val'); if(v) v.textContent = (valFmt[k]||(x=>x))(o[k]); }
+  });
+  $('rhymeGroup').value = cfg.k.rhyme.group;
+  $('rhymeCustom').value = cfg.k.rhyme.custom;
+  renderChips();
+}
+function bindKind(){
+  document.querySelectorAll('#kindTabs button').forEach(b=>b.addEventListener('click', ()=>{ cfg.kind=b.dataset.v; syncKind(); schedule(); }));
+  document.querySelectorAll('[data-ck]').forEach(el=>{
+    const k = el.dataset.ck;
+    if(el.classList.contains('seg')){
+      el.querySelectorAll('button').forEach(b=>b.addEventListener('click', ()=>{ ko()[k]=b.dataset.v; syncKind(); schedule(); }));
+    } else if(el.type==='checkbox'){
+      el.addEventListener('change', ()=>{ ko()[k]=el.checked; schedule(); });
+    } else {
+      el.addEventListener('input', ()=>{ ko()[k] = el.type==='range' ? +el.value : el.value;
+        const v = el.closest('.row')?.querySelector('.val'); if(v) v.textContent=(valFmt[k]||(x=>x))(ko()[k]); schedule(); });
+    }
+  });
+  // nút chọn nhanh chữ cái
+  const q = $('letterQuick'), L = cfg.k;
+  const quick = [['Tất cả',()=>LETTERS],['Bỏ chọn',()=>[]],['Nguyên âm',()=>VOWELS],['Phụ âm',()=>LETTERS.filter(x=>!VOWELS.includes(x))],
+    ...LETTER_GROUPS.map(g=>[g.name, ()=>g.items])];
+  quick.forEach(([label,fn])=>{ const b=document.createElement('button'); b.className='small-btn'; b.textContent=label;
+    b.onclick=()=>{ cfg.k.letter.letters=[...fn()]; renderChips(); schedule(); }; q.appendChild(b); });
+  document.querySelectorAll('[data-nq]').forEach(b=>b.addEventListener('click', ()=>{
+    const v=b.dataset.nq; let arr=[];
+    if(v!=='none'){ const [a,z]=v.split('-').map(Number); for(let i=a;i<=z;i++) arr.push(i); }
+    cfg.k.number.nums=arr; renderChips(); schedule(); }));
+  $('btnNewMath').addEventListener('click', ()=>{ cfg.k.number.seed++; schedule(); toast('Đã tạo đề mới.'); });
+  // vần
+  const gs = $('rhymeGroup'); RHYMES.forEach((g,i)=>{ const o=document.createElement('option'); o.value=i; o.textContent=g.name+' ('+g.items.length+')'; gs.appendChild(o); });
+  gs.addEventListener('input', ()=>{ cfg.k.rhyme.group=+gs.value; renderChips(); save(); });
+  $('rhymeAll').onclick=()=>{ const R=cfg.k.rhyme; (RHYMES[R.group]||RHYMES[0]).items.forEach(r=>{ if(!R.sel.includes(r.v)) R.sel.push(r.v); }); renderChips(); schedule(); };
+  $('rhymeNone').onclick=()=>{ cfg.k.rhyme.sel=[]; renderChips(); schedule(); };
+  $('rhymeCustom').addEventListener('input', e=>{ cfg.k.rhyme.custom=e.target.value; schedule(); });
+  $('rhymeFill').onclick=()=>{
+    const R=cfg.k.rhyme, have=new Set(parseRhymeLines(R.custom).map(r=>r.v)), lines=[];
+    for(const v of R.sel){ const r=RHYME_MAP.get(v); if(r && !have.has(v)) lines.push(`${r.v}: ${r.tieng.join(', ')} | ${r.tu.join(', ')}`); }
+    R.custom = (R.custom.trim() ? R.custom.trim()+'\n' : '') + lines.join('\n'); $('rhymeCustom').value=R.custom; schedule();
+    toast(lines.length ? 'Đã chép '+lines.length+' vần, bạn có thể sửa trực tiếp.' : 'Các vần đã chọn đều có trong ô tự nhập.');
+  };
+  // bài mẫu
+  const sm = $('sample'); SAMPLES.forEach((x,i)=>{ const o=document.createElement('option'); o.value=i; o.textContent=x.name; sm.appendChild(o); });
+  sm.addEventListener('input', ()=>{ if(sm.value==='') return; cfg.text = SAMPLES[+sm.value].text; $('text').value = cfg.text; sm.value=''; schedule(); });
 }
 
 /* ===== Kéo đổi độ rộng thanh bên ===== */
@@ -873,7 +1450,8 @@ function bindResizer(){
 /* ===== Thu gọn / mở rộng các mục ===== */
 function bindCollapse(){
   document.querySelectorAll('section.coll').forEach((sec,i)=>{
-    if(i>0) sec.classList.add('collapsed');            // mặc định: chỉ mở mục Nội dung
+    const isContent = sec.querySelector('#letterChips,#rhymeChips,#numChips,#text');
+    if(!isContent) sec.classList.add('collapsed');     // mặc định: chỉ mở mục chọn nội dung
     const h = sec.querySelector('h2');
     const tog = ()=>sec.classList.toggle('collapsed');
     h.addEventListener('click', tog);
@@ -909,7 +1487,7 @@ function setupPWA(){
 }
 
 (async function init(){
-  syncUI(); bind(); bindCollapse(); bindResizer(); applySideW();
+  syncUI(); bind(); syncKind(); bindCollapse(); bindResizer(); applySideW();
   await loadEmbeddedFonts();
   await loadSavedFonts(); fillFontSelect();
   await document.fonts.ready;
