@@ -501,6 +501,8 @@ function centerline(text, fam, sizeMM, spacingMM){
   const img = new Uint8Array(W*H);
   let area=0;
   for(let i=0;i<W*H;i++){ if(data[i*4+3]>110){ img[i]=1; area++; } }
+  // 1b) Tìm các mảng rời nhỏ (dấu thanh, dấu chấm) để xử lý riêng
+  const comps = smallComponents(img, W, H, sizeMM*R*0.3);
   // 2) Làm mảnh (Zhang–Suen)
   thinZS(img, W, H);
   // 3) Dò các đường từ ảnh xương
@@ -511,13 +513,37 @@ function centerline(text, fam, sizeMM, spacingMM){
   paths = mergePaths(paths, Math.max(2.5, strokePx*0.6));
   // 4) Làm mượt + đổi sang mm (gốc toạ độ: điểm bắt đầu chữ, chân chữ)
   const out = [];
+  // dấu ngắn: nếu đường giữa quá ngắn so với độ dài thật của dấu -> thay bằng vạch thẳng theo trục dấu
+  const skelIn = new Map();
+  for(const p of paths){ const c = comps.label[p[0][1]*W + p[0][0]]; if(c>0) skelIn.set(c, (skelIn.get(c)||0) + pathLen(p)); }
+  const replaced = new Set();
+  for(const c of comps.list){
+    const ls = skelIn.get(c.id)||0;
+    if(ls >= c.major*0.6) continue;                           // dấu cong (hỏi, ngã): giữ đường giữa
+    replaced.add(c.id);
+    const toMM = (x,y)=>[x/R - padX, y/R - padT];
+    if(c.major > c.minor*1.7){                                // dấu thẳng (sắc, huyền): vạch theo trục dài
+      const half = Math.max(0, c.major/2 - c.minor*0.35);
+      const seg = [toMM(c.cx - c.ux*half, c.cy - c.uy*half), toMM(c.cx + c.ux*half, c.cy + c.uy*half)];
+      seg.mark = true; out.push(seg);
+    } else out.push([toMM(c.cx, c.cy)]);                       // dấu chấm (nặng, chấm chữ i)
+  }
   for(const p of paths){
+    if(replaced.has(comps.label[p[0][1]*W + p[0][0]])) continue;
     let q = p.closed ? p : smooth(p, 3);
     q = rdp(q, 0.45);
     const mm = q.map(([px,py])=>[px/R - padX, py/R - padT]);
     if(p.closed) mm.closed = true;
     const len = pathLen(p);
-    const isolated = p.length===1 || (p.startNode===1 && p.endNode===1) || (p.loopOnly && len > 2);
+    if(!p.closed && mm.length>1){                       // bù phần đầu/cuối nét bị hụt khi làm mảnh
+      const ext = strokePx*0.45/R;
+      const grow = (a, b) => { const dx=a[0]-b[0], dy=a[1]-b[1], d=Math.hypot(dx,dy)||1; return [a[0]+dx/d*ext, a[1]+dy/d*ext]; };
+      const back = k => mm[Math.min(k, mm.length-1)], fwd = k => mm[Math.max(mm.length-1-k, 0)];
+      if(p.startNode===1 || p.startNode===0) mm[0] = grow(mm[0], back(2));
+      if(p.endNode===1 || p.endNode===0) mm[mm.length-1] = grow(mm[mm.length-1], fwd(2));
+    }
+    const isolated = p.length===1 || (p.startNode===1 && p.endNode===1) || (p.loopOnly && len > strokePx*2.5);
+    if(p.loopOnly && len <= strokePx*2.5) continue;          // vòng vụn trong nét -> bỏ
     if(len < strokePx*1.2){
       if(!isolated) continue;                 // mẩu vụn ở chỗ giao nét -> bỏ
       if(len >= 2.5){ out.push(mm); continue; } // dấu thanh ngắn: giữ nguyên nét
@@ -529,6 +555,32 @@ function centerline(text, fam, sizeMM, spacingMM){
   if(CL_CACHE.size>400) CL_CACHE.clear();
   CL_CACHE.set(key, out);
   return out;
+}
+function smallComponents(img, W, H, maxDim){
+  const label = new Int32Array(W*H), list = []; let id = 0;
+  const stack = [];
+  for(let i=0;i<W*H;i++){
+    if(!img[i] || label[i]) continue;
+    id++; stack.length=0; stack.push(i); label[i]=id;
+    let n=0, sx=0, sy=0, minX=W, maxX=0, minY=H, maxY=0; const px=[];
+    while(stack.length){
+      const j=stack.pop(), x=j%W, y=(j/W)|0; n++; sx+=x; sy+=y; px.push(x,y);
+      if(x<minX)minX=x; if(x>maxX)maxX=x; if(y<minY)minY=y; if(y>maxY)maxY=y;
+      for(let dy=-1;dy<=1;dy++) for(let dx=-1;dx<=1;dx++){
+        const nx=x+dx, ny=y+dy; if(nx<0||ny<0||nx>=W||ny>=H) continue;
+        const k=ny*W+nx; if(img[k] && !label[k]){ label[k]=id; stack.push(k); } }
+    }
+    if(Math.max(maxX-minX, maxY-minY) > maxDim || n < 4) continue;
+    const cx=sx/n, cy=sy/n; let a=0,b=0,c=0;
+    for(let k=0;k<px.length;k+=2){ const dx=px[k]-cx, dy=px[k+1]-cy; a+=dx*dx; b+=dx*dy; c+=dy*dy; }
+    const ang = 0.5*Math.atan2(2*b, a-c), ux=Math.cos(ang), uy=Math.sin(ang);
+    let p0=Infinity,p1=-Infinity,q0=Infinity,q1=-Infinity;
+    for(let k=0;k<px.length;k+=2){ const dx=px[k]-cx, dy=px[k+1]-cy, p=dx*ux+dy*uy, q=-dx*uy+dy*ux;
+      if(p<p0)p0=p; if(p>p1)p1=p; if(q<q0)q0=q; if(q>q1)q1=q; }
+    const mid = (p0+p1)/2;
+    list.push({id, cx:cx+ux*mid, cy:cy+uy*mid, ux, uy, major:p1-p0+1, minor:q1-q0+1});
+  }
+  return {label, list};
 }
 function thinZS(im, W, H){
   const del = [];
@@ -819,12 +871,14 @@ function drawStrokeItem(ctx, s, it, cx, yMM, L){
   const a = it.alpha==null ? 1 : it.alpha;
   if(it.style==='model'){ ctx.strokeStyle = MODEL_COLOR; ctx.lineWidth = Math.max(li*0.17*s, 1); ctx.stroke(); }
   else if(cfg.mode==='fade' || fontOf(cfg.font).dotted){ ctx.globalAlpha = Math.max(0.05, cfg.fade/100*a); ctx.strokeStyle = cfg.traceColor; ctx.lineWidth = Math.max(li*0.17*s,1); ctx.stroke(); }
-  else { ctx.globalAlpha = Math.max(0.15,a); ctx.strokeStyle = cfg.traceColor; ctx.lineWidth = Math.max(cfg.stroke*s,0.6); ctx.setLineDash([cfg.dash*s, cfg.gap*s]); ctx.stroke(); }
+  else { ctx.globalAlpha = Math.max(0.15,a); ctx.strokeStyle = cfg.traceColor; ctx.lineWidth = Math.max(cfg.stroke*s,0.6);
+    let tot=0; for(let i=1;i<pts.length;i++) tot+=Math.hypot(pts[i][0]-pts[i-1][0], pts[i][1]-pts[i-1][1]);
+    ctx.setLineDash(fitDash(tot*li*s, cfg.dash*s, cfg.gap*s, false)); ctx.stroke(); }
   ctx.restore();
   // hướng đi trên nét mẫu: mũi tên nhỏ ở khoảng 40% chiều dài nét
   if(it.style==='model' && cfg.strokeGuide && pts.length>2){
     let tot=0; for(let i=1;i<pts.length;i++) tot+=Math.hypot(pts[i][0]-pts[i-1][0], pts[i][1]-pts[i-1][1]);
-    let acc=0, k=1; for(;k<pts.length;k++){ acc+=Math.hypot(pts[k][0]-pts[k-1][0], pts[k][1]-pts[k-1][1]); if(acc>=tot*0.4) break; }
+    let acc=0, k=1; for(;k<pts.length;k++){ acc+=Math.hypot(pts[k][0]-pts[k-1][0], pts[k][1]-pts[k-1][1]); if(acc>=tot*0.22) break; }
     k=Math.min(k,pts.length-1);
     const [ax,ay]=P(pts[k-1]), [bx,by]=P(pts[k]), ang=Math.atan2(by-ay,bx-ax), nx=-Math.sin(ang), ny=Math.cos(ang), off=li*0.55*s, len=li*0.9*s, head=li*0.32*s;
     const ex=bx+nx*off, ey=by+ny*off, sx0=ex-Math.cos(ang)*len, sy0=ey-Math.sin(ang)*len;
@@ -1035,6 +1089,13 @@ function drawHeader(ctx, s, L){
   ctx.restore();
 }
 
+/* Chia lại nét đứt để đầu và cuối mỗi đường đều là một vạch */
+function fitDash(lenPx, d, g, closed){
+  if(lenPx <= d*1.4) return [];                          // quá ngắn (dấu thanh nhỏ): vẽ liền
+  if(closed){ const n = Math.max(2, Math.round(lenPx/(d+g))); const u = lenPx/(n*(d+g)); return [d*u, g*u]; }
+  const n = Math.max(2, Math.round((lenPx + g)/(d + g)));
+  const u = lenPx/(n*d + (n-1)*g); return [d*u, g*u];
+}
 /* Vẽ một chuỗi chữ tại (x, y) tính bằng px; style: model | trace; a: hệ số đậm nhạt */
 function drawGlyphs(ctx, s, text, x, y, style, a, L, markAll){
   drawGlyphsRaw(ctx, s, text, x, y, style, a, L);
@@ -1088,10 +1149,11 @@ function drawGlyphsRaw(ctx, s, text, x, y, style, a, L){
           ctx.arc(x+p[0][0]*s, y+p[0][1]*s, Math.max(cfg.stroke*s,0.6), 0, Math.PI*2); ctx.fill(); continue;
         }
         let lenMM = 0; for(let i=1;i<p.length;i++) lenMM += Math.hypot(p[i][0]-p[i-1][0], p[i][1]-p[i-1][1]);
-        ctx.setLineDash(lenMM < cfg.dash*1.6 ? [] : [cfg.dash*s, cfg.gap*s]);
+        const shut = !!p.closed && Math.hypot(p[0][0]-p[p.length-1][0], p[0][1]-p[p.length-1][1]) < 0.8;
+        ctx.setLineDash(p.mark && lenMM < cfg.dash*2.6 ? [] : fitDash(lenMM*s, cfg.dash*s, cfg.gap*s, shut));
         ctx.beginPath(); ctx.moveTo(x+p[0][0]*s, y+p[0][1]*s);
         for(let i=1;i<p.length;i++) ctx.lineTo(x+p[i][0]*s, y+p[i][1]*s);
-        if(p.closed) ctx.closePath();
+        if(shut) ctx.closePath();
         ctx.stroke();
       }
     }
