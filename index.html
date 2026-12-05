@@ -12,7 +12,7 @@
   *{box-sizing:border-box}
   html,body{margin:0;height:100%}
   body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);font-size:14px}
-  .app{display:grid;grid-template-columns:360px 1fr;grid-template-rows:56px 1fr;height:100vh}
+  .app{--sideW:360px;position:relative;display:grid;grid-template-columns:var(--sideW) 1fr;grid-template-rows:56px 1fr;height:100vh}
   header{grid-column:1/3;display:flex;align-items:center;gap:12px;padding:0 18px;background:var(--panel);border-bottom:1px solid var(--line)}
   header h1{font-size:17px;margin:0;font-weight:650;letter-spacing:.2px}
   header h1 span{color:var(--muted);font-weight:500}
@@ -23,11 +23,26 @@
   section h2{display:flex;align-items:center;gap:8px}
   section h2 .ic{width:15px;height:15px;color:var(--accent)}
   .seg button{justify-content:center}
-  .viewseg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-right:6px}
-  .viewseg button{border:0;border-radius:0;padding:7px 10px;background:#fff;color:var(--muted)}
+  .actions{display:flex;gap:8px}
+  .stage{position:relative;min-width:0;min-height:0;overflow:hidden}
+  .stage main{height:100%}
+  .viewseg{position:absolute;right:22px;bottom:20px;z-index:5;display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 4px 18px rgba(40,30,80,.14)}
+  .viewseg button{border:0;border-radius:0;padding:8px 12px;background:#fff;color:var(--muted);font-size:13px}
   .viewseg button+button{border-left:1px solid var(--line)}
-  .viewseg button.on{background:var(--accent-soft);color:var(--accent)}
-  .vsep{width:1px;height:24px;background:var(--line);margin:0 4px}
+  .viewseg button.on{background:var(--accent-soft);color:var(--accent);font-weight:600}
+  .resizer{position:absolute;top:56px;bottom:0;left:calc(var(--sideW) - 4px);width:8px;cursor:col-resize;z-index:10;touch-action:none}
+  .resizer::after{content:"";position:absolute;left:3px;top:0;bottom:0;width:2px;background:transparent;transition:background .15s}
+  .resizer::before{content:"";position:absolute;left:1px;top:50%;width:6px;height:36px;margin-top:-18px;border-radius:3px;background:#d9d3c7;transition:background .15s}
+  .resizer:hover::after,.resizer.drag::after{background:var(--accent)}
+  .resizer:hover::before,.resizer.drag::before{background:var(--accent)}
+  body.resizing{cursor:col-resize;user-select:none}
+  section.coll h2{cursor:pointer;user-select:none;margin:0;padding:4px 0;border-radius:6px}
+  section.coll h2:hover{color:var(--ink)}
+  section.coll h2 .chev{margin-left:auto;color:var(--muted);transition:transform .18s}
+  section.coll.collapsed h2 .chev{transform:rotate(-90deg)}
+  section.coll > h2 ~ *{margin-top:0}
+  section.coll:not(.collapsed) > h2{margin-bottom:10px}
+  section.coll.collapsed > :not(h2){display:none!important}
   main.spread{display:grid;grid-template-columns:repeat(2,auto);justify-content:center;align-content:start;column-gap:22px;row-gap:40px}
   header .sp{flex:1}
   header .pages{color:var(--muted);font-size:13px;margin-right:6px}
@@ -75,40 +90,48 @@
     #printArea img:last-child{page-break-after:auto;break-after:auto}
   }
   @media (max-width:820px){
-    .app{grid-template-columns:1fr;grid-template-rows:auto auto 1fr;height:auto}
-    header{grid-column:1;flex-wrap:wrap;padding:10px}
-    aside{border-right:0}
+    .app{display:flex;flex-direction:column;height:auto;min-height:100vh}
+    header{order:0;padding:10px 14px;position:sticky;top:0;z-index:20}
+    header h1 span{display:none}
+    .resizer{display:none}
+    .stage{order:1;overflow:visible}
+    .stage main{height:auto;overflow:visible;padding:16px 12px 24px}
+    .viewseg{position:static;margin:14px auto 0;width:max-content;box-shadow:none}
+    aside{order:2;border-right:0;border-top:1px solid var(--line);overflow:visible;padding-bottom:90px}
+    .actions{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(255,255,255,.97);border-top:1px solid var(--line);
+      padding:10px 12px calc(10px + env(safe-area-inset-bottom));gap:8px;box-shadow:0 -4px 16px rgba(40,30,80,.08)}
+    .actions button{flex:1;justify-content:center;padding:10px 6px}
+    .lbl-long{display:none}
+    .toast{bottom:84px}
+    main.spread{column-gap:10px;row-gap:30px}
   }
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.4 3.6a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></symbol><symbol id="i-printer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8" rx="1"/></symbol><symbol id="i-image" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></symbol><symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></symbol><symbol id="i-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></symbol><symbol id="i-pen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.6 7.6"/><circle cx="11" cy="11" r="2"/></symbol><symbol id="i-type" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/></symbol><symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></symbol><symbol id="i-rows" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M3 12h18" stroke-dasharray="2 2"/><path d="M3 16h18" stroke-dasharray="2 2"/><path d="M3 20h12"/></symbol><symbol id="i-heading" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4v16M18 4v16M6 12h12"/></symbol><symbol id="i-settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></symbol><symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M17 8l-5-5-5 5"/><path d="M12 3v12"/></symbol><symbol id="i-fade" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 10 4l6 16"/><path d="M6.5 14h7" /><path d="M18 8v12" opacity=".35"/><path d="M21 8v12" opacity=".2"/></symbol><symbol id="i-dash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20c2-6 4-14 8-14s4 8 8 14" stroke-dasharray="2.5 2.5"/></symbol><symbol id="i-page1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="3" width="10" height="18" rx="1.5"/></symbol><symbol id="i-page2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="8.5" height="16" rx="1.2"/><rect x="13" y="4" width="8.5" height="16" rx="1.2"/></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></symbol><symbol id="i-logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.4 3.6a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></symbol><symbol id="i-printer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8" rx="1"/></symbol><symbol id="i-image" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></symbol><symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></symbol><symbol id="i-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></symbol><symbol id="i-pen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.6 7.6"/><circle cx="11" cy="11" r="2"/></symbol><symbol id="i-type" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/></symbol><symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></symbol><symbol id="i-rows" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M3 12h18" stroke-dasharray="2 2"/><path d="M3 16h18" stroke-dasharray="2 2"/><path d="M3 20h12"/></symbol><symbol id="i-heading" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4v16M18 4v16M6 12h12"/></symbol><symbol id="i-settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></symbol><symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M17 8l-5-5-5 5"/><path d="M12 3v12"/></symbol><symbol id="i-fade" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 10 4l6 16"/><path d="M6.5 14h7" /><path d="M18 8v12" opacity=".35"/><path d="M21 8v12" opacity=".2"/></symbol><symbol id="i-dash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20c2-6 4-14 8-14s4 8 8 14" stroke-dasharray="2.5 2.5"/></symbol><symbol id="i-page1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="3" width="10" height="18" rx="1.5"/></symbol><symbol id="i-page2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="8.5" height="16" rx="1.2"/><rect x="13" y="4" width="8.5" height="16" rx="1.2"/></symbol></svg>
 <div class="app">
   <header>
     <div class="logo"><svg class="ic"><use href="#i-logo"/></svg></div>
     <h1>Tập Viết <span>· tạo bài luyện chữ</span></h1>
     <div class="sp"></div>
     <span class="pages" id="pageInfo"></span>
-    <div class="viewseg" id="viewSeg">
-      <button data-v="1" title="Xem từng trang"><svg class="ic"><use href="#i-page1"/></svg></button>
-      <button data-v="2" title="Xem 2 trang cạnh nhau"><svg class="ic"><use href="#i-page2"/></svg></button>
-    </div>
-    <div class="vsep"></div>
+    <div class="actions">
     <button id="btnPrint"><svg class="ic"><use href="#i-printer"/></svg>In</button>
     <button id="btnPng"><svg class="ic"><use href="#i-image"/></svg>PNG</button>
     <button id="btnJpg"><svg class="ic"><use href="#i-image"/></svg>JPG</button>
-    <button id="btnPdf" class="primary"><svg class="ic"><use href="#i-download"/></svg>Xuất PDF</button>
+    <button id="btnPdf" class="primary"><svg class="ic"><use href="#i-download"/></svg><span class="lbl-long">Xuất </span>PDF</button>
+    </div>
   </header>
 
   <aside>
-    <section>
-      <h2><svg class="ic"><use href="#i-text"/></svg>Nội dung</h2>
+    <section class="coll">
+      <h2 tabindex="0" role="button"><svg class="ic"><use href="#i-text"/></svg>Nội dung<svg class="ic chev"><use href="#i-chev"/></svg></h2>
       <textarea id="text" spellcheck="false"></textarea>
       <p class="hint">Mỗi dòng gõ ở đây là một dòng luyện. Dòng quá dài sẽ tự xuống dòng. Để trống một dòng nếu muốn chèn một dòng kẻ trống.</p>
     </section>
 
-    <section>
-      <h2><svg class="ic"><use href="#i-pen"/></svg>Kiểu chữ tô</h2>
+    <section class="coll">
+      <h2 tabindex="0" role="button"><svg class="ic"><use href="#i-pen"/></svg>Kiểu chữ tô<svg class="ic chev"><use href="#i-chev"/></svg></h2>
       <div class="seg" id="modeSeg">
         <button data-v="fade"><svg class="ic"><use href="#i-fade"/></svg>Chữ mờ</button>
         <button data-v="dash"><svg class="ic"><use href="#i-dash"/></svg>Nét đứt</button>
@@ -125,8 +148,8 @@
       <div class="row"><label>Màu chữ tô</label><div class="ctl"><input type="color" id="traceColor"><span class="hint" style="margin:0">Nên dùng màu xám.</span></div></div>
     </section>
 
-    <section>
-      <h2><svg class="ic"><use href="#i-type"/></svg>Phông &amp; cỡ chữ</h2>
+    <section class="coll">
+      <h2 tabindex="0" role="button"><svg class="ic"><use href="#i-type"/></svg>Phông &amp; cỡ chữ<svg class="ic chev"><use href="#i-chev"/></svg></h2>
       <div class="row"><label>Phông chữ</label><div class="ctl"><select id="font"></select></div></div>
       <div class="row"><label></label><div class="ctl"><button class="small-btn" id="btnFont"><svg class="ic"><use href="#i-plus"/></svg>Thêm phông từ máy…</button><input type="file" id="fontFile" accept=".ttf,.otf,.woff,.woff2" multiple hidden></div></div>
       <label class="check"><input type="checkbox" id="autoFit"> Tự khớp chữ với ô li (chữ thường cao 2 li)</label>
@@ -134,8 +157,8 @@
       <div class="row"><label>Giãn chữ</label><div class="ctl"><input type="range" id="spacing" min="0" max="4" step="0.1"></div><span class="val" id="spacingV"></span></div>
     </section>
 
-    <section>
-      <h2><svg class="ic"><use href="#i-grid"/></svg>Giấy</h2>
+    <section class="coll">
+      <h2 tabindex="0" role="button"><svg class="ic"><use href="#i-grid"/></svg>Giấy<svg class="ic chev"><use href="#i-chev"/></svg></h2>
       <div class="row"><label>Kiểu giấy</label><div class="ctl"><select id="paper">
         <option value="oli4">Vở 4 ô li</option>
         <option value="oli5">Vở 5 ô li</option>
@@ -156,15 +179,15 @@
       </select></div></div>
     </section>
 
-    <section>
-      <h2><svg class="ic"><use href="#i-rows"/></svg>Bố cục luyện viết</h2>
+    <section class="coll">
+      <h2 tabindex="0" role="button"><svg class="ic"><use href="#i-rows"/></svg>Bố cục luyện viết<svg class="ic chev"><use href="#i-chev"/></svg></h2>
       <label class="check"><input type="checkbox" id="model"> Dòng mẫu chữ đậm ở đầu mỗi câu</label>
       <div class="row"><label>Số dòng tô</label><div class="ctl"><input type="range" id="repeat" min="0" max="10" step="1"></div><span class="val" id="repeatV"></span></div>
       <div class="row"><label>Dòng trống tự viết</label><div class="ctl"><input type="range" id="blankAfter" min="0" max="6" step="1"></div><span class="val" id="blankAfterV"></span></div>
     </section>
 
-    <section>
-      <h2><svg class="ic"><use href="#i-heading"/></svg>Đầu trang</h2>
+    <section class="coll">
+      <h2 tabindex="0" role="button"><svg class="ic"><use href="#i-heading"/></svg>Đầu trang<svg class="ic chev"><use href="#i-chev"/></svg></h2>
       <div class="row"><label>Tiêu đề</label><div class="ctl"><input type="text" id="title" placeholder="VD: Bài 5 – Ca dao"></div></div>
       <label class="check"><input type="checkbox" id="header"> Dòng “Họ và tên / Lớp / Ngày”</label>
     </section>
@@ -175,7 +198,15 @@
     </section>
   </aside>
 
-  <main id="preview"></main>
+  <div class="resizer" id="resizer" title="Kéo để đổi độ rộng"></div>
+
+  <div class="stage">
+    <div class="viewseg" id="viewSeg">
+      <button data-v="1" title="Xem từng trang"><svg class="ic"><use href="#i-page1"/></svg><span>1 trang</span></button>
+      <button data-v="2" title="Xem 2 trang cạnh nhau"><svg class="ic"><use href="#i-page2"/></svg><span>2 trang</span></button>
+    </div>
+    <main id="preview"></main>
+  </div>
 </div>
 <div id="printArea"></div>
 <div class="toast" id="toast"></div>
@@ -204,7 +235,7 @@ const DEFAULTS = {
   text: DEFAULT_TEXT, mode:'fade', fade:28, stroke:0.35, dash:1.2, gap:0.9, traceColor:'#555555',
   font:'hp4b', autoFit:true, pt:40, spacing:0.4,
   paper:'oli4', li:2.5, rowCells:'2', gridColor:'tim',
-  model:true, repeat:2, blankAfter:1, title:'', header:true, view:'1'
+  model:true, repeat:2, blankAfter:1, title:'', header:true, view:'1', sideW:360
 };
 const STORE_KEY = 'tapviet.v1';
 let cfg = {...DEFAULTS};
@@ -645,7 +676,10 @@ function renderPreview(){
   }
   const spread = cfg.view==='2';
   box.classList.toggle('spread', spread);
-  const cssW = spread ? Math.max(260, Math.min((box.clientWidth - 48 - 22)/2, 640)) : Math.min(box.clientWidth - 48, 820);
+  const cs = getComputedStyle(box);
+  const avail = box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+  const gapX = spread ? parseFloat(cs.columnGap)||22 : 0;
+  const cssW = Math.max(120, spread ? Math.min((avail - gapX)/2, 640) : Math.min(avail, 820));
   const dpr = Math.min(window.devicePixelRatio||1, 2.5);
   [...box.children].forEach((w,i)=>{
     const c = w.querySelector('canvas');
@@ -795,8 +829,32 @@ function bind(){
   window.addEventListener('resize', schedule);
 }
 
+/* ===== Kéo đổi độ rộng thanh bên ===== */
+const SIDE_MIN = 270, SIDE_MAX = 640;
+function applySideW(){ cfg.sideW = Math.max(SIDE_MIN, Math.min(SIDE_MAX, +cfg.sideW||360, window.innerWidth-360)); document.querySelector('.app').style.setProperty('--sideW', cfg.sideW+'px'); }
+function bindResizer(){
+  const r = $('resizer');
+  r.addEventListener('pointerdown', e=>{
+    e.preventDefault(); r.setPointerCapture(e.pointerId); r.classList.add('drag'); document.body.classList.add('resizing');
+    const move = ev=>{ cfg.sideW = ev.clientX; applySideW(); schedule(); };
+    const up = ()=>{ r.classList.remove('drag'); document.body.classList.remove('resizing'); r.removeEventListener('pointermove',move); r.removeEventListener('pointerup',up); r.removeEventListener('pointercancel',up); save(); };
+    r.addEventListener('pointermove', move); r.addEventListener('pointerup', up); r.addEventListener('pointercancel', up);
+  });
+  r.addEventListener('dblclick', ()=>{ cfg.sideW=360; applySideW(); schedule(); });
+}
+/* ===== Thu gọn / mở rộng các mục ===== */
+function bindCollapse(){
+  document.querySelectorAll('section.coll').forEach((sec,i)=>{
+    if(i>0) sec.classList.add('collapsed');            // mặc định: chỉ mở mục Nội dung
+    const h = sec.querySelector('h2');
+    const tog = ()=>sec.classList.toggle('collapsed');
+    h.addEventListener('click', tog);
+    h.addEventListener('keydown', e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); tog(); } });
+  });
+}
+
 (async function init(){
-  syncUI(); bind();
+  syncUI(); bind(); bindCollapse(); bindResizer(); applySideW();
   await loadEmbeddedFonts();
   await document.fonts.ready;
   renderPreview();
