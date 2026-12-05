@@ -243,6 +243,8 @@
         <div class="row"><label>Khoảng hở</label><div class="ctl"><input type="range" id="gap" min="0.2" max="2.5" step="0.1"></div><span class="val" id="gapV"></span></div>
         <p class="hint">Nét đứt là một đường duy nhất chạy giữa nét chữ, để trẻ tô theo như đường bút. Nét nên dày từ 0,25 mm trở lên để máy in không làm mất nét.</p>
       </div>
+      <label class="check"><input type="checkbox" id="strokeGuide"> <span>Số thứ tự và <b>hướng đi của nét</b> trên chữ mẫu (chữ thường)</span></label>
+      <label class="check"><input type="checkbox" id="startDot"> <span>Chấm đỏ đánh dấu <b>điểm đặt bút</b></span></label>
       <div class="row"><label>Màu chữ tô</label><div class="ctl"><input type="color" id="traceColor"><span class="hint" style="margin:0">Nên dùng màu xám.</span></div></div>
     </section>
 
@@ -334,7 +336,7 @@ const FONTS = [
 const DEFAULT_TEXT = "Công cha như núi Thái Sơn\nNghĩa mẹ như nước trong nguồn chảy ra\nMột lòng thờ mẹ kính cha\nCho tròn chữ hiếu mới là đạo con";
 const DEFAULTS = {
   text: DEFAULT_TEXT, mode:'fade', fade:28, stroke:0.35, dash:1.2, gap:0.9, traceColor:'#555555',
-  font:'hp4b', autoFit:true, pt:40, spacing:0.4,
+  startDot:true, strokeGuide:true, font:'hp4b', autoFit:true, pt:40, spacing:0.4,
   paper:'oli4', li:2.5, rowCells:'2', gridColor:'tim',
   model:true, repeat:2, blankAfter:1, title:'', header:true, view:'1', sideW:360,
   kind:'letter', marginL:25, duplex:false,
@@ -849,7 +851,7 @@ function mathRows(probs, G, o, answers){
       const sp = tokSpan(v);
       if(v && v.box) cur.items.push({t: answers ? v.ans : '', col, span:sp, style:'box', ans:answers});
       else if(typeof v==='string') cur.items.push({t:v==='-'?'−':v, col, span:1, style:'op'});
-      else cur.items.push({t:String(v), col, span:sp, style: o.mathStyle==='trace' ? 'trace' : 'model'});
+      else cur.items.push({t:String(v), col, span:sp, style: o.mathStyle==='trace' ? 'trace' : 'model', noDot:true});
       if(p.type==='seq' && k<p.tokens.length-1){ cur.items.push({t:',', col:col+sp, span:1, style:'comma'}); col += sp + 1; } else col += sp;
     });
     slot = twoCol ? slot+1 : 2;
@@ -920,7 +922,11 @@ function drawHeader(ctx, s, L){
 }
 
 /* Vẽ một chuỗi chữ tại (x, y) tính bằng px; style: model | trace; a: hệ số đậm nhạt */
-function drawGlyphs(ctx, s, text, x, y, style, a, L){
+function drawGlyphs(ctx, s, text, x, y, style, a, L, markAll){
+  drawGlyphsRaw(ctx, s, text, x, y, style, a, L);
+  if(cfg.startDot && typeof START_POINTS!=='undefined') drawStartDots(ctx, s, text, x, y, L, markAll);
+}
+function drawGlyphsRaw(ctx, s, text, x, y, style, a, L){
   const fam = L.font.fam;
   ctx.save();
   setFont(ctx, fam, L.fontMM*s, (+cfg.spacing)*s);
@@ -978,6 +984,87 @@ function drawGlyphs(ctx, s, text, x, y, style, a, L){
   }
   ctx.restore();
 }
+/* Chấm đặt bút: lấy vị trí gần đúng trong bảng START_POINTS rồi hút vào nét chữ gần nhất */
+function startKey(ch){
+  if(START_POINTS[ch]) return ch;
+  const b = ch.normalize('NFD')[0];
+  if(START_POINTS[b]) return b;
+  const lo = b.toLowerCase();
+  return (lo===b && START_POINTS[lo]) ? lo : null;   // chữ hoa chỉ khi có trong bảng
+}
+function nearestOnPaths(paths, px, py){
+  let best=null, bd=Infinity;
+  for(const p of paths){
+    if(p.length===1){ const d=Math.hypot(p[0][0]-px,p[0][1]-py); if(d<bd){bd=d;best=p[0];} continue; }
+    for(let i=1;i<p.length;i++){
+      const [ax,ay]=p[i-1], [bx,by]=p[i], dx=bx-ax, dy=by-ay, L2=dx*dx+dy*dy||1e-9;
+      const t=Math.max(0,Math.min(1,((px-ax)*dx+(py-ay)*dy)/L2)), qx=ax+t*dx, qy=ay+t*dy, d=Math.hypot(qx-px,qy-py);
+      if(d<bd){bd=d;best=[qx,qy];}
+    }
+  }
+  return best ? {pt:best, d:bd} : null;
+}
+function drawStartDots(ctx, s, text, x, y, L, markAll){
+  const fam = L.font.fam, chars = [...text];
+  ctx.save();
+  for(let i=0;i<chars.length;i++){
+    const ch = chars[i];
+    if(ch===' ' || (!markAll && i>0 && chars[i-1]!==' ')) continue;
+    const key = startKey(ch); if(!key) continue;
+    const [fx, fyLi] = START_POINTS[key];
+    setFont(ctx, fam, L.fontMM*s, (+cfg.spacing)*s);
+    const ox = x + (i ? ctx.measureText(chars.slice(0,i).join('')).width : 0);
+    setFont(ctx, fam, L.fontMM*s, 0);
+    const m = ctx.measureText(ch);
+    const left = -m.actualBoundingBoxLeft/s, right = m.actualBoundingBoxRight/s;       // mm, so với gốc chữ
+    const tx = left + fx*(right-left), ty = -fyLi*L.li;
+    const near = nearestOnPaths(centerline(ch, fam, L.fontMM, 0), tx, ty);
+    const [qx, qy] = (near && near.d < 2.2*L.li) ? near.pt : [tx, ty];
+    const r = Math.max(0.36*L.li, 0.7)*s;
+    ctx.beginPath(); ctx.arc(ox + qx*s, y + qy*s, r, 0, Math.PI*2);
+    ctx.fillStyle = '#e03b3b'; ctx.fill();
+    ctx.lineWidth = Math.max(0.15*s, 0.5); ctx.strokeStyle = '#fff'; ctx.stroke();
+  }
+  ctx.restore();
+}
+/* Hướng đi của nét: số thứ tự + mũi tên, co giãn theo bề rộng chữ của phông */
+function drawStrokeGuide(ctx, s, text, x, y, L){
+  const fam = L.font.fam, chars = [...text], li = L.li, COL = '#1d64c8';
+  ctx.save();
+  for(let i=0;i<chars.length;i++){
+    const ch = chars[i], base = ch.normalize('NFD')[0];
+    const g = STROKES[ch] || STROKES[base]; if(!g || base!==base.toLowerCase()) continue;
+    setFont(ctx, fam, L.fontMM*s, (+cfg.spacing)*s);
+    const ox = x + (i ? ctx.measureText(chars.slice(0,i).join('')).width : 0);
+    setFont(ctx, fam, L.fontMM*s, 0);
+    const m = ctx.measureText(ch), left = ox - m.actualBoundingBoxLeft, inkW = (m.actualBoundingBoxLeft + m.actualBoundingBoxRight);
+    const sx = inkW / (g.w*li*s);                                   // co giãn ngang theo phông
+    const X = v => left + v*li*s*sx, Y = v => y - v*li*s;
+    const lw = Math.max(0.13*s, li*0.05*s, 0.6), head = li*0.32*s;
+    ctx.strokeStyle = ctx.fillStyle = COL; ctx.lineWidth = lw; ctx.lineCap='round'; ctx.lineJoin='round'; ctx.setLineDash([]);
+    const arrowHead = (x2,y2,ang) => { ctx.beginPath(); ctx.moveTo(x2,y2);
+      ctx.lineTo(x2 - head*Math.cos(ang-0.45), y2 - head*Math.sin(ang-0.45));
+      ctx.lineTo(x2 - head*Math.cos(ang+0.45), y2 - head*Math.sin(ang+0.45)); ctx.closePath(); ctx.fill(); };
+    for(const mk of g.m){
+      if(mk[0]==='n'){
+        ctx.font = `bold ${li*0.95*s}px Arial, sans-serif`; ctx.textAlign='center'; ctx.textBaseline='middle';
+        ctx.lineWidth = Math.max(li*0.25*s,1); ctx.strokeStyle='#fff'; ctx.strokeText(mk[1], X(mk[2]), Y(mk[3]));
+        ctx.fillText(mk[1], X(mk[2]), Y(mk[3])); ctx.strokeStyle = COL; ctx.lineWidth = lw;
+      } else if(mk[0]==='l'){
+        const x1=X(mk[1]), y1=Y(mk[2]), x2=X(mk[3]), y2=Y(mk[4]);
+        ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke(); arrowHead(x2,y2,Math.atan2(y2-y1,x2-x1));
+      } else if(mk[0]==='a'){
+        const [ , cx, cy, r, a0, a1] = mk, R = r*0.85*li*s, CX = X(cx), CY = Y(cy);
+        const t0 = -a0*Math.PI/180, t1 = -a1*Math.PI/180, ccw = a1 > a0;
+        ctx.beginPath(); ctx.arc(CX, CY, R, t0, t1, ccw); ctx.stroke();
+        const ex = CX + R*Math.cos(t1), ey = CY + R*Math.sin(t1);
+        const tang = t1 + (ccw ? -Math.PI/2 : Math.PI/2);
+        arrowHead(ex + Math.cos(tang)*head*0.3, ey + Math.sin(tang)*head*0.3, tang);
+      }
+    }
+  }
+  ctx.restore();
+}
 function drawText(ctx, s, row, y, L){
   drawGlyphs(ctx, s, row.text, L.textX*s, y, row.kind==='model' ? 'model' : 'trace', row.alpha, L);
 }
@@ -1018,7 +1105,9 @@ function drawCells(ctx, s, row, yMM, L){
       drawOp(ctx, s, it.t, cx, yMM, L, MODEL_COLOR); continue;
     }
     const tw = textWidthMM(it.t, L.font.fam, L.fontMM, +cfg.spacing);
-    drawGlyphs(ctx, s, it.t, (cx - tw/2)*s, yMM*s, it.style, it.alpha, L);
+    if(it.noDot) drawGlyphsRaw(ctx, s, it.t, (cx - tw/2)*s, yMM*s, it.style, it.alpha, L);
+    else drawGlyphs(ctx, s, it.t, (cx - tw/2)*s, yMM*s, it.style, it.alpha, L, cfg.kind==='letter' || /^\d+$/.test(it.t));
+    if(it.style==='model' && cfg.kind==='letter' && cfg.strokeGuide && typeof STROKES!=='undefined') drawStrokeGuide(ctx, s, it.t, (cx - tw/2)*s, yMM*s, L);
   }
 }
 function drawOp(ctx, s, ch, cx, yMM, L, color){
@@ -1200,7 +1289,7 @@ function syncUI(){
   $('text').value = cfg.text;
   for(const k of Object.keys(fmt)){ $(k).value = cfg[k]; $(k+'V').textContent = fmt[k](cfg[k]); }
   for(const k of ['traceColor','paper','rowCells','gridColor','title']) $(k).value = cfg[k];
-  for(const k of ['autoFit','model','header','duplex']) $(k).checked = !!cfg[k];
+  for(const k of ['autoFit','model','header','duplex','startDot','strokeGuide']) $(k).checked = !!cfg[k];
   fillFontSelect();
   syncKind();
   updateMode();
@@ -1225,7 +1314,7 @@ function bind(){
   for(const k of Object.keys(fmt)) $(k).addEventListener('input', e=>{ cfg[k]=+e.target.value; $(k+'V').textContent=fmt[k](cfg[k]); schedule(); });
   for(const k of ['traceColor','paper','rowCells','gridColor','font']) $(k).addEventListener('input', e=>{ cfg[k]=e.target.value; updateFontHint(); schedule(); });
   $('title').addEventListener('input', e=>{ cfg.title=e.target.value; cfg.titleAuto=false; schedule(); });
-  for(const k of ['autoFit','model','header','duplex']) $(k).addEventListener('change', e=>{ cfg[k]=e.target.checked; updateMode(); schedule(); });
+  for(const k of ['autoFit','model','header','duplex','startDot','strokeGuide']) $(k).addEventListener('change', e=>{ cfg[k]=e.target.checked; updateMode(); schedule(); });
   document.querySelectorAll('#modeSeg button').forEach(b=>b.addEventListener('click', ()=>{ cfg.mode=b.dataset.v; updateMode(); schedule(); }));
   document.querySelectorAll('#viewSeg button').forEach(b=>b.addEventListener('click', ()=>{ cfg.view=b.dataset.v; updateMode(); schedule(); }));
   $('btnFont').addEventListener('click', ()=>$('fontFile').click());
