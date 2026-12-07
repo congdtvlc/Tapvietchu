@@ -390,6 +390,7 @@ const STROKES = {
      ['C', x1,y1, x2,y2, x,y]          đường cong (Bézier)
      ['E', cx,cy, rx,ry, gócĐầu, gócCuối]  cung elip (độ; 0 = phải, 90 = lên; tăng = ngược chiều kim đồng hồ) */
 const BASIC_STROKES = [
+  {id:'hat',     ten:'Nét hất',        nhom:'Nét thẳng', w:1,   path:[['M',0,0.1],['C',0.3,0.3, 0.7,0.8, 1,1.35]]},
   {id:'ngang',   ten:'Nét ngang',      nhom:'Nét thẳng', w:2,   path:[['M',0,1],['L',2,1]]},
   {id:'so',      ten:'Nét sổ',         nhom:'Nét thẳng', w:0.6, path:[['M',0.3,2],['L',0.3,0]]},
   {id:'xientrai',ten:'Nét xiên trái',  nhom:'Nét thẳng', w:1,   path:[['M',0,2],['L',1,0]]},
@@ -406,3 +407,160 @@ const BASIC_STROKES = [
   {id:'thattren',ten:'Nét thắt trên',  nhom:'Nét thắt',  w:2,   path:[['M',0.1,0],['L',0.75,1.75],['C',0.85,2.15, 0.45,2.25, 0.45,1.95],['C',0.45,1.7, 0.9,1.65, 1.3,1.75],['C',1.7,1.85, 1.95,1.5, 2,1.2]]},
   {id:'thatgiua',ten:'Nét thắt giữa',  nhom:'Nét thắt',  w:2.5, path:[['M',0,1],['C',0.3,1.7, 0.85,2.05, 1.2,1.97],['C',1.6,1.88, 1.6,1.35, 1.25,1.15],['C',0.95,0.98, 0.75,1.25, 0.95,1.38],['C',1.2,1.52, 1.45,1.25, 1.45,0.75],['C',1.45,0.05, 1.85,-0.1, 2.1,0.2],['C',2.28,0.45, 2.4,0.75, 2.5,1]]},
 ];
+
+/* ---------- 7. TIẾNG CÓ NGHĨA (bài tập ghép âm – chế độ Chữ cái) ----------
+   Mỗi dòng:   tiếng: gợi ý nghĩa | hình (emoji, có thể bỏ trống)
+   App tự tách âm đầu + phần còn lại (b + à, ch + ó, qu + à…).
+   Chỉ những tiếng có trong danh sách này mới được dùng để ra bài, nên trẻ không gặp tiếng vô nghĩa.
+   (Bản soạn sẵn – cần phụ huynh/giáo viên duyệt) */
+const TIENG_DATA = `
+bà: bà nội | 👵
+bé: em bé | 👶
+bê: con bê | 🐄
+bò: con bò | 🐄
+bơ: quả bơ | 🥑
+bố: bố mẹ | 👨
+bí: quả bí | 🎃
+bể: bể cá | 🐠
+ca: ca hát | 🎤
+cá: con cá | 🐟
+cà: quả cà | 🍆
+cô: cô giáo | 👩‍🏫
+cờ: lá cờ | 🚩
+cú: con cú | 🦉
+cụ: cụ già | 👴
+dê: con dê | 🐐
+dế: con dế | 🦗
+dù: cái dù | ☂️
+đá: hòn đá | 🪨
+đò: con đò | 🛶
+đỗ: hạt đỗ | 🫘
+đi: đi bộ | 🚶
+đỏ: màu đỏ | 🟥
+gà: con gà | 🐔
+gỗ: khúc gỗ | 🪵
+hổ: con hổ | 🐯
+hồ: hồ nước | 🏞️
+hề: chú hề | 🤡
+hè: mùa hè | ☀️
+hà: hà mã | 🦛
+kẻ: thước kẻ | 📏
+lá: chiếc lá | 🍃
+lê: quả lê | 🍐
+lọ: lọ hoa | 🏺
+mẹ: mẹ yêu | 👩
+mũ: cái mũ | 🧢
+mơ: quả mơ | 🍑
+mì: bát mì | 🍜
+nơ: cái nơ | 🎀
+nụ: nụ hoa | 🌷
+rổ: cái rổ | 🧺
+rễ: rễ cây | 🌱
+sẻ: chim sẻ | 🐦
+số: con số | 🔢
+sò: con sò | 🦪
+tô: cái tô | 🥣
+tủ: cái tủ | 🗄️
+tê: tê giác | 🦏
+vẽ: tập vẽ | 🎨
+vở: quyển vở | 📓
+ví: cái ví | 👛
+xe: xe đạp | 🚲
+xô: cái xô | 🪣
+xu: đồng xu | 🪙
+chó: con chó | 🐕
+chè: chè xanh | 🍵
+nhà: ngôi nhà | 🏠
+thỏ: con thỏ | 🐰
+khỉ: con khỉ | 🐒
+ghế: cái ghế | 🪑
+giỏ: cái giỏ | 🧺
+ngô: bắp ngô | 🌽
+nghé: con nghé | 🐃
+phở: bát phở | 🍲
+quà: món quà | 🎁
+trà: ấm trà | 🫖
+tre: cây tre | 🎋
+`;
+
+/* Cặp chữ dễ nhầm (bài tập phân biệt) */
+const CONFUSABLE = [['b','d'],['p','q'],['m','n'],['l','h'],['s','x'],['ch','tr'],['g','gh'],['c','k'],['ng','ngh']];
+
+/* ---------- 8. CẶP VẦN DỄ LẪN (bài tập V4 – chế độ Vần) ----------
+   Mỗi dòng:   vần1/vần2: từ 🙂, từ 🙂 | từ 🙂, từ 🙂
+   (từ bên trái chứa vần1, bên phải chứa vần2; hình có thể bỏ trống) – đã duyệt */
+const RHYME_PAIRS_DATA = `
+an/ang: cái bàn 🪑, hoa lan 🌸 | cây bàng 🌳, trang sách 📖
+ăn/ăng: khăn mặt 🧣, cái chăn 🛏️ | ánh trăng 🌙, cái răng 🦷
+ân/âng: cái cân ⚖️, bàn chân 🦶 | nhà tầng 🏢, vâng lời 🙇
+en/eng: hoa sen 🪷, cái đèn 💡 | cái xẻng 🪏, cái kẻng 🔔
+ên/ênh: ngọn nến 🕯️, con sên 🐌 | bập bênh 🛝, con kênh 🛶
+in/inh: đèn pin 🔦, số chín 9️⃣ | cái kính 👓, bình hoa 🏺
+un/ung: con giun 🪱, bún chả 🍜 | cái thùng 📦, quả sung 🍈
+on/ong: con voi 🐘, ngon miệng 😋 | con ong 🐝, quả bóng ⚽
+ôn/ông: số bốn 4️⃣, con chồn 🦦 | dòng sông 🏞️, cái trống 🥁
+ai/ay: con nai 🦌, quả vải 🍒 | máy bay ✈️, bàn tay ✋
+ao/au: ngôi sao ⭐, con cáo 🦊 | rau cải 🥬, quả cau 🌴
+âu/ao: con trâu 🐃, cây cầu 🌉 | con dao 🔪, bao gạo 🛍️
+iu/ưu: cái rìu 🪓, líu lo 🐦 | con cừu 🐑, quả lựu 🍎
+ui/uôi: cái túi 👜, ngọn núi ⛰️ | quả chuối 🍌, dòng suối 🏞️
+ưi/ươi: gửi thư ✉️, ngửi hoa 🌺 | quả bưởi 🍊, cái lưới 🥅
+at/ac: bãi cát 🏖️, ca hát 🎤 | bác sĩ 🧑‍⚕️, âm nhạc 🎵
+ăt/ăc: đôi mắt 👀, cắt tóc ✂️ | mắc áo 🧥, màu sắc 🌈
+ât/âc: mặt đất 🌍, con vật 🐾 | quả gấc 🍅, bậc thang 🪜
+ot/oc: chim hót 🐦, quả ngọt 🍬 | con sóc 🐿️, đi học 🎒
+ôt/ôc: cà rốt 🥕, số một 1️⃣ | con ốc 🐌, cái cốc 🥛
+ut/uc: cái bút ✏️, phút chốc ⏱️ | hoa cúc 🌼, cây trúc 🎋
+ưt/ưc: mứt Tết 🍬, đứt dây 🧵 | con mực 🦑, sức khỏe 💪
+it/ich: con vịt 🦆, quả mít 🍈 | tờ lịch 📅, chích chòe 🐦
+êt/êch: ngày Tết 🧧, dệt vải 🧶 | con ếch 🐸, lệch lạc ↗️
+anh/ach: quả chanh 🍋, màu xanh 💚 | quyển sách 📕, nhà khách 🏨
+iên/iêng: cô tiên 🧚, bờ biển 🌊 | cái chiêng 🔔, siêng năng 💪
+uôn/uông: chuồn chuồn 🪰, khuôn mặt 🙂 | cái chuông 🔔, rau muống 🥬
+ươn/ương: khu vườn 🌳, con lươn 🐍 | cái giường 🛏️, tấm gương 🪞
+ươc/ươt: giọt nước 💧, cái thước 📏 | lướt sóng 🏄, cầu trượt 🛝
+oan/oang: bé ngoan 😊, học toán ➗ | áo choàng 🧥, khoang tàu 🚃
+`;
+
+/* ---------- 9. HÌNH CHO TỪ (bài tập chế độ Vần) ----------
+   từ: emoji   – từ không có trong danh sách sẽ không có hình */
+const WORD_PICS_DATA = `
+con chó: 🐕 | ngôi nhà: 🏠 | quả nho: 🍇 | con thỏ: 🐰 | lá thư: ✉️ | bát phở: 🍲 | con khỉ: 🐒 | cái ghế: 🪑
+con nghé: 🐃 | cây tre: 🎋 | cá trê: 🐟 | cái giỏ: 🧺 | con quạ: 🐦‍⬛ | bắp ngô: 🌽 | con ngựa: 🐴 | con nai: 🦌
+quả vải: 🍒 | con voi: 🐘 | cái còi: 📯 | cái gối: 🛏️ | thổi còi: 📯 | đi bơi: 🏊 | đồ chơi: 🧸 | ngọn núi: ⛰️
+cái túi: 👜 | gửi thư: ✉️ | ngửi hoa: 🌺 | bàn tay: ✋ | máy bay: ✈️ | đám mây: ☁️ | cây cối: 🌳 | ngôi sao: ⭐
+con cáo: 🦊 | con mèo: 🐈 | cái kéo: ✂️ | rau cải: 🥬 | quả cau: 🌴 | con trâu: 🐃 | cây cầu: 🌉 | cái rìu: 🪓
+con cừu: 🐑 | quả lựu: 🍎 | quả cam: 🍊 | số tám: 8️⃣ | cây nấm: 🍄 | đom đóm: ✨ | con tôm: 🦐 | bát cơm: 🍚
+que kem: 🍦 | ban đêm: 🌃 | con chim: 🐦 | màu tím: 🟣 | chùm nho: 🍇 | cái bàn: 🪑 | hoa lan: 🌸 | khăn mặt: 🧣
+cái chăn: 🛏️ | cái cân: ⚖️ | sân chơi: 🛝 | con ong: 🐝 | số bốn: 4️⃣ | con chồn: 🦦 | con lợn: 🐷 | hoa sen: 🪷
+đèn pin: 🔦 | ngọn nến: 🕯️ | con sên: 🐌 | số chín: 9️⃣ | con giun: 🪱 | bún chả: 🍜 | cây bàng: 🌳 | trang sách: 📖
+ánh trăng: 🌙 | cái răng: 🦷 | nhà tầng: 🏢 | quả bóng: ⚽ | dòng sông: 🏞️ | cái trống: 🥁 | cái thùng: 📦 | củ gừng: 🫚
+quả trứng: 🥚 | quả chanh: 🍋 | màu xanh: 💚 | bập bênh: 🛝 | cái kính: 👓 | bình hoa: 🏺 | xe đạp: 🚲 | cái cặp: 🎒
+con cọp: 🐯 | cái hộp: 📦 | lốp xe: 🛞 | lớp học: 🏫 | tia chớp: ⚡ | đôi dép: 🩴 | nhà bếp: 🍳 | búp bê: 🪆
+chụp ảnh: 📷 | bãi cát: 🏖️ | ca hát: 🎤 | đôi mắt: 👀 | cắt tóc: ✂️ | mặt đất: 🌍 | chim hót: 🐦 | cà rốt: 🥕
+số một: 1️⃣ | quả ớt: 🌶️ | cái vợt: 🏸 | con vẹt: 🦜 | ngày Tết: 🧧 | con vịt: 🦆 | cái bút: ✏️ | bút chì: ✏️
+bác sĩ: 🧑‍⚕️ | âm nhạc: 🎵 | mắc áo: 🧥 | màu sắc: 🌈 | bậc thang: 🪜 | con sóc: 🐿️ | đi học: 🎒 | con ốc: 🐌
+cái cốc: 🥛 | hoa cúc: 🌼 | cây trúc: 🎋 | con mực: 🦑 | quyển sách: 📕 | con ếch: 🐸 | tờ lịch: 📅 | cây mía: 🎋
+con cua: 🦀 | con rùa: 🐢 | quả dưa: 🍉 | trời mưa: 🌧️ | bờ biển: 🌊 | cô tiên: 🧚 | yên xe: 🚲 | tập viết: ✍️
+cánh diều: 🪁 | quả chuối: 🍌 | dòng suối: 🏞️ | cánh buồm: ⛵ | chuồn chuồn: 🪰 | khuôn mặt: 🙂 | cái chuông: 🔔 | rau muống: 🥬
+con chuột: 🐭 | quả bưởi: 🍊 | cái lưới: 🥅 | con hươu: 🦌 | con bướm: 🦋 | khu vườn: 🌳 | con lươn: 🐍 | cái giường: 🛏️
+tấm gương: 🪞 | lướt sóng: 🏄 | cầu trượt: 🛝 | giọt nước: 💧 | cái thước: 📏 | bông hoa: 🌸 | cái loa: 📢 | quê hương: 🏡
+tàu thủy: 🚢 | củ khoai: 🍠 | điện thoại: 📱 | bé ngoan: 😊 | học toán: ➗ | áo choàng: 🧥 | hoàng hôn: 🌇 | hoạt hình: 📺
+mùa xuân: 🌸 | con thuyền: ⛵ | kể chuyện: 📖 | bông tuyết: ❄️ | trăng khuyết: 🌙 | khoanh tay: 🙇
+`;
+
+/* ---------- 10. CẤU TẠO CHỮ THƯỜNG TỪ NÉT CƠ BẢN (bài tập Luyện nét) ----------
+   chữ: [các nét theo thứ tự viết]   – mã nét xem ở phần 6 (hat, ngang, so, mocnguoc, congkin…)
+   (Bản soạn sẵn – cần phụ huynh/giáo viên duyệt) */
+const LETTER_STROKES = {
+  a:['congkin','mocnguoc'],            b:['khuyettren','thattren'],        c:['conghophai'],
+  d:['congkin','mocnguoc'],            'đ':['congkin','mocnguoc','ngang'], e:['thatgiua'],
+  g:['congkin','khuyetduoi'],          h:['khuyettren','mochaidau'],       i:['hat','mocnguoc'],
+  k:['khuyettren','thatgiua'],         l:['khuyettren'],                   m:['mocxuoi','mocxuoi','mochaidau'],
+  n:['mocxuoi','mochaidau'],           o:['congkin'],                      p:['hat','so','mochaidau'],
+  q:['congkin','so'],                  r:['hat','thattren','mocnguoc'],    s:['hat','thattren','conghotrai'],
+  t:['hat','mocnguoc','ngang'],        u:['hat','mocnguoc','mocnguoc'],    v:['mochaidau','thattren'],
+  x:['conghotrai','conghophai'],       y:['hat','mocnguoc','khuyetduoi'],
+};
+/* Thêm nét / dấu phụ để được chữ mới (bài tập "Thêm nét còn thiếu") */
+const LETTER_ADDONS = [['d','đ','nét ngang'],['o','ô','dấu mũ'],['o','ơ','dấu râu'],['a','ă','dấu trăng'],['a','â','dấu mũ'],['e','ê','dấu mũ'],['u','ư','dấu râu']];
