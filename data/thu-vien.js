@@ -564,3 +564,122 @@ const LETTER_STROKES = {
 };
 /* Thêm nét / dấu phụ để được chữ mới (bài tập "Thêm nét còn thiếu") */
 const LETTER_ADDONS = [['d','đ','nét ngang'],['o','ô','dấu mũ'],['o','ơ','dấu râu'],['a','ă','dấu trăng'],['a','â','dấu mũ'],['e','ê','dấu mũ'],['u','ư','dấu râu']];
+
+/* ---------- 11. CÂU GỢI Ý THEO CHỦ ĐỀ (bài T2 – Câu · Thơ) – đã duyệt ----------
+   chủ đề | hình | từ khoá (cách nhau bằng ·) | câu mẫu  (từ trong *dấu sao* là chỗ để trống ở mức Dễ) */
+const CAU_GOI_Y_DATA = `
+Con vật | 🐈 | mèo · bắt · chuột | Con *mèo* bắt chuột.
+Con vật | 🐕 | chó · giữ · nhà | Con *chó* giữ nhà.
+Con vật | 🐔 | gà · gáy · sáng | Con *gà* gáy ò ó o.
+Con vật | 🐄 | bò · ăn · cỏ | Con *bò* ăn cỏ.
+Con vật | 🐟 | cá · bơi · nước | Con *cá* bơi dưới nước.
+Con vật | 🐦 | chim · hót · cành | Chú *chim* hót trên cành.
+Con vật | 🐰 | thỏ · ăn · cà rốt | Con *thỏ* ăn cà rốt.
+Con vật | 🐘 | voi · vòi · dài | Con *voi* có cái vòi dài.
+Con vật | 🦆 | vịt · bơi · ao | Đàn *vịt* bơi dưới ao.
+Con vật | 🐝 | ong · hút · mật | Con *ong* hút mật hoa.
+Đồ vật | 🪑 | ghế · ngồi | Bé ngồi trên *ghế*.
+Đồ vật | ✏️ | bút · viết | Bé cầm *bút* để viết.
+Đồ vật | 📕 | sách · đọc | Bé đọc *sách*.
+Đồ vật | ⏰ | đồng hồ · giờ | *Đồng hồ* chỉ giờ.
+Đồ chơi | 🧸 | gấu bông · ôm | Bé ôm *gấu bông*.
+Đồ chơi | 🪁 | diều · bay | Cánh *diều* bay cao.
+Đồ chơi | ⚽ | bóng · lăn | Quả *bóng* lăn tròn.
+Đồ chơi | 🚗 | ô tô · chạy | Chiếc *ô tô* chạy nhanh.
+Gia đình | 👩 | mẹ · nấu cơm | *Mẹ* nấu cơm.
+Gia đình | 👨 | bố · đi làm | *Bố* đi làm.
+Gia đình | 👵 | bà · kể chuyện | *Bà* kể chuyện cho bé nghe.
+Gia đình | 👴 | ông · tưới cây | *Ông* tưới cây.
+Gia đình | 👶 | em bé · ngủ | *Em bé* ngủ ngoan.
+Đi học | 🏫 | trường · đến | Bé đến *trường*.
+Đi học | 👩‍🏫 | cô giáo · dạy | *Cô giáo* dạy bé học.
+Đi học | 📓 | vở · viết | Bé viết vào *vở*.
+Đi học | 🎒 | cặp · đeo | Bé đeo *cặp* đi học.
+Thiên nhiên | ☀️ | mặt trời · chiếu | *Mặt trời* chiếu sáng.
+Thiên nhiên | 🌸 | hoa · nở | *Hoa* nở rất đẹp.
+Thiên nhiên | 🌳 | cây · xanh | *Cây* xanh tốt.
+Thiên nhiên | 🌙 | trăng · sáng | *Trăng* sáng trên trời.
+Thiên nhiên | ⭐ | sao · lấp lánh | *Sao* lấp lánh.
+Thiên nhiên | 🌈 | cầu vồng · bảy màu | *Cầu vồng* có bảy màu.
+Thời tiết | 🌧️ | mưa · rơi | *Mưa* rơi lộp độp.
+Thời tiết | ☔ | ô · che | Trời mưa bé che *ô*.
+Thời tiết | 🧥 | áo ấm · lạnh | Trời lạnh bé mặc *áo ấm*.
+Ăn uống | 🍚 | cơm · ăn | Bé ăn *cơm*.
+Ăn uống | 🥛 | sữa · uống | Bé uống *sữa*.
+Ăn uống | 🍌 | chuối · vàng | Quả *chuối* màu vàng.
+Ăn uống | 🍉 | dưa hấu · đỏ | *Dưa hấu* ruột đỏ.
+Âm thanh | 🔔 | chuông · kêu | *Chuông* kêu reng reng.
+Âm thanh | 🥁 | trống · đánh | Bé đánh *trống* tùng tùng.
+Đi chơi | 🏖️ | biển · tắm | Bé tắm *biển*.
+Đi chơi | 🚲 | xe đạp · đạp | Bé đạp *xe đạp*.
+Đi chơi | 🛝 | cầu trượt · chơi | Bé chơi *cầu trượt*.
+Sở thích | 🎨 | vẽ · tranh | Bé thích *vẽ* tranh.
+Sở thích | 🎤 | hát · ca | Bé thích ca *hát*.
+Sở thích | 📖 | truyện · đọc | Bé thích đọc *truyện*.
+Ở nhà | 🧹 | quét · nhà | Bé *quét* nhà.
+Ở nhà | 🪴 | tưới · cây | Bé *tưới* cây.
+`;
+
+/* ---------- 12. TÁCH VẾ TỤC NGỮ (bài T4) – đã duyệt ----------
+   Mỗi dòng: vế 1 / vế 2.  Nếu vế 2 là cả dòng tiếp theo của bài thì ghi đủ cả hai dòng. */
+const TUC_NGU_VE_DATA = `
+Uống nước / nhớ nguồn
+Ăn quả / nhớ kẻ trồng cây
+Không thầy / đố mày làm nên
+Có công mài sắt / có ngày nên kim
+Học thầy / không tày học bạn
+Đi một ngày đàng / học một sàng khôn
+Tiên học lễ / hậu học văn
+Lá lành / đùm lá rách
+Một con ngựa đau / cả tàu bỏ cỏ
+Gần mực thì đen / gần đèn thì rạng
+Chuồn chuồn bay thấp thì mưa / Bay cao thì nắng bay vừa thì râm
+Ráng mỡ gà / có nhà thì giữ
+`;
+
+/* ---------- 13. CÂU HỎI ĐỌC HIỂU (bài T9) – đã duyệt ----------
+   tên bài | câu hỏi | lựa chọn ; lựa chọn ; lựa chọn   (đáp án đúng có dấu ✓) */
+const DOC_HIEU_DATA = `
+Công cha như núi Thái Sơn | Bài ca dao nói về ai? | 👨‍👩‍👧 Cha mẹ ✓ ; 👩‍🏫 Cô giáo ; 👫 Bạn bè
+Anh em như thể tay chân | Anh em được ví như gì? | ✋ Tay chân ✓ ; 🌳 Cây cối ; ⭐ Ngôi sao
+Ơn cha nặng lắm ai ơi | Mẹ mang con mấy tháng? | 9️⃣ Chín tháng ✓ ; 3️⃣ Ba tháng ; 1️⃣ Một tháng
+Gió mùa thu mẹ ru con ngủ | Mẹ làm gì cho con ngủ? | 🎶 Ru con ✓ ; 📖 Đọc sách ; 🍚 Nấu cơm
+Bầu ơi thương lấy bí cùng | Bầu và bí chung cái gì? | 🪴 Một giàn ✓ ; 🏠 Một nhà ; 🧺 Một rổ
+Nhiễu điều phủ lấy giá gương | Người trong một nước phải làm gì? | ❤️ Thương nhau ✓ ; 😠 Giận nhau ; 🏃 Chạy nhảy
+Con người có tổ có tông | Sông có gì? | 💧 Có nguồn ✓ ; 🐟 Có cá ; ⛵ Có thuyền
+Một cây làm chẳng nên non | Mấy cây chụm lại nên hòn núi cao? | 3️⃣ Ba cây ✓ ; 1️⃣ Một cây ; 2️⃣ Hai cây
+Ai ơi bưng bát cơm đầy | Bài ca dao nói về gì? | 🍚 Hạt cơm ✓ ; 🍜 Bát phở ; 🍞 Bánh mì
+Trong đầm gì đẹp bằng sen | Trong đầm, hoa gì đẹp nhất? | 🪷 Hoa sen ✓ ; 🌹 Hoa hồng ; 🌻 Hoa hướng dương
+Đường vô xứ Nghệ quanh quanh | Non xanh nước biếc đẹp như gì? | 🖼️ Như tranh ✓ ; 🎵 Như bài hát ; 📖 Như sách
+Con mèo mà trèo cây cau | Con mèo trèo lên cây gì? | 🌴 Cây cau ✓ ; 🌳 Cây bàng ; 🎋 Cây tre
+Con cò bé bé | Con cò đậu ở đâu? | 🎋 Cành tre ✓ ; 🏠 Mái nhà ; 🌳 Cây bàng
+Con vỏi con voi | Cái gì của con voi đi trước? | 🐘 Cái vòi ✓ ; 👂 Cái tai ; 〰️ Cái đuôi
+Con công hay múa | Bài đồng dao nói về con gì? | 🦚 Con công ✓ ; 🐔 Con gà ; 🦆 Con vịt
+Rềnh rềnh ràng ràng | Ngựa ông được ăn gì? | 🌿 Cỏ ✓ ; 🍚 Cơm ; 🍌 Chuối
+Dung dăng dung dẻ | Con gì được cho đi học? | 🐐 Con dê ✓ ; 🐸 Con cóc ; 🐔 Con gà
+Kéo cưa lừa xẻ | Ông thợ nào khỏe thì được làm gì? | 🍚 Về ăn cơm vua ✓ ; 😴 Đi ngủ ; 🏃 Chạy nhảy
+Chi chi chành chành | Bài đồng dao dùng khi nào? | 🎲 Khi chơi trò chơi ✓ ; 📚 Khi học bài ; 🍚 Khi ăn cơm
+Nu na nu nống | Củ khoai chấm gì? | 🍯 Mật ✓ ; 🧂 Muối ; 🥛 Sữa
+Uống nước nhớ nguồn | Câu tục ngữ dạy bé điều gì? | 🙏 Biết ơn ✓ ; 🏃 Chạy nhanh ; 😴 Ngủ sớm
+Có công mài sắt | Mài sắt lâu ngày sẽ thành gì? | 🪡 Cây kim ✓ ; 🔨 Cái búa ; 🔪 Con dao
+Lá lành đùm lá rách | Câu tục ngữ khuyên điều gì? | 🤝 Giúp đỡ nhau ✓ ; 😠 Cãi nhau ; 🙈 Trốn tránh
+Chuồn chuồn bay thấp thì mưa | Chuồn chuồn bay thấp thì trời thế nào? | 🌧️ Mưa ✓ ; ☀️ Nắng ; 🌥️ Râm
+Bé giúp mẹ | Bé giúp mẹ làm gì? | 🥬 Nhặt rau ✓ ; 🚗 Lái xe ; 🎤 Ca hát
+Nhà của bé | Nhà bé có vườn gì? | 🥬 Vườn rau ✓ ; 🌸 Vườn hoa ; 🍎 Vườn táo
+Cả nhà thương nhau | Ai kể chuyện cho bé? | 👵 Bà ✓ ; 👨 Bố ; 👩 Mẹ
+Bé đi học | Cô giáo như thế nào? | 😊 Hiền ✓ ; 😠 Dữ ; 😴 Buồn ngủ
+Đồ dùng học tập | Đồ dùng nào để kẻ đường thẳng? | 📏 Thước kẻ ✓ ; ✏️ Bút chì ; 🎒 Cái cặp
+Đi công viên | Bé chơi gì ở công viên? | 🛝 Cầu trượt ✓ ; ⚽ Đá bóng ; 🪁 Thả diều
+Về quê | Con trâu đang làm gì? | 🌿 Gặm cỏ ✓ ; 🏊 Bơi ; 💤 Ngủ
+Bé thích | Bé thích làm gì? | 🎨 Vẽ tranh ✓ ; 🍳 Nấu ăn ; 🚗 Lái xe
+Trời xanh mây trắng | Mây màu gì? | ☁️ Trắng ✓ ; 🟦 Xanh ; 🟥 Đỏ
+Nắng và mưa | Trời mưa bé mặc gì? | 🧥 Áo mưa ✓ ; 👙 Đồ bơi ; 🧣 Khăn quàng
+Đồ chơi của bé | Đồ chơi nào chạy nhanh? | 🚗 Ô tô ✓ ; 🧸 Gấu bông ; 🪆 Búp bê
+Tiếng kêu quanh bé | Con gì kêu meo meo? | 🐈 Con mèo ✓ ; 🐕 Con chó ; 🐔 Con gà
+Màu sắc | Lá cây màu gì? | 💚 Màu xanh ✓ ; 🟥 Màu đỏ ; 🟨 Màu vàng
+Hình dạng | Mặt trăng hình gì? | ⚪ Hình tròn ✓ ; 🔺 Hình tam giác ; 🟦 Hình vuông
+Con vật nuôi | Con gì giữ nhà? | 🐕 Con chó ✓ ; 🐈 Con mèo ; 🐔 Con gà
+Con vật trong rừng | Con gì có cổ dài? | 🦒 Con hươu ✓ ; 🐒 Con khỉ ; 🐰 Con thỏ
+Đồ vật trong nhà | Cái gì để ngồi? | 🪑 Cái ghế ✓ ; 🥛 Cái cốc ; ✏️ Cái bút
+Bữa ăn của bé | Bé uống gì? | 🥛 Sữa ✓ ; ☕ Cà phê ; 🍵 Trà
+`;
