@@ -938,8 +938,15 @@ function computeLayout(){
   else rows = rowsText(G);
 
   const pages = []; let cur = [];
-  for(const r of rows){
+  // Dòng trống cách đoạn rơi vào đầu trang mới thì bỏ (câu trước đã kết thúc ở trang trước).
+  // Giữ lại nếu trang trước kết thúc bằng dòng trống (đang là chuỗi dòng để bé viết) hoặc dòng được đánh dấu keep.
+  const prevEnd = () => { const p = pages[pages.length-1]; return p && p[p.length-1]; };
+  const SEP_NEXT = new Set(['heading','readtrack','stars','break']);
+  for(let ri=0; ri<rows.length; ri++){ const r = rows[ri];
     if(r.kind==='break'){ if(cur.length){ pages.push(cur); cur=[]; } continue; }
+    if(r.kind==='blank' && !r.keep && !cur.length && pages.length){
+      const e = prevEnd(); let j = ri; while(j<rows.length && rows[j].kind==='blank') j++;
+      if((e && e.kind!=='blank' && e.kind!=='heading') || j>=rows.length || SEP_NEXT.has(rows[j].kind)) continue; }
     // không để tiêu đề mục nằm cuối trang
     if(r.kind==='heading' && cur.length >= rowsPerPage-1){ pages.push(cur); cur=[]; }
     else if(r.grp && cur.length && cur.length + Math.min(r.grp, rowsPerPage) > rowsPerPage){ pages.push(cur); cur=[]; }
@@ -1469,7 +1476,7 @@ function exercisesText(G, o){
     const rand = rng(o.exSeed*6143 + lines.join('').length*7 + 13), rows=[];
     for(const ty of types){ const r = EXGEN_T[ty](G, o, lines, rand, A); if(r.length){ rows.push(...r); rows.push({kind:'blank'}); } }
     if(!A && o.readTrack) rows.push({kind:'readtrack'});
-    if(!A && o.drawBox){ rows.push({kind:'blank'}, exHeading('🎨 Vẽ tranh cho bài thơ', 5), {kind:'drawbox', h:5}, ...blanks(4)); }
+    if(!A && o.drawBox){ rows.push({kind:'blank'}, exHeading('🎨 Vẽ tranh cho bài thơ', 5), {kind:'drawbox', h:5}, ...blanks(4).map(b=>({...b, keep:true}))); }
     if(!A) exFooter(rows, o, rand);
     return rows;
   };
