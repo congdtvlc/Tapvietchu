@@ -121,6 +121,106 @@
   .page-wrap canvas.hot{cursor:zoom-in}
   .updbar button{padding:6px 12px}
   #printArea{display:none}
+
+  /* ================= Giao diện mới: khu vực, thẻ, màu theo chế độ ================= */
+  :root{ --bg:#f1efe9; --side:#f7f5f0; --ink:#2b2a33; --muted:#77737f; --line:#e7e2d8; --card:#fff;
+    --c-stroke:#e0566b; --c-letter:#7656d6; --c-rhyme:#159a8c; --c-text:#2f78d6; --c-number:#d08a00; --c-review:#c04aa8;
+    --c-ex:#e8792f; --c-page:#5a6a88; }
+  body{font-family:"Nunito","Segoe UI Variable Text","Segoe UI",ui-rounded,system-ui,-apple-system,Roboto,Arial,sans-serif;font-size:14.5px}
+  aside{background:var(--side);padding:0 14px 30px}
+  aside{--mc:var(--c-letter)}
+  aside[data-kind="stroke"]{--mc:var(--c-stroke)} aside[data-kind="letter"]{--mc:var(--c-letter)} aside[data-kind="rhyme"]{--mc:var(--c-rhyme)}
+  aside[data-kind="text"]{--mc:var(--c-text)} aside[data-kind="number"]{--mc:var(--c-number)} aside[data-kind="review"]{--mc:var(--c-review)}
+
+  /* --- Thanh chọn chế độ: 6 ô màu, 2 hàng --- */
+  .kindtabs{background:var(--side);grid-template-columns:repeat(3,1fr);gap:6px;padding:12px 0 12px;border-bottom:0;margin:0}
+  .kindtabs::after{content:"";position:absolute;left:-14px;right:-14px;bottom:0;height:1px;background:var(--line)}
+  .kindtabs button{--tc:var(--c-letter);flex-direction:row;justify-content:flex-start;gap:7px;padding:9px 8px;font-size:13px;font-weight:600;
+    background:#fff;border:1.5px solid var(--line);color:#4a4753;border-radius:11px;transition:all .15s}
+  .kindtabs button[data-v="stroke"]{--tc:var(--c-stroke)} .kindtabs button[data-v="letter"]{--tc:var(--c-letter)} .kindtabs button[data-v="rhyme"]{--tc:var(--c-rhyme)}
+  .kindtabs button[data-v="text"]{--tc:var(--c-text)} .kindtabs button[data-v="number"]{--tc:var(--c-number)} .kindtabs button[data-v="review"]{--tc:var(--c-review)}
+  .kindtabs button .ic{width:26px;height:26px;padding:5px;border-radius:8px;color:var(--tc);background:color-mix(in srgb,var(--tc) 13%,#fff)}
+  .kindtabs button:hover{border-color:color-mix(in srgb,var(--tc) 45%,#fff)}
+  .kindtabs button.on{background:var(--tc);border-color:var(--tc);color:#fff;font-weight:700;box-shadow:0 4px 12px color-mix(in srgb,var(--tc) 35%,transparent)}
+  .kindtabs button.on .ic{background:rgba(255,255,255,.22);color:#fff}
+
+  /* --- Khu vực 1 · 2 · 3 --- */
+  .zone{--zc:var(--mc);margin-top:18px}
+  .zone.z2{--zc:var(--c-ex)} .zone.z3{--zc:var(--c-page)}
+  aside[data-kind="review"] .zone.z2{display:none}
+  .zone-h{display:flex;align-items:center;gap:10px;margin:0 2px 8px}
+  .zone-h .zn{width:26px;height:26px;border-radius:50%;background:var(--zc);color:#fff;display:grid;place-items:center;font-weight:800;font-size:13.5px;flex:0 0 auto}
+  .zone-h b{display:block;font-size:15.5px;font-weight:800;color:var(--ink);line-height:1.15}
+  .zone-h small{display:block;font-size:12px;color:var(--muted);margin-top:1px}
+
+  /* --- Mỗi mục là một thẻ --- */
+  section{border-bottom:0}
+  section.coll{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 14px;margin:0 0 8px;
+    box-shadow:0 1px 2px rgba(40,30,60,.04);transition:box-shadow .15s,border-color .15s}
+  section.coll:hover{border-color:color-mix(in srgb,var(--zc) 30%,var(--line))}
+  section.coll:not(.collapsed){border-color:color-mix(in srgb,var(--zc) 40%,var(--line));box-shadow:0 4px 16px rgba(40,30,60,.07);padding-bottom:14px}
+  section.coll > h2{margin:0;padding:11px 0;font-size:14.5px;text-transform:none;letter-spacing:0;color:var(--ink);font-weight:700;gap:11px}
+  section.coll:not(.collapsed) > h2{margin-bottom:4px;border-bottom:1px dashed var(--line)}
+  section.coll > h2 > .ic:first-child{width:32px;height:32px;padding:7px;border-radius:10px;color:var(--zc);background:color-mix(in srgb,var(--zc) 12%,#fff)}
+  section.coll:not(.collapsed) > h2 > .ic:first-child{background:var(--zc);color:#fff}
+  section.coll > h2 .tt{display:flex;flex-direction:column;min-width:0;flex:1}
+  section.coll > h2 .sum{font-size:12px;font-weight:500;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+  section.coll:not(.collapsed) > h2 .sum{display:none}
+  section.coll > h2 .chev{width:20px;height:20px;padding:2px;border-radius:6px;margin-left:4px}
+  section.coll > h2:hover .chev{background:#f1eee8;color:var(--ink)}
+  section.coll > h2:focus-visible{outline:2px solid var(--zc);outline-offset:2px}
+
+  /* --- Điều khiển bên trong thẻ: to, dễ bấm, màu theo khu --- */
+  section .row label{flex:0 0 112px;font-size:13.5px;color:#4b4855;font-weight:600}
+  section .row .val{flex:0 0 auto;min-width:40px;padding:2px 8px;border-radius:20px;background:color-mix(in srgb,var(--zc) 11%,#fff);color:color-mix(in srgb,var(--zc) 80%,#000);font-weight:700;font-size:12.5px;text-align:center}
+  section input[type=range]{accent-color:var(--zc)}
+  section .check{font-size:13.8px;line-height:1.35;padding:3px 0}
+  section .check input{accent-color:var(--zc);width:18px;height:18px;flex:0 0 auto}
+  section .seg{border-radius:10px;background:#f4f2ee;border:0;padding:3px;gap:3px}
+  section .seg button{border:0!important;border-radius:8px;background:transparent;padding:7px 4px;font-size:13px;font-weight:600;color:#5d5a66}
+  section .seg button.on{background:#fff;color:var(--zc);box-shadow:0 1px 4px rgba(40,30,60,.15)}
+  section .chip{min-height:34px;border-radius:9px;font-size:14.5px;border-color:#e3ded4}
+  section .chip:hover{border-color:var(--zc)}
+  section .chip.on{background:var(--zc);border-color:var(--zc);color:#fff}
+  section .chip.wide{font-size:13px}
+  section .small-btn{border-radius:8px;background:#faf9f6}
+  section .quick .small-btn:hover{border-color:var(--zc);color:var(--zc)}
+  section #btnNewEx, section #btnNewMath, section #btnNewReview{background:var(--zc);border-color:var(--zc);color:#fff;font-weight:700;padding:7px 14px}
+  section #btnNewEx:hover, section #btnNewMath:hover, section #btnNewReview:hover{color:#fff;filter:brightness(1.07)}
+  section .hint{background:#f8f6f2;border-radius:8px;padding:7px 10px;font-size:12.3px}
+  section .hint:empty{display:none}
+  section select, section input[type=text], section input[type=number], section textarea{border-color:#e1dcd2;border-radius:9px}
+  section select{padding:7px 8px}
+  section textarea:focus, section select:focus, section input:focus{border-color:var(--zc);outline:2px solid color-mix(in srgb,var(--zc) 18%,transparent)}
+
+  section .row:has(> .ctl > .seg){flex-wrap:wrap;gap:5px}
+  section .row:has(> .ctl > .seg) > label{flex-basis:100%}
+  section .seg button{white-space:nowrap}
+  aside section label.check{display:flex;align-items:flex-start}
+  aside section label.check.kx{display:none}
+  aside[data-kind="text"] section label.check.kx.k-text{display:flex}
+  section .check input{margin-top:1px}
+  .actions button{min-width:0}
+  /* --- Chân thanh bên: lưu cài đặt --- */
+  section.foot{margin-top:18px;padding:12px 2px 0;border-top:1px solid var(--line)}
+  section.foot .quick{gap:6px}
+  section.foot .hint{background:transparent;padding:4px 0}
+
+  /* --- Thanh trên --- */
+  header{gap:10px}
+  .logo{background:linear-gradient(135deg,#7656d6,#2f78d6);border-radius:10px;width:34px;height:34px}
+  header h1{font-weight:800}
+  .actions button{border-radius:10px;font-weight:600}
+  .actions button.primary{box-shadow:0 3px 10px rgba(107,79,200,.3)}
+  .viewseg{border-radius:12px}
+  @media (max-width:820px){
+    aside{padding:0 12px 100px}
+    .kindtabs{position:relative}
+    .kindtabs::after{left:-12px;right:-12px}
+    section .row label{flex-basis:100px}
+    .actions{gap:6px;padding-left:10px;padding-right:10px}
+    .actions button{padding:10px 4px}
+  }
   @media print{
     @page{size:A4;margin:0}
     html,body{background:#fff;height:auto}
@@ -176,7 +276,9 @@
       <button data-v="review"><svg class="ic"><use href="#i-review"/></svg><span>Ôn tập</span></button>
     </div>
 
-    <section class="coll kx k-review">
+    <div class="zone z1">
+      <div class="zone-h"><span class="zn">1</span><div><b>Chọn nội dung</b><small>Hôm nay bé tập gì?</small></div></div>
+    <section data-s="review" class="coll kx k-review">
       <h2 tabindex="0" role="button"><svg class="ic"><use href="#i-review"/></svg>Phiếu ôn tập tổng hợp<svg class="ic chev"><use href="#i-chev"/></svg></h2>
       <div class="row"><label>Tuần</label><div class="ctl"><input type="range" data-ck="week" min="1" max="35" step="1"></div><span class="val"></span></div>
       <div class="row"><label>Ôn phần</label><div class="ctl checks">
@@ -196,15 +298,13 @@
       <div class="quick"><button class="small-btn" id="btnNewReview"><svg class="ic"><use href="#i-shuffle"/></svg>Tạo đề khác</button></div>
       <p class="hint">Phiếu lấy nội dung đang chọn ở các tab <b>Luyện nét, Chữ cái, Vần, Chữ số</b>. “Trộn ôn cũ” thêm khoảng 30% nội dung bé đã học ở các lần trước, “Đã học” chọn ngẫu nhiên trong tất cả những gì đã học.</p>
     </section>
-
-    <section class="coll kx k-stroke">
+    <section data-s="stroke" class="coll kx k-stroke">
       <h2 tabindex="0" role="button"><svg class="ic"><use href="#i-strokes"/></svg>Chọn nét cơ bản<svg class="ic chev"><use href="#i-chev"/></svg></h2>
       <div class="chips" id="strokeChips"></div>
       <div class="quick" id="strokeQuick"></div>
       <label class="check"><input type="checkbox" data-ck="showName"> Ghi tên nét ở đầu mỗi nhóm dòng</label>
     </section>
-
-    <section class="coll kx k-letter">
+    <section data-s="letter" class="coll kx k-letter">
       <h2 tabindex="0" role="button"><svg class="ic"><use href="#i-abc"/></svg>Chọn chữ cái<svg class="ic chev"><use href="#i-chev"/></svg></h2>
       <div class="chips" id="letterChips"></div>
       <div class="quick" id="letterQuick"></div>
@@ -212,8 +312,7 @@
         <button data-v="lower">thường</button><button data-v="upper">HOA</button><button data-v="pair">Hoa-thường</button></div></div></div>
       <label class="check"><input type="checkbox" data-ck="tones"> Thêm dòng nguyên âm có dấu thanh (a á à ả ã ạ)</label>
     </section>
-
-    <section class="coll kx k-rhyme">
+    <section data-s="rhyme" class="coll kx k-rhyme">
       <h2 tabindex="0" role="button"><svg class="ic"><use href="#i-rhyme"/></svg>Chọn vần<svg class="ic chev"><use href="#i-chev"/></svg></h2>
       <div class="row"><label>Nhóm vần</label><div class="ctl"><select id="rhymeGroup"></select></div></div>
       <div class="chips" id="rhymeChips"></div>
@@ -224,35 +323,31 @@
         <label class="check"><input type="checkbox" data-ck="lvT"> Tiếng</label>
         <label class="check"><input type="checkbox" data-ck="lvW"> Từ</label></div></div>
     </section>
-
-    <section class="coll kx k-rhyme">
+    <section data-s="rcustom" class="coll kx k-rhyme">
       <h2 tabindex="0" role="button"><svg class="ic"><use href="#i-book"/></svg>Từ ghép vần (tự nhập)<svg class="ic chev"><use href="#i-chev"/></svg></h2>
       <textarea id="rhymeCustom" class="short" spellcheck="false" placeholder="an: bàn, lan | cái bàn, hoa lan"></textarea>
       <div class="quick"><button class="small-btn" id="rhymeFill">Chép bộ từ của các vần đã chọn vào đây</button></div>
       <p class="hint">Mỗi dòng theo mẫu <b>vần: tiếng, tiếng | từ, từ</b>. Dòng ở đây sẽ <b>thay</b> bộ từ soạn sẵn của vần đó. Mọi vần gõ ở đây đều được đưa vào bài, kể cả vần chưa có trong thư viện.</p>
     </section>
-
-    <section class="coll kx k-number">
+    <section data-s="number" class="coll kx k-number">
       <h2 tabindex="0" role="button"><svg class="ic"><use href="#i-num"/></svg>Chọn số<svg class="ic chev"><use href="#i-chev"/></svg></h2>
       <div class="chips" id="numChips"></div>
       <div class="quick"><button class="small-btn" data-nq="0-9">0 – 9</button><button class="small-btn" data-nq="1-5">1 – 5</button><button class="small-btn" data-nq="6-10">6 – 10</button><button class="small-btn" data-nq="11-20">11 – 20</button><button class="small-btn" data-nq="none">Bỏ chọn</button></div>
       <label class="check"><input type="checkbox" data-ck="dots"> Vòng tròn đếm cạnh số (để trẻ đếm, tô màu)</label>
     </section>
-
-    <section class="coll kx k-number">
-      <h2 tabindex="0" role="button"><svg class="ic"><use href="#i-math"/></svg>Bài toán<svg class="ic chev"><use href="#i-chev"/></svg></h2>
-      <label class="check"><input type="checkbox" data-ck="math"> Thêm bài toán với các số vừa tô</label>
-      <div class="row"><label>Phạm vi</label><div class="ctl"><select data-ck="range">
-        <option value="5">Trong phạm vi 5</option><option value="10">Trong phạm vi 10</option><option value="20">Trong phạm vi 20</option><option value="100">Trong phạm vi 100</option><option value="1000">Trong phạm vi 1000</option></select></div></div>
-      <div class="chips" id="mathTypes"></div>
-      <div class="row"><label>Số bài</label><div class="ctl"><input type="range" data-ck="count" min="2" max="40" step="1"></div><span class="val"></span></div>
-      <div class="row"><label>Số trong bài</label><div class="ctl"><div class="seg" data-ck="mathStyle"><button data-v="model">In đậm</button><button data-v="trace">Để tô</button></div></div></div>
-      <label class="check"><input type="checkbox" data-ck="answers"> Thêm trang đáp án cho phụ huynh</label>
-      <div class="quick"><button class="small-btn" id="btnNewMath"><svg class="ic"><use href="#i-shuffle"/></svg>Tạo đề khác</button></div>
+    <section data-s="text" class="coll kx k-text">
+      <h2 tabindex="0" role="button"><svg class="ic"><use href="#i-text"/></svg>Chọn bài thơ, câu<svg class="ic chev"><use href="#i-chev"/></svg></h2>
+      <div class="row"><label>Loại</label><div class="ctl"><select id="sLoai"></select></div></div>
+      <div class="row"><label>Chủ đề</label><div class="ctl"><select id="sChude"></select></div></div>
+      <div class="row"><label>Bài mẫu</label><div class="ctl"><select id="sample"></select></div></div>
+      <textarea id="text" spellcheck="false"></textarea>
+      <p class="hint">Mỗi dòng gõ ở đây là một dòng luyện. Dòng quá dài sẽ tự xuống dòng. Để trống một dòng nếu muốn chèn một dòng kẻ trống.</p>
     </section>
-
-    <section class="coll kx k-stroke k-letter k-rhyme k-text">
-      <h2 tabindex="0" role="button"><svg class="ic"><use href="#i-task"/></svg>Bài tập<svg class="ic chev"><use href="#i-chev"/></svg></h2>
+    </div>
+    <div class="zone z2">
+      <div class="zone-h"><span class="zn">2</span><div><b>Bài tập</b><small>Dạng bài, mức độ, đáp án</small></div></div>
+    <section data-s="ex" class="coll kx k-stroke k-letter k-rhyme k-text">
+      <h2 tabindex="0" role="button"><svg class="ic"><use href="#i-task"/></svg>Dạng bài &amp; mức độ<svg class="ic chev"><use href="#i-chev"/></svg></h2>
       <div class="row"><label>Phiếu gồm</label><div class="ctl"><div class="seg" data-ck="exLayout"><button data-v="both">Tô + bài tập</button><button data-v="ex">Chỉ bài tập</button><button data-v="trace">Chỉ tô</button></div></div></div>
       <div class="row"><label>Mức độ</label><div class="ctl"><div class="seg" data-ck="exLevel" id="exLevelSeg"><button data-v="de">Dễ</button><button data-v="vua">Vừa</button><button data-v="kho">Khó</button></div></div></div>
       <p class="hint" style="margin-top:0">Chọn mức độ sẽ tự chọn sẵn dạng bài phù hợp; có thể bật/tắt từng dạng bên dưới.</p>
@@ -266,8 +361,21 @@
       <label class="check kx k-text"><input type="checkbox" data-ck="drawBox"> Khung “Vẽ tranh cho bài thơ”</label>
       <div class="quick"><button class="small-btn" id="btnNewEx"><svg class="ic"><use href="#i-shuffle"/></svg>Tạo đề khác</button></div>
     </section>
-
-    <section class="coll kx k-stroke k-letter k-rhyme k-number">
+    <section data-s="math" class="coll kx k-number">
+      <h2 tabindex="0" role="button"><svg class="ic"><use href="#i-math"/></svg>Bài toán<svg class="ic chev"><use href="#i-chev"/></svg></h2>
+      <label class="check"><input type="checkbox" data-ck="math"> Thêm bài toán với các số vừa tô</label>
+      <div class="row"><label>Phạm vi</label><div class="ctl"><select data-ck="range">
+        <option value="5">Trong phạm vi 5</option><option value="10">Trong phạm vi 10</option><option value="20">Trong phạm vi 20</option><option value="100">Trong phạm vi 100</option><option value="1000">Trong phạm vi 1000</option></select></div></div>
+      <div class="chips" id="mathTypes"></div>
+      <div class="row"><label>Số bài</label><div class="ctl"><input type="range" data-ck="count" min="2" max="40" step="1"></div><span class="val"></span></div>
+      <div class="row"><label>Số trong bài</label><div class="ctl"><div class="seg" data-ck="mathStyle"><button data-v="model">In đậm</button><button data-v="trace">Để tô</button></div></div></div>
+      <label class="check"><input type="checkbox" data-ck="answers"> Thêm trang đáp án cho phụ huynh</label>
+      <div class="quick"><button class="small-btn" id="btnNewMath"><svg class="ic"><use href="#i-shuffle"/></svg>Tạo đề khác</button></div>
+    </section>
+    </div>
+    <div class="zone z3">
+      <div class="zone-h"><span class="zn">3</span><div><b>Trình bày trang</b><small>Cách tô, phông chữ, giấy, tiêu đề</small></div></div>
+    <section data-s="grid" class="coll kx k-stroke k-letter k-rhyme k-number">
       <h2 tabindex="0" role="button"><svg class="ic"><use href="#i-rows"/></svg>Bố cục ô<svg class="ic chev"><use href="#i-chev"/></svg></h2>
       <div class="row"><label>Số chữ / dòng</label><div class="ctl"><input type="range" data-ck="perRow" min="0" max="16" step="1"></div><span class="val"></span></div>
       <div class="row"><label>Rộng mỗi chữ</label><div class="ctl"><select data-ck="span"><option value="auto">Tự động</option><option value="1">1 ô lớn</option><option value="2">2 ô lớn</option><option value="3">3 ô lớn</option><option value="4">4 ô lớn</option></select></div></div>
@@ -276,17 +384,13 @@
       <div class="row"><label>Ô trống cuối</label><div class="ctl"><input type="range" data-ck="empty" min="0" max="8" step="1"></div><span class="val"></span></div>
       <div class="row"><label>Dòng trống sau</label><div class="ctl"><input type="range" data-ck="blank" min="0" max="4" step="1"></div><span class="val"></span></div>
     </section>
-
-    <section class="coll kx k-text">
-      <h2 tabindex="0" role="button"><svg class="ic"><use href="#i-text"/></svg>Nội dung<svg class="ic chev"><use href="#i-chev"/></svg></h2>
-      <div class="row"><label>Loại</label><div class="ctl"><select id="sLoai"></select></div></div>
-      <div class="row"><label>Chủ đề</label><div class="ctl"><select id="sChude"></select></div></div>
-      <div class="row"><label>Bài mẫu</label><div class="ctl"><select id="sample"></select></div></div>
-      <textarea id="text" spellcheck="false"></textarea>
-      <p class="hint">Mỗi dòng gõ ở đây là một dòng luyện. Dòng quá dài sẽ tự xuống dòng. Để trống một dòng nếu muốn chèn một dòng kẻ trống.</p>
+    <section data-s="tlayout" class="coll kx k-text">
+      <h2 tabindex="0" role="button"><svg class="ic"><use href="#i-rows"/></svg>Bố cục luyện viết<svg class="ic chev"><use href="#i-chev"/></svg></h2>
+      <label class="check"><input type="checkbox" id="model"> Dòng mẫu chữ đậm ở đầu mỗi câu</label>
+      <div class="row"><label>Số dòng tô</label><div class="ctl"><input type="range" id="repeat" min="0" max="10" step="1"></div><span class="val" id="repeatV"></span></div>
+      <div class="row"><label>Dòng trống tự viết</label><div class="ctl"><input type="range" id="blankAfter" min="0" max="6" step="1"></div><span class="val" id="blankAfterV"></span></div>
     </section>
-
-    <section class="coll">
+    <section data-s="mode" class="coll">
       <h2 tabindex="0" role="button"><svg class="ic"><use href="#i-pen"/></svg>Kiểu chữ tô<svg class="ic chev"><use href="#i-chev"/></svg></h2>
       <div class="seg" id="modeSeg">
         <button data-v="fade"><svg class="ic"><use href="#i-fade"/></svg>Chữ mờ</button>
@@ -305,8 +409,7 @@
       <label class="check"><input type="checkbox" id="startDot"> <span>Chấm đỏ đánh dấu <b>điểm đặt bút</b></span></label>
       <div class="row"><label>Màu chữ tô</label><div class="ctl"><input type="color" id="traceColor"><span class="hint" style="margin:0">Nên dùng màu xám.</span></div></div>
     </section>
-
-    <section class="coll">
+    <section data-s="font" class="coll">
       <h2 tabindex="0" role="button"><svg class="ic"><use href="#i-type"/></svg>Phông &amp; cỡ chữ<svg class="ic chev"><use href="#i-chev"/></svg></h2>
       <div class="row"><label>Phông chữ</label><div class="ctl"><select id="font"></select></div></div>
       <p class="hint" id="fontHint" hidden></p>
@@ -315,8 +418,7 @@
       <div class="row" id="ptRow"><label>Cỡ chữ (pt)</label><div class="ctl"><input type="range" id="pt" min="12" max="120" step="1"></div><span class="val" id="ptV"></span></div>
       <div class="row"><label>Giãn chữ</label><div class="ctl"><input type="range" id="spacing" min="0" max="4" step="0.1"></div><span class="val" id="spacingV"></span></div>
     </section>
-
-    <section class="coll">
+    <section data-s="paper" class="coll">
       <h2 tabindex="0" role="button"><svg class="ic"><use href="#i-grid"/></svg>Giấy<svg class="ic chev"><use href="#i-chev"/></svg></h2>
       <div class="row"><label>Kiểu giấy</label><div class="ctl"><select id="paper">
         <option value="oli4">Vở 4 ô li</option>
@@ -339,22 +441,14 @@
       <div class="row"><label>Lề trái (gáy)</label><div class="ctl"><input type="range" id="marginL" min="12" max="35" step="1"></div><span class="val" id="marginLV"></span></div>
       <label class="check"><input type="checkbox" id="duplex"> In 2 mặt (trang chẵn đổi lề gáy sang phải)</label>
     </section>
-
-    <section class="coll kx k-text">
-      <h2 tabindex="0" role="button"><svg class="ic"><use href="#i-rows"/></svg>Bố cục luyện viết<svg class="ic chev"><use href="#i-chev"/></svg></h2>
-      <label class="check"><input type="checkbox" id="model"> Dòng mẫu chữ đậm ở đầu mỗi câu</label>
-      <div class="row"><label>Số dòng tô</label><div class="ctl"><input type="range" id="repeat" min="0" max="10" step="1"></div><span class="val" id="repeatV"></span></div>
-      <div class="row"><label>Dòng trống tự viết</label><div class="ctl"><input type="range" id="blankAfter" min="0" max="6" step="1"></div><span class="val" id="blankAfterV"></span></div>
-    </section>
-
-    <section class="coll">
+    <section data-s="head" class="coll">
       <h2 tabindex="0" role="button"><svg class="ic"><use href="#i-heading"/></svg>Đầu trang<svg class="ic chev"><use href="#i-chev"/></svg></h2>
       <div class="row"><label>Tiêu đề</label><div class="ctl"><input type="text" id="title" placeholder="(không có tiêu đề)"><button class="small-btn" id="btnTitleAuto" title="Dùng tiêu đề tự động theo nội dung">↺ Tự động</button></div></div>
       <p class="hint" id="titleInfo" style="margin-top:0"></p>
       <label class="check"><input type="checkbox" id="header"> Dòng “Họ và tên / Lớp / Ngày”</label>
     </section>
-
-    <section>
+    </div>
+    <section data-s="foot" class="foot">
       <div class="quick">
         <button id="btnSaveDef" class="small-btn"><svg class="ic"><use href="#i-save"/></svg>Lưu cài đặt làm mặc định</button>
         <button id="btnReset" class="small-btn"><svg class="ic"><use href="#i-settings"/></svg>Khôi phục cài đặt mặc định</button>
@@ -2218,7 +2312,7 @@ function renderPreview(){
   $('pageInfo').textContent = `${n} trang A4`;
 }
 let timer=null;
-function schedule(){ clearTimeout(timer); timer=setTimeout(()=>{ save(); renderPreview(); }, 120); }
+function schedule(){ clearTimeout(timer); timer=setTimeout(()=>{ save(); renderPreview(); updateSummaries(); }, 120); }
 function save(){ try{ localStorage.setItem(STORE_KEY, JSON.stringify(cfg)); }catch(e){} }
 
 /* ===== Phóng to chữ mẫu khi bấm ===== */
@@ -2567,13 +2661,47 @@ function bindResizer(){
   });
   r.addEventListener('dblclick', ()=>{ cfg.sideW=360; applySideW(); schedule(); });
 }
+
+/* ===== Tóm tắt cài đặt hiện trên tiêu đề mỗi thẻ khi thu gọn ===== */
+const LVL = {de:'Dễ', vua:'Vừa', kho:'Khó'};
+const listShort = (a, n=6) => a.length ? a.slice(0,n).join(', ') + (a.length>n ? ', …' : '') : '';
+const SUMMARY = {
+  review: () => { const o=cfg.k.review; const parts=[o.useStroke&&'Nét', o.useLetter&&'Chữ', o.useRhyme&&'Vần', o.useNumber&&'Số'].filter(Boolean);
+    return `Tuần ${o.week} · ${parts.join(', ')||'chưa chọn phần'} · ${LVL[o.exLevel]||''}`; },
+  stroke: () => { const n=cfg.k.stroke.sel.length; return n ? `${n} nét: ${listShort(cfg.k.stroke.sel.map(id=>(BASIC_STROKES.find(x=>x.id===id)||{ten:id}).ten.replace(/^Nét /,'')),4)}` : 'Chưa chọn nét nào'; },
+  letter: () => { const L=cfg.k.letter; return L.letters.length ? `${L.letters.length} chữ: ${listShort(L.letters.map(g=>caseOf(g, L.case==='upper'?'upper':'lower')),8)}` : 'Chưa chọn chữ nào'; },
+  rhyme: () => { const R=cfg.k.rhyme; return R.sel.length ? `${R.sel.length} vần: ${listShort(R.sel,8)}` : 'Chưa chọn vần nào'; },
+  rcustom: () => { const n=cfg.k.rhyme.custom.split('\n').filter(x=>x.includes(':')).length; return n ? `${n} dòng tự nhập` : 'Chưa nhập · dùng bộ từ soạn sẵn'; },
+  number: () => { const a=[...cfg.k.number.nums].sort((x,y)=>x-y); return a.length ? `${a.length} số: ${listShort(a.map(String),10)}` : 'Chưa chọn số nào'; },
+  text: () => { const sm=currentSample(); const n=cfg.text.split('\n').filter(x=>x.trim()).length; return sm ? `${sm.loai} · ${sm.ten}` : `Tự nhập · ${n} dòng`; },
+  ex: () => { const o=ko(); if(!o || !('exLayout' in o)) return ''; const L={both:'Tô + bài tập', ex:'Chỉ bài tập', trace:'Chỉ tô'}[o.exLayout];
+    return o.exLayout==='trace' ? L : `${L} · ${LVL[o.exLevel]} · ${o.exTypes.length} dạng${o.exAnswers?' · có đáp án':''}`; },
+  math: () => { const o=cfg.k.number; return o.math ? `${o.count} bài · phạm vi ${o.range}${o.answers?' · có đáp án':''}` : 'Đang tắt'; },
+  grid: () => { const o=ko(); if(!o || !('rowsEach' in o)) return ''; const st={model:'Mẫu đầu dòng', fade:'Mờ dần', all:'Tô cả dòng'}[o.style]; return `${o.rowsEach} dòng mỗi chữ · ${st}`; },
+  tlayout: () => `${cfg.model?'Có dòng mẫu · ':''}${cfg.repeat} dòng tô · ${cfg.blankAfter} dòng tự viết`,
+  mode: () => (cfg.mode==='dash' ? 'Nét đứt' : 'Chữ mờ') + (cfg.startDot ? ' · chấm đặt bút' : '') + (cfg.strokeGuide ? ' · hướng nét' : ''),
+  font: () => fontOf(cfg.font).name + (cfg.autoFit ? ' · tự khớp ô li' : ` · ${cfg.pt} pt`),
+  paper: () => { const P={oli4:'Vở 4 ô li', oli5:'Vở 5 ô li', lines3:'Kẻ 3 dòng', lines:'Kẻ ngang', blank:'Giấy trắng'}[cfg.paper]; return `${P} · li ${cfg.li} mm · gáy ${cfg.marginL} mm${cfg.duplex?' · 2 mặt':''}`; },
+  head: () => { const t=(typeof effTitle==='function' ? effTitle() : cfg.title)||''; return (t ? '“'+t+'”' : 'Không tiêu đề') + (cfg.header ? ' · có dòng họ tên' : ''); },
+};
+function updateSummaries(){
+  document.querySelectorAll('section[data-s]').forEach(sec=>{
+    const f = SUMMARY[sec.dataset.s], el = sec.querySelector('h2 .sum'); if(!f || !el) return;
+    let t=''; try{ t = f() || ''; }catch(e){}
+    el.textContent = t; el.title = t;
+  });
+}
 /* ===== Thu gọn / mở rộng các mục ===== */
 function bindCollapse(){
   document.querySelectorAll('section.coll').forEach((sec,i)=>{
     const isContent = sec.querySelector('#strokeChips,#letterChips,#rhymeChips,#numChips,#text,#reviewInfo');
     if(!isContent) sec.classList.add('collapsed');     // mặc định: chỉ mở mục chọn nội dung
     const h = sec.querySelector('h2');
-    const tog = ()=>sec.classList.toggle('collapsed');
+    const tn = [...h.childNodes].find(n=>n.nodeType===3 && n.textContent.trim());
+    if(tn){ const tt=document.createElement('span'); tt.className='tt'; tt.innerHTML='<span class="t1"></span><span class="sum"></span>';
+      tt.firstChild.textContent = tn.textContent.trim(); h.replaceChild(tt, tn); }
+    h.setAttribute('aria-expanded', String(!sec.classList.contains('collapsed')));
+    const tog = ()=>{ sec.classList.toggle('collapsed'); h.setAttribute('aria-expanded', String(!sec.classList.contains('collapsed'))); };
     h.addEventListener('click', tog);
     h.addEventListener('keydown', e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); tog(); } });
   });
@@ -2615,7 +2743,7 @@ function setupPWA(){
 }
 
 (async function init(){
-  syncUI(); bind(); syncKind(); bindCollapse(); bindResizer(); applySideW(); bindZoom();
+  syncUI(); bind(); syncKind(); bindCollapse(); updateSummaries(); bindResizer(); applySideW(); bindZoom();
   await loadEmbeddedFonts();
   await loadSavedFonts(); fillFontSelect();
   await document.fonts.ready;
