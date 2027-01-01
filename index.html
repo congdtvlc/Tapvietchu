@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Tạo bài tập viết chữ mờ / nét đứt trên giấy ô li A4 cho trẻ">
 <meta name="theme-color" content="#0f6b4f">
-<link rel="manifest" href="manifest.webmanifest?v=22">
+<link rel="manifest" href="manifest.webmanifest?v=23">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/app-32.png">
 <link rel="apple-touch-icon" href="icons/app-apple.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -2156,11 +2156,19 @@ function drawHeader(ctx, s, L){
     const wMax = (L.gridRight - L.ml)*s, wT = ctx.measureText(effTitle()).width;
     if(wT > wMax){ size = Math.max(size*0.55, size*wMax/wT); setFont(ctx, fam, size, 0); }
     ctx.fillStyle = ctx.strokeStyle = '#2b2a33'; ctx.textAlign='center'; ctx.textBaseline='alphabetic';
-    const T = effTitle(), cxT = (L.ml + L.gridRight)/2*s;
-    ctx.fillText(T, cxT, (M.t + 9)*s);
-    if(L.font.dotted){ ctx.lineWidth = size*0.03; ctx.lineJoin='round'; ctx.strokeText(T, cxT, (M.t + 9)*s); }
-    const st = subTitle();
-    if(st){ ctx.font = `italic ${3.2*s}px Arial, sans-serif`; ctx.fillStyle='#6d6a78'; ctx.fillText(st, cxT, (M.t + 13.5)*s); }
+    const T = effTitle(), cxT = (L.ml + L.gridRight)/2*s, st = subTitle();
+    // Có dòng phụ: chừa chỗ cho đuôi chữ g, y, p và dấu nặng (đo theo phông), để hai dòng không chồng nhau
+    let yT = M.t + 9, yS = 0;
+    if(st){
+      const low = L.headerH ? 16.6 : 14.6, gap = 0.9, capS = 2.7;                    // đáy cho phép, khe hở, chiều cao chữ dòng phụ (mm)
+      const tail = () => ctx.measureText('gypqạậ').actualBoundingBoxDescent/s, rise = () => ctx.measureText(T).actualBoundingBoxAscent/s;
+      const room = low - capS - gap + 4;                                          // từ mép trên cho phép (cao hơn lề 4 mm) tới đáy tiêu đề
+      const need = rise() + tail(); if(need > room){ size *= room/need; setFont(ctx, fam, size, 0); }
+      yT = Math.min(yT, M.t + low - capS - gap - tail()); yS = yT + tail() + gap + capS;
+    }
+    ctx.fillText(T, cxT, yT*s);
+    if(L.font.dotted){ ctx.lineWidth = size*0.03; ctx.lineJoin='round'; ctx.strokeText(T, cxT, yT*s); }
+    if(st){ ctx.font = `italic ${3.2*s}px Arial, sans-serif`; ctx.fillStyle='#6d6a78'; ctx.fillText(st, cxT, yS*s); }
   }
   if(L.headerH){
     const y = (M.t + L.titleH + 6)*s;
@@ -2690,7 +2698,7 @@ async function addUserFonts(files){
 }
 
 /* ===================== TỦ BÀI (phiếu đã lưu) & TẬP PHIẾU ===================== */
-const APP_VERSION = 'v22';
+const APP_VERSION = 'v23';
 const KIND_INFO = {stroke:['Luyện nét','--c-stroke'], letter:['Chữ cái','--c-letter'], rhyme:['Vần','--c-rhyme'],
   text:['Câu, bài thơ','--c-text'], number:['Chữ số','--c-number'], review:['Ôn tập','--c-review']};
 const kColor = k => `var(${(KIND_INFO[k]||[])[1]||'--c-page'})`;

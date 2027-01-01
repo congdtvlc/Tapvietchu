@@ -22,7 +22,7 @@ Khi mở qua link GitHub Pages (https), app có thể cài lên máy và dùng k
 - **Chrome / Edge (PC, Android):** bấm nút **Cài app** ở trang đầu, hoặc biểu tượng cài đặt ở thanh địa chỉ.
 - **iPhone / iPad (Safari):** bấm **Chia sẻ** → **Thêm vào MH chính**.
 
-Khi phát hành bản mới, hãy đổi `VERSION` trong `sw.js` (ví dụ `tapviet-v23`) để người dùng nhận thông báo “Đã có phiên bản mới”.
+Khi phát hành bản mới, hãy đổi `VERSION` trong `sw.js` (ví dụ `tapviet-v24`) để người dùng nhận thông báo “Đã có phiên bản mới”.
 
 ## Cấu trúc
 ```
@@ -36,4 +36,4 @@ icons/                # biểu tượng app
 
 ## Tự bổ sung dữ liệu
 Mở `data/thu-vien.js` (trên GitHub bấm biểu tượng ✏️ *Edit*), thêm dòng theo mẫu có ghi chú sẵn trong file, rồi *Commit changes*.
-Sau đó đổi `VERSION` trong `sw.js` (vd. `tapviet-v23`) để máy đã cài app nhận bản mới.
+Sau đó đổi `VERSION` trong `sw.js` (vd. `tapviet-v24`) để máy đã cài app nhận bản mới.
