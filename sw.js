@@ -1,5 +1,5 @@
 /* Service worker – Tập Viết. Đổi VERSION mỗi lần phát hành bản mới. */
-const VERSION = 'tapviet-v23';
+const VERSION = 'tapviet-v24';
 const SHELL = [
   './',
   './index.html',

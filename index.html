@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Tạo bài tập viết chữ mờ / nét đứt trên giấy ô li A4 cho trẻ">
 <meta name="theme-color" content="#0f6b4f">
-<link rel="manifest" href="manifest.webmanifest?v=23">
+<link rel="manifest" href="manifest.webmanifest?v=24">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/app-32.png">
 <link rel="apple-touch-icon" href="icons/app-apple.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -307,6 +307,7 @@
   .ed .ft{display:flex;flex-wrap:wrap;gap:8px;padding:14px 24px 20px;border-top:1px solid var(--line2)} .ed .ft .sp{flex:1} .ed .ft button{min-height:46px} .ed .lnk{border:0;background:transparent;text-decoration:underline;text-underline-offset:3px;padding:0 6px} .ed .lnk.red{color:#a3241a}
   .ed .it{display:flex;flex-wrap:wrap;gap:2px 14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line2)} .ed .it > div{flex:1;min-width:180px} .ed .it small{display:block;color:var(--muted);font-size:14px} .ed .it button{min-height:44px} .ed [hidden]{display:none!important}
   @media (max-width:560px){ .ed .two{grid-template-columns:1fr} .ed .in,.ed h3,.ed .ft,.ed .err{padding-left:16px;padding-right:16px} }
+  #boSheetRow[hidden]{display:none}
   .toast{width:max-content;max-width:min(560px,calc(100vw - 24px))}
   .undo{display:flex;gap:2px} .undo .pill{display:inline-flex;align-items:center;gap:7px;min-height:44px;min-width:44px;justify-content:center;padding:0 12px} .undo .pill:disabled{color:var(--muted);opacity:.55;background:transparent;cursor:default}
   @media (max-width:1240px){ .undo span{display:none} }
@@ -591,7 +592,8 @@
     <div class="b-add"><select id="bAddSel"></select><button class="small-btn" id="bAdd"><svg class="ic"><use href="#i-add"/></svg>Thêm phiếu</button></div>
     <div class="b-opts">
       <label class="check"><input type="checkbox" id="boAns"><span>Kèm <b>đáp án ở cuối tập</b> (cho các phiếu có bài tập)</span></label>
-      <label class="check"><input type="checkbox" id="boDuplex"><span><b>In 2 mặt</b>: mỗi phiếu bắt đầu ở trang lẻ, gáy đổi bên</span></label>
+      <label class="check"><input type="checkbox" id="boDuplex"><span><b>In 2 mặt</b>: lề đóng quyển tự đổi bên</span></label>
+      <label class="check" id="boSheetRow" style="padding-left:36px"><input type="checkbox" id="boSheet"><span>Mỗi phiếu bắt đầu ở tờ giấy mới (có thể thêm trang trắng)</span></label>
       <label class="check"><input type="checkbox" id="boNum"><span>Đánh số trang ở chân trang</span></label>
       <label class="check"><input type="checkbox" id="boCover"><span>Thêm <b>trang bìa</b> (họ tên, mục lục, bảng bé tự chấm)</span></label>
     </div>
@@ -2698,7 +2700,7 @@ async function addUserFonts(files){
 }
 
 /* ===================== TỦ BÀI (phiếu đã lưu) & TẬP PHIẾU ===================== */
-const APP_VERSION = 'v23';
+const APP_VERSION = 'v24';
 const KIND_INFO = {stroke:['Luyện nét','--c-stroke'], letter:['Chữ cái','--c-letter'], rhyme:['Vần','--c-rhyme'],
   text:['Câu, bài thơ','--c-text'], number:['Chữ số','--c-number'], review:['Ôn tập','--c-review']};
 const kColor = k => `var(${(KIND_INFO[k]||[])[1]||'--c-page'})`;
@@ -2722,6 +2724,7 @@ async function dbGet(name, id){ try{ return id ? await reqP((await dbStore(name)
 async function dbPut(name, rec){ await reqP((await dbStore(name,'readwrite')).put(rec)); }
 async function dbDel(name, id){ await reqP((await dbStore(name,'readwrite')).delete(id)); }
 
+const INB = {ok: null, later: null};   // phiếu thuộc tập in chung: đã đồng ý / tạm chưa lưu
 /* --- Trạng thái phiếu đang sửa --- */
 function snapshot(c=cfg){ const o = JSON.parse(JSON.stringify(c)); delete o.sideW; delete o.view; return o; }
 function normCfg(sv){
@@ -2758,14 +2761,15 @@ const autoOn = () => { try{ return localStorage.getItem(AUTO_KEY)==='1'; }catch(
 const hhmm = t => { const d=new Date(t), p=n=>String(n).padStart(2,'0'); return p(d.getHours())+':'+p(d.getMinutes()); };
 function updateWorkBar(){
   const c = getCur(), b = $('workName'); if(!b) return;
-  const d = isDirty(), auto = autoOn(), st = $('saveState');
+  if(INB.ok && INB.ok!==c.id) INB.ok = null; if(INB.later && INB.later!==c.id) INB.later = null;
+  const d = isDirty(), auto = autoOn() && !INB.later, st = $('saveState');
   b.querySelector('.wn').textContent = c.id ? c.name : 'Phiếu mới';
   b.title = c.id ? 'Bấm để đổi tên phiếu' : 'Bấm để đặt tên và lưu phiếu';
   st.className = 'savestate ' + (d && !auto ? 'warn' : c.id && !d ? 'ok' : '');
   st.textContent = d && auto && !contentOf(cfg).size ? 'Chưa chọn nội dung' : d ? (auto ? 'Đang tự lưu…' : c.id ? 'Có thay đổi chưa lưu' : 'Chưa lưu')
     : c.id ? ((c.auto ? 'Đã tự lưu' : 'Đã lưu') + (c.at ? ' lúc ' + hhmm(c.at) : '')) : 'Chưa lưu';
   $('btnSaveWork').classList.toggle('need', d && !auto);
-  document.querySelectorAll('.autoChk').forEach(x=>x.checked = auto);
+  document.querySelectorAll('.autoChk').forEach(x=>x.checked = autoOn());
 }
 function defaultName(){
   const o = ko(); let n = effTitle() || kName(cfg.kind);
@@ -2858,18 +2862,32 @@ async function writeWork(cap, old, name, autoNamed, isAuto){
   const rec = {id: old ? old.id : uid('w'), name, autoNamed, kind: cap.kind, cfg: cap.cfg, thumb: cap.thumb, pages: cap.pages,
     base: old && isAuto ? (old.base || old.cfg) : cap.cfg, created: old ? old.created : now, updated: now};
   await dbPut('works', rec);
+  INB.later = null;
   setCur({id: rec.id, name: rec.name, snap: sig(rec.cfg), at: now, auto: isAuto});
   return rec;
+}
+/* Phiếu đang nằm trong tập in chung: hỏi trước khi lưu đè, vì tập sẽ đổi theo. Đồng ý rồi thì không hỏi lại cho tới khi mở phiếu khác. */
+
+const bundlesOf = async id => (await dbAll('bundles')).filter(b=>b.items.some(i=>i.wid===id));
+const bNames = bs => bs.slice(0,3).map(b=>`“<b>${esc(b.name)}</b>”`).join(', ') + (bs.length>3 ? ` và ${bs.length-3} tập khác` : '');
+async function askInBundle(rec, bs){
+  const r = await modal({title: 'Phiếu này đang nằm trong tập in chung', msg: `“<b>${esc(rec.name)}</b>” có trong tập ${bNames(bs)}. Lưu thay đổi thì phiếu trong tập cũng đổi theo.`,
+    buttons: [['Huỷ',null],['Lưu thành phiếu mới','new'],['Lưu, đổi cả trong tập','over','primary']]});
+  return r ? r.btn : null;
 }
 async function saveWork(asNew){
   clearTimeout(autoT); flushRender();
   const cur = getCur(), cap = capture();
   let old = (!asNew && cur.id) ? await dbGet('works', cur.id) : null, other = false;
+  const inB = old && INB.ok!==old.id && sig(old.cfg)!==sig(cap.cfg) ? await bundlesOf(old.id) : [];
   if(old && !sameWork(old.base || old.cfg, cap.cfg)){
-    const r = await modal({title: 'Đây có phải phiếu khác không?', msg: `Nội dung bây giờ khác nhiều so với phiếu “<b>${esc(old.name)}</b>” đã lưu. Lưu thành phiếu mới thì phiếu cũ vẫn còn.`,
+    const r = await modal({title: 'Đây có phải phiếu khác không?', msg: `Nội dung bây giờ khác nhiều so với phiếu “<b>${esc(old.name)}</b>” đã lưu. Lưu thành phiếu mới thì phiếu cũ vẫn còn.` + (inB.length ? `<br>Phiếu cũ đang nằm trong tập ${bNames(inB)}, thay phiếu cũ thì tập cũng đổi theo.` : ''),
       buttons: [['Huỷ',null],['Thay phiếu cũ','over'],['Lưu thành phiếu mới','new','primary']]});
     if(!r) return false;
-    if(r.btn==='new'){ old = null; other = true; }
+    if(r.btn==='new'){ old = null; other = true; } else INB.ok = old.id;
+  } else if(inB.length){
+    const a = await askInBundle(old, inB); if(!a) return false;
+    if(a==='new'){ old = null; other = true; } else INB.ok = old.id;
   }
   let name, autoNamed, addTo = '';
   if(old){ autoNamed = !!old.autoNamed; name = autoNamed ? await uniqueName(cap.auto, old.id) : old.name; }
@@ -2895,12 +2913,23 @@ async function saveWork(asNew){
 function autoSaveNow(){
   clearTimeout(autoT);
   if(!autoOn() || !isDirty() || !contentOf(cfg).size) return saveQ.catch(()=>{});
+  if(getCur().id && INB.later===getCur().id) return saveQ.catch(()=>{});
   flushRender();
   const cap = capture(), sg = sig(cap.cfg);
   saveQ = saveQ.catch(()=>{}).then(async ()=>{
     const cur = getCur(); if(cur.snap===sg) return;
     let old = cur.id ? await dbGet('works', cur.id) : null;
-    const split = old && !sameWork(old.base || old.cfg, cap.cfg); if(split) old = null;
+    let split = old && !sameWork(old.base || old.cfg, cap.cfg);
+    if(old && !split && INB.ok!==old.id){
+      const bs = await bundlesOf(old.id);
+      if(bs.length){
+        if(document.hidden || !$('mdBack').hidden) return;                       // chưa hỏi được thì chưa ghi
+        const a = await askInBundle(old, bs);
+        if(!a){ INB.later = old.id; updateWorkBar(); return; }
+        if(a==='new') split = true; else INB.ok = old.id;
+      }
+    }
+    if(split) old = null;
     const autoNamed = old ? !!old.autoNamed : true;
     const name = autoNamed ? await uniqueName(cap.auto, old && old.id) : old.name;
     await writeWork(cap, old, name, autoNamed, true);
@@ -2952,6 +2981,7 @@ async function openWork(id){
   const rec = await dbGet('works', id); if(!rec) return toast('Không tìm thấy phiếu này.');
   cfg = {...normCfg(keepHist(rec.cfg)), view: cfg.view};
   reloadUI();
+  INB.ok = INB.later = null;
   setCur({id: rec.id, name: rec.name, snap: sig(snapshot()), at: rec.updated}); histReset();
   closeLib(); showStudio(0); toast(`Đã mở “${rec.name}”.`);
 }
@@ -3016,7 +3046,7 @@ function renderTrash(list){
 }
 
 /* --- Tập in chung --- */
-const BUNDLE_OPTS = {ans: true, duplex: true, num: true, cover: false};
+const BUNDLE_OPTS = {ans: true, duplex: true, num: true, cover: false, sheet: false};
 async function putBundle(b){ b.updated = Date.now(); await dbPut('bundles', b); }
 async function newBundle(select=true){
   const n = (await dbAll('bundles')).length + 1;
@@ -3035,9 +3065,16 @@ async function ensureBundle(create=true){
   return LIB.bundle;
 }
 async function addToBundle(ids){
-  const b = await ensureBundle(); let n = 0;
-  for(const id of ids){ b.items.push({wid: id, copies: 1}); n++; }
-  await putBundle(b); toast(`Đã thêm ${n} phiếu vào tập “${b.name}”.`);
+  const b = await ensureBundle(), have = new Set(b.items.map(x=>x.wid)), dup = ids.filter(id=>have.has(id)), fresh = ids.filter(id=>!have.has(id));
+  if(dup.length){
+    const W = await worksMap(), nm = dup.map(id=>`“<b>${esc(W.get(id)?.name)}</b>”`), list = nm.slice(0,3).join(', ') + (nm.length>3 ? ` và ${nm.length-3} phiếu khác` : '');
+    const r = await modal({title: 'Phiếu đã có trong tập', msg: `${list} đã nằm trong tập “${esc(b.name)}”. Thêm lần nữa thì phiếu sẽ được in lặp lại.`,
+      buttons: [[fresh.length ? 'Huỷ' : 'Không thêm', null], ['Thêm lần nữa','all', fresh.length ? '' : 'primary'], ...(fresh.length ? [[`Chỉ thêm ${fresh.length} phiếu chưa có`,'fresh','primary']] : [])]});
+    if(!r) return false;
+    if(r.btn==='fresh') ids = fresh;
+  }
+  for(const id of ids) b.items.push({wid: id, copies: 1});
+  await putBundle(b); toast(`Đã thêm ${ids.length} phiếu vào tập “${b.name}”.`); return true;
 }
 
 /* Bố cục một phiếu khi đưa vào tập (đáp án bật/tắt theo tuỳ chọn của tập) */
@@ -3060,8 +3097,8 @@ function planFor(rec, opts){
 }
 function buildPlan(b, works){
   const o = {...BUNDLE_OPTS, ...(b.opts||{})}, pages = [], toc = [], ansQ = [];
-  const pad = () => { if(o.duplex && pages.length%2===1) pages.push({t:'blank'}); };
-  if(o.cover){ pages.push({t:'cover'}); if(o.duplex) pages.push({t:'blank'}); }
+  const pad = () => { if(o.duplex && o.sheet && pages.length%2===1) pages.push({t:'blank'}); };
+  if(o.cover){ pages.push({t:'cover'}); pad(); }
   b.items.forEach((it, idx)=>{
     const rec = works.get(it.wid); if(!rec) return;
     const P = planFor(rec, o);
@@ -3277,9 +3314,11 @@ async function renderBundle(b, works){
   $('bPick').innerHTML = all.map(x=>`<option value="${x.id}" ${x.id===b.id?'selected':''}>${esc(x.name)} (${x.items.length} phiếu)</option>`).join('');
   if(document.activeElement!==$('bName')) $('bName').value = b.name;
   const o = b.opts = {...BUNDLE_OPTS, ...(b.opts||{})};
-  $('boAns').checked = o.ans; $('boDuplex').checked = o.duplex; $('boNum').checked = o.num; $('boCover').checked = o.cover;
+  $('boAns').checked = o.ans; $('boDuplex').checked = o.duplex; $('boSheet').checked = o.sheet; $('boSheetRow').hidden = !o.duplex; $('boNum').checked = o.num; $('boCover').checked = o.cover;
   const wl = [...works.values()];
+  const keepSel = $('bAddSel').value;
   $('bAddSel').innerHTML = wl.length ? wl.map(w=>`<option value="${w.id}">${esc(w.name)} · ${kName(w.kind)}</option>`).join('') : '<option value="">(Phiếu của tôi chưa có phiếu nào)</option>';
+  if(works.has(keepSel)) $('bAddSel').value = keepSel;
   const plan = buildPlan(b, works);
   $('bList').innerHTML = !b.items.length
     ? `<div class="bempty">Tập chưa có phiếu nào.<br>Chọn phiếu ở ô dưới rồi bấm <b>Thêm phiếu</b>, hoặc tick nhiều phiếu ở mục <b>Phiếu của tôi</b>.</div>`
@@ -3292,7 +3331,7 @@ async function renderBundle(b, works){
         <label class="cp" title="Số bản in">×<input type="number" min="1" max="20" value="${it.copies||1}" data-a="copies"></label>
         <div class="mv"><button data-a="up" title="Lên" ${i===0?'disabled':''}><svg class="ic"><use href="#i-up"/></svg></button><button data-a="down" title="Xuống" ${i===b.items.length-1?'disabled':''}><svg class="ic"><use href="#i-down"/></svg></button><button data-a="rm" title="Bỏ khỏi tập"><svg class="ic"><use href="#i-x"/></svg></button></div>
       </div>`; }).join('');
-  const extras = [o.cover && 'bìa', plan.ansPage && 'đáp án', plan.blanks && `${plan.blanks} trang trắng để in 2 mặt`].filter(Boolean);
+  const extras = [o.cover && 'bìa', plan.ansPage && 'đáp án', plan.blanks && `${plan.blanks} trang trắng`].filter(Boolean);
   $('bSum').textContent = plan.toc.length ? `${plan.toc.length} phiếu · ${plan.pages.length} trang A4` + (extras.length ? ` (gồm ${extras.join(', ')})` : '') : 'Chưa có phiếu nào';
 }
 async function bundleSave(){ await putBundle(LIB.bundle); refreshLib(); }
@@ -3317,7 +3356,7 @@ function setupLibrary(){
     if(a==='open') openWork(id); else if(a==='rename') renameWork(id); else if(a==='dup') dupWork(id); else if(a==='del') delWork(id);
     else if(a==='bundle'){ await addToBundle([id]); refreshLib(); }
   });
-  $('wAddSel').addEventListener('click', async ()=>{ await addToBundle([...LIB.sel]); LIB.sel.clear(); LIB.tab = 'bundle'; refreshLib(); });
+  $('wAddSel').addEventListener('click', async ()=>{ if(!await addToBundle([...LIB.sel])) return; LIB.sel.clear(); LIB.tab = 'bundle'; refreshLib(); });
   $('wClearSel').addEventListener('click', ()=>{ LIB.sel.clear(); refreshLib(); });
   $('wTrash').addEventListener('click', ()=>{ LIB.trash = true; refreshLib(); });
   $('wList').addEventListener('click', async e=>{
@@ -3338,8 +3377,8 @@ function setupLibrary(){
     if(!r) return; await dbDel('bundles', b.id); LIB.bundle = null; try{ localStorage.removeItem(BUNDLE_KEY); }catch(_){} refreshLib(); });
   let nameT = null;
   $('bName').addEventListener('input', e=>{ LIB.bundle.name = e.target.value.trim() || 'Tập in chung'; clearTimeout(nameT); nameT = setTimeout(bundleSave, 400); });
-  $('bAdd').addEventListener('click', async ()=>{ const id = $('bAddSel').value; if(!id) return; LIB.bundle.items.push({wid: id, copies: 1}); await bundleSave(); });
-  const optMap = {boAns:'ans', boDuplex:'duplex', boNum:'num', boCover:'cover'};
+  $('bAdd').addEventListener('click', async ()=>{ const id = $('bAddSel').value; if(id && await addToBundle([id])) refreshLib(); });
+  const optMap = {boAns:'ans', boDuplex:'duplex', boSheet:'sheet', boNum:'num', boCover:'cover'};
   for(const [el, k] of Object.entries(optMap)) $(el).addEventListener('change', e=>{ LIB.bundle.opts[k] = e.target.checked; bundleSave(); });
   const list = $('bList');
   list.addEventListener('click', e=>{ const a = e.target.closest('button[data-a]')?.dataset.a; if(!a) return;
@@ -3782,7 +3821,7 @@ function bindScreens(){
   $('zFit').onclick = ()=>{ STEP.zoom = 1; renderPreview(); const h = $('preview').clientHeight - 80, c = $('preview').querySelector('canvas'); setZoom(h/parseFloat(c.style.height)); };
   $('btnToBundle').onclick = async ()=>{
     if((!getCur().id || isDirty()) && !await saveWork(false)) return;
-    const b = await ensureBundle(), id = getCur().id; if(!b.items.some(i=>i.wid===id)) await addToBundle([id]); openLib('bundle'); };
+    const b = await ensureBundle(), id = getCur().id; await addToBundle([id]); openLib('bundle'); };
   document.addEventListener('keydown', e=>{ if(e.key==='Escape' && $('stage').classList.contains('big') && $('zoom').hidden && $('mdBack').hidden && $('lib').hidden) bigView(false); });
   window.addEventListener('popstate', ()=>{ if(location.hash==='#soan') setScreen('studio'); else { bigView(false); setScreen('home'); } });
   // kéo đổi độ rộng phần xem trước
