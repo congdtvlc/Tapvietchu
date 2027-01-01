@@ -4,582 +4,524 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Tạo bài tập viết chữ mờ / nét đứt trên giấy ô li A4 cho trẻ">
-<meta name="theme-color" content="#6b4fc8">
+<meta name="theme-color" content="#0f6b4f">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/app-32.png">
+<link rel="apple-touch-icon" href="icons/app-apple.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Tập Viết">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>Tập Viết – Tạo bài luyện chữ nét đứt</title>
 <style>
-  :root{
-    --bg:#f3f1ec; --panel:#ffffff; --ink:#2b2a33; --muted:#7a7785; --line:#e6e2da;
-    --accent:#6b4fc8; --accent-soft:#efeafd; --radius:10px;
-  }
+  @font-face{font-family:'Be Vietnam Pro';font-weight:400;font-display:swap;src:url(fonts/ui-latin-400.woff2) format('woff2');unicode-range:U+20-7E, U+A0-FF, U+131, U+152-153, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2212}
+  @font-face{font-family:'Be Vietnam Pro';font-weight:400;font-display:swap;src:url(fonts/ui-vietnamese-400.woff2) format('woff2');unicode-range:U+102-103, U+110-111, U+128-129, U+168-169, U+1A0-1A1, U+1AF-1B0, U+300-301, U+303, U+309, U+323, U+1EA0-1EF9, U+20AB}
+  @font-face{font-family:'Be Vietnam Pro';font-weight:600;font-display:swap;src:url(fonts/ui-latin-600.woff2) format('woff2');unicode-range:U+20-7E, U+A0-FF, U+131, U+152-153, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2212}
+  @font-face{font-family:'Be Vietnam Pro';font-weight:600;font-display:swap;src:url(fonts/ui-vietnamese-600.woff2) format('woff2');unicode-range:U+102-103, U+110-111, U+128-129, U+168-169, U+1A0-1A1, U+1AF-1B0, U+300-301, U+303, U+309, U+323, U+1EA0-1EF9, U+20AB}
+  @font-face{font-family:'Be Vietnam Pro';font-weight:700;font-display:swap;src:url(fonts/ui-latin-700.woff2) format('woff2');unicode-range:U+20-7E, U+A0-FF, U+131, U+152-153, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2212}
+  @font-face{font-family:'Be Vietnam Pro';font-weight:700;font-display:swap;src:url(fonts/ui-vietnamese-700.woff2) format('woff2');unicode-range:U+102-103, U+110-111, U+128-129, U+168-169, U+1A0-1A1, U+1AF-1B0, U+300-301, U+303, U+309, U+323, U+1EA0-1EF9, U+20AB}
+  :root{ --g:#0f6b4f; --g2:#0b5a41; --bg:#ddf0e4; --soft:#e4f0e9; --soft2:#f1f8f4; --y:#ffd23f; --ink:#16302a; --muted:#41594f; --line:#b5cfc1; --line2:#d5e5dc; --warn:#8a3a00;
+    --card:#fff; --panel:#fff; --accent:#0f6b4f; --accent-soft:#e4f0e9; --zc:#0f6b4f;
+    --c-stroke:#c23a50; --c-letter:#6a48cf; --c-rhyme:#0e7a6e; --c-text:#2467bf; --c-number:#8f5f00; --c-review:#a83892; --c-page:#4d5f58; }
   *{box-sizing:border-box}
   html,body{margin:0;height:100%}
-  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);font-size:14px}
-  .app{--sideW:360px;position:relative;display:grid;grid-template-columns:var(--sideW) 1fr;grid-template-rows:56px 1fr;height:100vh}
-  header{grid-column:1/3;display:flex;align-items:center;gap:12px;padding:0 18px;background:var(--panel);border-bottom:1px solid var(--line)}
-  header h1{font-size:17px;margin:0;font-weight:650;letter-spacing:.2px}
-  header h1 span{color:var(--muted);font-weight:500}
-  .logo{width:30px;height:30px;border-radius:8px;background:var(--accent);color:#fff;display:grid;place-items:center}
-  .logo .ic{width:17px;height:17px}
-  .ic{width:16px;height:16px;flex:0 0 auto;vertical-align:-3px}
-  button{display:inline-flex;align-items:center;gap:6px}
-  section h2{display:flex;align-items:center;gap:8px}
-  section h2 .ic{width:15px;height:15px;color:var(--accent)}
-  .seg button{justify-content:center}
-  .actions{display:flex;gap:8px}
-  .stage{position:relative;min-width:0;min-height:0;overflow:hidden}
-  .stage main{height:100%}
-  .viewseg{position:absolute;right:22px;bottom:20px;z-index:5;display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 4px 18px rgba(40,30,80,.14)}
-  .viewseg button{border:0;border-radius:0;padding:8px 12px;background:#fff;color:var(--muted);font-size:13px}
-  .viewseg button+button{border-left:1px solid var(--line)}
-  .viewseg button.on{background:var(--accent-soft);color:var(--accent);font-weight:600}
-  .resizer{position:absolute;top:56px;bottom:0;left:calc(var(--sideW) - 4px);width:8px;cursor:col-resize;z-index:10;touch-action:none}
-  .resizer::after{content:"";position:absolute;left:3px;top:0;bottom:0;width:2px;background:transparent;transition:background .15s}
-  .resizer::before{content:"";position:absolute;left:1px;top:50%;width:6px;height:36px;margin-top:-18px;border-radius:3px;background:#d9d3c7;transition:background .15s}
-  .resizer:hover::after,.resizer.drag::after{background:var(--accent)}
-  .resizer:hover::before,.resizer.drag::before{background:var(--accent)}
-  body.resizing{cursor:col-resize;user-select:none}
-  section.coll h2{cursor:pointer;user-select:none;margin:0;padding:4px 0;border-radius:6px}
-  section.coll h2:hover{color:var(--ink)}
-  section.coll h2 .chev{margin-left:auto;color:var(--muted);transition:transform .18s}
-  section.coll.collapsed h2 .chev{transform:rotate(-90deg)}
-  section.coll > h2 ~ *{margin-top:0}
-  section.coll:not(.collapsed) > h2{margin-bottom:10px}
-  section.coll.collapsed > :not(h2){display:none!important}
-  main.spread{display:grid;grid-template-columns:repeat(2,auto);justify-content:center;align-content:start;column-gap:22px;row-gap:40px}
-  header .sp{flex:1}
-  header .pages{color:var(--muted);font-size:13px;margin-right:6px}
-  button{font:inherit;cursor:pointer;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--ink);padding:7px 12px}
-  button:hover{border-color:#cfc8bb}
-  button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
-  button.primary:hover{filter:brightness(1.08)}
-  button:disabled{opacity:.55;cursor:wait}
-  aside{overflow:auto;background:var(--panel);border-right:1px solid var(--line);padding:6px 16px 30px}
-  section{padding:12px 0;border-bottom:1px solid var(--line)}
-  section:last-child{border-bottom:0}
-  section h2{font-size:12px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);margin:2px 0 10px;font-weight:650}
-  textarea{width:100%;min-height:150px;resize:vertical;font:15px/1.5 system-ui,Arial,sans-serif;padding:10px;border:1px solid var(--line);border-radius:8px;background:#fcfbf9}
-  textarea:focus,select:focus,input:focus{outline:2px solid var(--accent-soft);border-color:var(--accent)}
-  .row{display:flex;align-items:center;gap:8px;margin:8px 0}
-  .row label{flex:0 0 118px;color:#4a4855}
-  .row .ctl{flex:1;display:flex;align-items:center;gap:8px;min-width:0}
-  .row .val{flex:0 0 52px;text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}
-  select,input[type=number],input[type=text]{width:100%;padding:6px 8px;border:1px solid var(--line);border-radius:7px;background:#fff;font:inherit}
-  input[type=range]{width:100%;accent-color:var(--accent)}
-  input[type=color]{width:34px;height:28px;border:1px solid var(--line);border-radius:6px;padding:2px;background:#fff}
-  .seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;width:100%}
-  .seg button{flex:1;border:0;border-radius:0;padding:7px 4px;background:#fff;font-size:13px}
-  .seg button+button{border-left:1px solid var(--line)}
-  .seg button.on{background:var(--accent-soft);color:var(--accent);font-weight:600}
-  .check{display:flex;align-items:center;gap:8px;margin:8px 0;cursor:pointer}
-  .check input{accent-color:var(--accent);width:16px;height:16px}
-  .hint{font-size:12px;color:var(--muted);line-height:1.45;margin:6px 0 0}
-  .small-btn{font-size:12.5px;padding:5px 10px}
-  .sub{display:none}
-  .sub.on{display:block}
-  main{overflow:auto;padding:28px 24px 60px;display:flex;flex-direction:column;align-items:center;gap:26px}
-  .page-wrap{position:relative}
-  .page-wrap canvas{display:block;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.08),0 8px 28px rgba(40,30,80,.10);border-radius:2px}
-  .page-tag{position:absolute;left:0;top:-19px;font-size:12px;color:var(--muted)}
-  .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#2b2a33;color:#fff;padding:9px 16px;border-radius:8px;font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none}
-  .toast.on{opacity:.95}
-  .kindtabs{position:sticky;top:0;z-index:4;background:var(--panel);display:grid;grid-template-columns:repeat(6,1fr);gap:3px;padding:10px 0 10px;border-bottom:1px solid var(--line);margin:0 0 2px}
-  .kindtabs button{flex-direction:column;gap:3px;padding:8px 1px;font-size:11px;white-space:nowrap;border-color:transparent;background:#f7f5f1;color:#55525e}
-  .kindtabs button .ic{width:19px;height:19px}
-  .kindtabs button.on{background:var(--accent-soft);color:var(--accent);border-color:#d8cdf6;font-weight:600}
-  aside[data-kind] .kx{display:none}
-  aside[data-kind="text"] label.kx.k-text{display:flex}
-  aside[data-kind="stroke"] .kx.k-stroke, aside[data-kind="letter"] .kx.k-letter, aside[data-kind="rhyme"] .kx.k-rhyme, aside[data-kind="text"] .kx.k-text, aside[data-kind="text"] label.kx.k-text, aside[data-kind="number"] .kx.k-number, aside[data-kind="review"] .kx.k-review{display:block}
-  .chips{display:flex;flex-wrap:wrap;gap:5px;margin:4px 0 8px}
-  .chip{min-width:34px;justify-content:center;padding:5px 8px;font-size:14px;border-radius:7px;background:#fff}
-  .chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
-  .chip.wide{min-width:auto;font-size:13px}
-  .quick{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}
-  .quick .small-btn{padding:4px 9px;font-size:12px}
-  .checks{flex-wrap:wrap;gap:12px}
-  .checks .check{margin:0}
-  textarea.short{min-height:90px;font-size:13.5px}
+  body{font-family:"Be Vietnam Pro","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);font-size:15px;line-height:1.45}
   [hidden]{display:none!important}
-  .install{color:var(--accent);border-color:#d8cdf6;background:var(--accent-soft)}
-  .updbar{position:fixed;top:66px;left:50%;transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:12px;background:#2b2a33;color:#fff;padding:8px 8px 8px 16px;border-radius:10px;font-size:13px;box-shadow:0 8px 24px rgba(0,0,0,.2)}
-  .updbar[hidden]{display:none}
-  .zoom{position:fixed;inset:0;z-index:60;background:rgba(30,26,45,.45);display:grid;place-items:center;padding:16px}
-  .zoom[hidden]{display:none}
-  .zbox{background:#fff;border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.3);padding:14px;width:min(560px,100%);display:flex;flex-direction:column;gap:10px}
-  .zhead{display:flex;align-items:center;justify-content:space-between;font-size:16px}
-  .zbox canvas{width:100%;aspect-ratio:1/1;border:1px solid var(--line);border-radius:8px;display:block}
-  .zfoot{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}
-  .zsp{flex:1}
-  .zdot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#e03b3b;vertical-align:-1px}
-  .zarr{font-style:normal;color:#1d64c8;font-weight:700}
+  button,input,select,textarea{font:inherit;color:inherit}
+  button{display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;border-radius:12px;border:2px solid var(--line);background:#fff;padding:8px 16px;min-height:44px;font-weight:600}
+  button:hover{border-color:var(--g)}
+  button:disabled{opacity:.55;cursor:wait}
+  button.primary{background:var(--g);border-color:var(--g);color:#fff}
+  button.primary:hover{background:var(--g2)}
+  button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible,h2:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+  a{color:var(--g)}
+  .ic{width:18px;height:18px;flex:0 0 auto}
+  .sp{flex:1}
+  select,input[type=text],input[type=number],input[type=search],textarea{width:100%;min-height:46px;padding:8px 12px;border:2px solid var(--line);border-radius:12px;background:#fff}
+  textarea{min-height:170px;resize:vertical;font-size:17px;line-height:1.6}
+  input[type=range]{width:100%;height:28px;accent-color:var(--g);color-scheme:light}
+  input[type=color]{width:52px;height:44px;border:2px solid var(--line);border-radius:12px;padding:4px;background:#fff}
+  .lnk{border:0;background:transparent;padding:0;min-height:44px;text-decoration:underline;text-underline-offset:3px;border-radius:6px}
+  .lnk:hover{color:var(--g)}
+  .hint{margin:0;font-size:14px;color:var(--muted)}
+  .hint:empty{display:none}
+
+  /* ===== Trang đầu ===== */
+  #home{min-height:100vh;padding:22px 56px 32px;display:flex;flex-direction:column;gap:22px;max-width:1500px;margin:0 auto}
+  .hbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+  .brand{font-size:20px;font-weight:700}
+  .pill{border:0;border-radius:22px;background:#fff;padding:0 18px}
+  .pill:hover{background:var(--y)}
+  .pill.ghost{background:transparent}
+  #home h1{margin:0;font-size:38px;line-height:1.2;font-weight:700;letter-spacing:-.01em}
+  .kinds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  .kinds button{justify-content:flex-start;gap:18px;min-height:116px;padding:14px 20px;border:0;border-radius:18px;text-align:left;font-weight:400}
+  .kinds button:hover{background:var(--y)}
+  .kinds .ki{width:74px;flex:0 0 74px;text-align:center;font-weight:600;color:var(--g);line-height:1}
+  .kinds .ki svg{width:66px;height:66px;display:block;margin:0 auto}
+  .kinds button:hover .ki{color:var(--ink)}
+  .kinds b{display:block;font-size:20px;font-weight:700}
+  .kinds small{display:block;font-size:15px;color:var(--muted)}
+  .kinds button:hover small{color:#3b3a1e}
+  .mine-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}
+  .mine-h h2{margin:0;font-size:20px;font-weight:700}
+  .mine{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:10px}
+  .mine button{justify-content:flex-start;gap:14px;padding:10px;border:0;border-radius:14px;text-align:left;font-weight:400;min-width:0}
+  .mine button:hover{background:var(--y)}
+  .mine img{width:84px;height:118px;object-fit:cover;object-position:top;border-radius:6px;box-shadow:0 0 0 1px var(--line2);background:#fff;flex:0 0 auto}
+  .mine .mi{min-width:0;display:flex;flex-direction:column;gap:3px}
+  .mine b{font-weight:600;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .mine small{font-size:14px;color:var(--muted)}
+  .mine small.warn{color:var(--warn);font-weight:600}
+  .mine-empty{margin:10px 0 0;padding:20px;border-radius:14px;background:var(--soft2);color:var(--muted)}
+
+  /* ===== Bàn soạn 4 bước ===== */
+  body[data-screen="home"] #studio, body[data-screen="studio"] #home{display:none}
+  #studio{height:100vh;display:flex;flex-direction:column;min-width:0}
+  #studio > header{display:flex;align-items:center;gap:10px 14px;padding:10px 28px;min-height:68px}
+  .workinfo{display:flex;align-items:center;gap:4px 12px;min-width:0}
+  .workname{border:0;background:transparent;padding:0 8px;font-size:17px;font-weight:700;min-width:0;max-width:min(38vw,460px);justify-content:flex-start}
+  .workname:hover{background:#fff}
+  .workname .wn{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .workname .ic{width:15px;height:15px;color:var(--muted)}
+  .savestate{font-size:14px;color:var(--muted);white-space:nowrap}
+  .savestate.warn{color:var(--warn);font-weight:600} .savestate.ok{color:var(--g2)}
+  .savebtn{border-radius:23px;min-height:46px;padding:0 22px;border-color:var(--g);color:var(--g);white-space:nowrap}
+  .savebtn.need{background:var(--g);color:#fff}
+  .autosw{display:inline-flex;align-items:center;gap:9px;cursor:pointer;font-weight:600;white-space:nowrap;min-height:44px}
+  .autosw input{position:absolute;opacity:0;width:1px;height:1px}
+  .autosw i{width:44px;height:26px;border-radius:14px;background:#6f857b;position:relative;flex:0 0 auto;transition:background .15s}
+  .autosw i::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .15s}
+  .autosw input:checked + i{background:var(--g)} .autosw input:checked + i::after{transform:translateX(18px)}
+  .autosw input:focus-visible + i{outline:3px solid var(--ink);outline-offset:2px}
+
+  .cols{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 28px var(--pv);padding:0 28px 18px;--pv:min(46vw,calc((100vh - 150px)*.7071 + 2px))}
+  #aside{min-width:0;min-height:0;display:flex;flex-direction:column;background:#fff;border-radius:20px;overflow:hidden}
+  .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--g);flex:0 0 auto}
+  .steps button{border:0;border-radius:0;background:transparent;color:#fff;min-height:60px;padding:6px}
+  .steps button:hover{background:var(--g2)}
+  .steps button[aria-current="step"]{background:#fff;color:var(--g)}
+  .steps button:focus-visible{outline-color:var(--y);outline-offset:-4px}
+  .pbody{flex:1;min-height:0;overflow:auto;padding:24px 34px 18px}
+  .pane{display:none;flex-direction:column;gap:18px;max-width:920px}
+  .pane.on{display:flex}
+  .pane h1{margin:0;font-size:27px;line-height:1.25;font-weight:700;outline:none}
+  .pfoot{flex:0 0 auto;display:flex;align-items:center;gap:12px;padding:12px 34px 18px;border-top:1px solid var(--line2)}
+  .pfoot button{white-space:nowrap;min-height:52px;border-radius:14px;padding:0 24px}
+  #stepBack{border:0;background:var(--soft)}
+  #stepNext{font-size:17px;padding:0 28px}
+  #aside[data-kind="stroke"] .kx:not(.k-stroke), #aside[data-kind="letter"] .kx:not(.k-letter), #aside[data-kind="rhyme"] .kx:not(.k-rhyme),
+  #aside[data-kind="text"] .kx:not(.k-text), #aside[data-kind="number"] .kx:not(.k-number), #aside[data-kind="review"] .kx:not(.k-review){display:none!important}
+
+  .blk{display:flex;flex-direction:column;gap:14px}
+  .cap{font-weight:600}
+  .row{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap}
+  .row > label{flex:0 0 160px;font-weight:600}
+  .row .ctl{flex:1 1 220px;display:flex;align-items:center;gap:10px;min-width:0}
+  .row .ctl.checks{flex-wrap:wrap;gap:4px 26px}
+  .row .val{flex:0 0 auto;min-width:76px;padding:4px 10px;border-radius:20px;background:var(--soft);font-weight:600;font-size:14px;text-align:center}
+  .check{display:flex;align-items:center;gap:12px;min-height:44px;cursor:pointer}
+  .check input{accent-color:var(--g);width:24px;height:24px;flex:0 0 auto;margin:0}
+  .checks2{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:2px 24px}
+  .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  .three label,.two label{display:flex;flex-direction:column;gap:6px;font-weight:600;min-width:0}
+  .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px 28px;align-items:start}
+  .seg{display:flex;gap:10px;width:100%}
+  .seg button{flex:1;min-height:50px;padding:6px 10px}
+  .seg button.on,.chip.on,.cards button.on{background:var(--y);border-color:var(--g);color:var(--ink)}
+  .cards{display:grid;grid-template-columns:repeat(var(--n,2),minmax(0,1fr));gap:12px}
+  .cards button{flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;min-height:84px;padding:12px 18px;border-radius:14px;text-align:left;font-weight:400}
+  .cards b{font-size:18px;font-weight:700} .cards span{font-size:14px;color:var(--muted)} .cards .on span{color:#3b3a1e}
+  .chips{display:flex;flex-wrap:wrap;gap:10px}
+  .chips.sq{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr))}
+  .chip{min-height:46px;padding:6px 14px;font-weight:500}
+  .chips.sq .chip{min-height:58px;padding:0;font-size:23px}
+  #rhymeChips .chip,#numChips .chip{font-size:20px}
+  .chips.stk{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}
+  .chips.stk .chip{flex-direction:column;gap:4px;min-height:92px;padding:8px 4px;font-size:14px}
+  .chips.stk svg{width:44px;height:40px}
+  .quick{display:flex;flex-wrap:wrap;align-items:center;gap:2px 20px}
+  .quick::before{content:"Chọn nhanh:";color:var(--muted)}
+  .quick.plain::before{content:none}
+  .quick button{border:0;background:transparent;padding:0;min-height:44px;color:var(--g);text-decoration:underline;text-underline-offset:3px;border-radius:6px}
+  .more{border-top:1px solid var(--line2);padding-top:6px}
+  .more > summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;gap:8px;list-style:none;border-radius:6px}
+  .more > summary::-webkit-details-marker{display:none}
+  .more > summary::before{content:"";width:9px;height:9px;border-right:2.5px solid var(--g);border-bottom:2.5px solid var(--g);transform:rotate(-45deg);margin:0 6px 0 2px;transition:transform .15s}
+  .more[open] > summary::before{transform:rotate(45deg)}
+  .more > .blk{padding:10px 0 6px}
+  .sub{display:none} .sub.on{display:flex;flex-direction:column;gap:12px}
+
+  /* các mục nâng cao */
+  section.coll{border:2px solid var(--line2);border-radius:14px;padding:0 18px}
+  section.coll:not(.collapsed){border-color:var(--line);padding-bottom:16px}
+  section.coll > h2{margin:0;min-height:58px;display:flex;align-items:center;gap:14px;font-size:16px;font-weight:600;cursor:pointer;border-radius:8px}
+  section.coll > h2 > .ic:first-child{color:var(--g);width:22px;height:22px}
+  section.coll > h2 .tt{flex:1;min-width:0;display:flex;flex-direction:column}
+  section.coll > h2 .sum{font-size:13.5px;font-weight:400;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  section.coll > h2 .chev{color:var(--muted);transition:transform .15s} section.coll.collapsed > h2 .chev{transform:rotate(-90deg)}
+  section.coll.collapsed > :not(h2){display:none!important}
+  section.coll > .body{display:flex;flex-direction:column;gap:14px;padding-top:6px}
+
+  /* bước In */
+  .bigbtn{flex-direction:column;align-items:flex-start;justify-content:center;gap:0;min-height:84px;padding:10px 26px;border-radius:16px;text-align:left;border-color:var(--g);font-weight:400}
+  .bigbtn b{font-size:20px;font-weight:700} .bigbtn span{font-size:15px;color:var(--muted)}
+  .bigbtn.y{background:var(--y);border-color:var(--y)} .bigbtn.y:hover{border-color:var(--ink)} .bigbtn.y span{color:#3b3a1e}
+
+  /* ===== Xem trước ===== */
+  .resizer{position:relative;cursor:col-resize;touch-action:none}
+  .resizer::before{content:"";position:absolute;left:11px;top:50%;width:6px;height:44px;margin-top:-22px;border-radius:3px;background:#8fb3a2}
+  .resizer:hover::before,.resizer.drag::before{background:var(--g)}
+  body.resizing{cursor:col-resize;user-select:none}
+  .stage{position:relative;min-width:0;min-height:0;display:flex;flex-direction:column;gap:10px}
+  #preview{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;align-items:center}
+  .page-wrap{position:relative;flex:0 0 auto}
+  .page-wrap canvas{display:block;background:#fff;box-shadow:0 2px 12px rgba(22,48,42,.18);border-radius:2px}
   .page-wrap canvas.hot{cursor:zoom-in}
-  .updbar button{padding:6px 12px}
+  .page-tag{display:none}
+  .pnav{flex:0 0 auto;display:flex;align-items:center;justify-content:center;gap:6px}
+  .pnav button{border:0;border-radius:22px}
+  .pnav .rnd,.bigbar .rnd{width:44px;padding:0}
+  #pgLabel{min-width:104px;text-align:center;font-weight:600}
+  .bigbar{display:none}
+  .stage.big{position:fixed;inset:0;z-index:55;background:var(--bg);gap:0}
+  .stage.big .bigbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 10px;padding:10px 20px;background:#fff}
+  .stage.big .pnav{display:none}
+  .stage.big #preview{overflow:auto;padding:34px 24px 60px;gap:40px;align-items:safe center}
+  .stage.big #preview.spread{display:grid;grid-template-columns:repeat(2,auto);justify-content:safe center;align-content:start;column-gap:22px;row-gap:40px}
+  .stage.big .page-tag{display:block;position:absolute;left:0;top:-24px;font-size:14px;color:var(--muted)}
+  .viewseg{display:flex;gap:6px} .viewseg button.on{background:var(--y);border-color:var(--g)}
+  #zoomPct{min-width:58px;text-align:center;font-weight:600}
+
+  .toast{position:fixed;bottom:104px;left:50%;transform:translateX(-50%);max-width:min(680px,94vw);background:var(--ink);color:#fff;padding:12px 20px;border-radius:12px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:90}
+  .toast.on{opacity:1}
+  .toast.act{display:flex;align-items:center;gap:16px} .toast.act.on{pointer-events:auto}
+  .toast button{background:var(--y);border-color:var(--y);color:var(--ink);white-space:nowrap}
+  .updbar{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:95;display:flex;align-items:center;gap:14px;background:var(--ink);color:#fff;padding:8px 8px 8px 20px;border-radius:14px}
+  .updbar button{background:var(--y);border-color:var(--y);color:var(--ink)}
+  .zoom{position:fixed;inset:0;z-index:70;background:rgba(22,48,42,.5);display:grid;place-items:center;padding:16px}
+  .zbox{background:#fff;border-radius:18px;padding:16px;width:min(560px,100%);display:flex;flex-direction:column;gap:12px}
+  .zhead{display:flex;align-items:center;justify-content:space-between;font-size:18px}
+  .zbox canvas{width:100%;aspect-ratio:1/1;border:1px solid var(--line2);border-radius:10px;display:block}
+  .zfoot{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+  .zsp{flex:1}
+  .zdot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#e03b3b}
+  .zarr{font-style:normal;color:#1d64c8;font-weight:700}
   #printArea{display:none}
 
-  /* ================= Giao diện mới: khu vực, thẻ, màu theo chế độ ================= */
-  :root{ --bg:#f1efe9; --side:#f7f5f0; --ink:#2b2a33; --muted:#77737f; --line:#e7e2d8; --card:#fff;
-    --c-stroke:#e0566b; --c-letter:#7656d6; --c-rhyme:#159a8c; --c-text:#2f78d6; --c-number:#d08a00; --c-review:#c04aa8;
-    --c-ex:#e8792f; --c-page:#5a6a88; }
-  body{font-family:"Nunito","Segoe UI Variable Text","Segoe UI",ui-rounded,system-ui,-apple-system,Roboto,Arial,sans-serif;font-size:14.5px}
-  aside{background:var(--side);padding:0 14px 30px}
-  aside{--mc:var(--c-letter)}
-  aside[data-kind="stroke"]{--mc:var(--c-stroke)} aside[data-kind="letter"]{--mc:var(--c-letter)} aside[data-kind="rhyme"]{--mc:var(--c-rhyme)}
-  aside[data-kind="text"]{--mc:var(--c-text)} aside[data-kind="number"]{--mc:var(--c-number)} aside[data-kind="review"]{--mc:var(--c-review)}
-
-  /* --- Thanh chọn chế độ: 6 ô màu, 2 hàng --- */
-  .kindtabs{background:var(--side);grid-template-columns:repeat(3,1fr);gap:6px;padding:12px 0 12px;border-bottom:0;margin:0}
-  .kindtabs::after{content:"";position:absolute;left:-14px;right:-14px;bottom:0;height:1px;background:var(--line)}
-  .kindtabs button{--tc:var(--c-letter);flex-direction:row;justify-content:flex-start;gap:7px;padding:9px 8px;font-size:13px;font-weight:600;
-    background:#fff;border:1.5px solid var(--line);color:#4a4753;border-radius:11px;transition:all .15s}
-  .kindtabs button[data-v="stroke"]{--tc:var(--c-stroke)} .kindtabs button[data-v="letter"]{--tc:var(--c-letter)} .kindtabs button[data-v="rhyme"]{--tc:var(--c-rhyme)}
-  .kindtabs button[data-v="text"]{--tc:var(--c-text)} .kindtabs button[data-v="number"]{--tc:var(--c-number)} .kindtabs button[data-v="review"]{--tc:var(--c-review)}
-  .kindtabs button .ic{width:26px;height:26px;padding:5px;border-radius:8px;color:var(--tc);background:color-mix(in srgb,var(--tc) 13%,#fff)}
-  .kindtabs button:hover{border-color:color-mix(in srgb,var(--tc) 45%,#fff)}
-  .kindtabs button.on{background:var(--tc);border-color:var(--tc);color:#fff;font-weight:700;box-shadow:0 4px 12px color-mix(in srgb,var(--tc) 35%,transparent)}
-  .kindtabs button.on .ic{background:rgba(255,255,255,.22);color:#fff}
-
-  /* --- Khu vực 1 · 2 · 3 --- */
-  .zone{--zc:var(--mc);margin-top:18px}
-  .zone.z2{--zc:var(--c-ex)} .zone.z3{--zc:var(--c-page)}
-  aside[data-kind="review"] .zone.z2{display:none}
-  .zone-h{display:flex;align-items:center;gap:10px;margin:0 2px 8px}
-  .zone-h .zn{width:26px;height:26px;border-radius:50%;background:var(--zc);color:#fff;display:grid;place-items:center;font-weight:800;font-size:13.5px;flex:0 0 auto}
-  .zone-h b{display:block;font-size:15.5px;font-weight:800;color:var(--ink);line-height:1.15}
-  .zone-h small{display:block;font-size:12px;color:var(--muted);margin-top:1px}
-
-  /* --- Mỗi mục là một thẻ --- */
-  section{border-bottom:0}
-  section.coll{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 14px;margin:0 0 8px;
-    box-shadow:0 1px 2px rgba(40,30,60,.04);transition:box-shadow .15s,border-color .15s}
-  section.coll:hover{border-color:color-mix(in srgb,var(--zc) 30%,var(--line))}
-  section.coll:not(.collapsed){border-color:color-mix(in srgb,var(--zc) 40%,var(--line));box-shadow:0 4px 16px rgba(40,30,60,.07);padding-bottom:14px}
-  section.coll > h2{margin:0;padding:11px 0;font-size:14.5px;text-transform:none;letter-spacing:0;color:var(--ink);font-weight:700;gap:11px}
-  section.coll:not(.collapsed) > h2{margin-bottom:4px;border-bottom:1px dashed var(--line)}
-  section.coll > h2 > .ic:first-child{width:32px;height:32px;padding:7px;border-radius:10px;color:var(--zc);background:color-mix(in srgb,var(--zc) 12%,#fff)}
-  section.coll:not(.collapsed) > h2 > .ic:first-child{background:var(--zc);color:#fff}
-  section.coll > h2 .tt{display:flex;flex-direction:column;min-width:0;flex:1}
-  section.coll > h2 .sum{font-size:12px;font-weight:500;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
-  section.coll:not(.collapsed) > h2 .sum{display:none}
-  section.coll > h2 .chev{width:20px;height:20px;padding:2px;border-radius:6px;margin-left:4px}
-  section.coll > h2:hover .chev{background:#f1eee8;color:var(--ink)}
-  section.coll > h2:focus-visible{outline:2px solid var(--zc);outline-offset:2px}
-
-  /* --- Điều khiển bên trong thẻ: to, dễ bấm, màu theo khu --- */
-  section .row label{flex:0 0 112px;font-size:13.5px;color:#4b4855;font-weight:600}
-  section .row .val{flex:0 0 auto;min-width:40px;padding:2px 8px;border-radius:20px;background:color-mix(in srgb,var(--zc) 11%,#fff);color:color-mix(in srgb,var(--zc) 80%,#000);font-weight:700;font-size:12.5px;text-align:center}
-  section input[type=range]{accent-color:var(--zc)}
-  section .check{font-size:13.8px;line-height:1.35;padding:3px 0}
-  section .check input{accent-color:var(--zc);width:18px;height:18px;flex:0 0 auto}
-  section .seg{border-radius:10px;background:#f4f2ee;border:0;padding:3px;gap:3px}
-  section .seg button{border:0!important;border-radius:8px;background:transparent;padding:7px 4px;font-size:13px;font-weight:600;color:#5d5a66}
-  section .seg button.on{background:#fff;color:var(--zc);box-shadow:0 1px 4px rgba(40,30,60,.15)}
-  section .chip{min-height:34px;border-radius:9px;font-size:14.5px;border-color:#e3ded4}
-  section .chip:hover{border-color:var(--zc)}
-  section .chip.on{background:var(--zc);border-color:var(--zc);color:#fff}
-  section .chip.wide{font-size:13px}
-  section .small-btn{border-radius:8px;background:#faf9f6}
-  section .quick .small-btn:hover{border-color:var(--zc);color:var(--zc)}
-  section #btnNewEx, section #btnNewMath, section #btnNewReview{background:var(--zc);border-color:var(--zc);color:#fff;font-weight:700;padding:7px 14px}
-  section #btnNewEx:hover, section #btnNewMath:hover, section #btnNewReview:hover{color:#fff;filter:brightness(1.07)}
-  section .hint{background:#f8f6f2;border-radius:8px;padding:7px 10px;font-size:12.3px}
-  section .hint:empty{display:none}
-  section select, section input[type=text], section input[type=number], section textarea{border-color:#e1dcd2;border-radius:9px}
-  section select{padding:7px 8px}
-  section textarea:focus, section select:focus, section input:focus{border-color:var(--zc);outline:2px solid color-mix(in srgb,var(--zc) 18%,transparent)}
-
-  section .row:has(> .ctl > .seg){flex-wrap:wrap;gap:5px}
-  section .row:has(> .ctl > .seg) > label{flex-basis:100%}
-  section .seg button{white-space:nowrap}
-  aside section label.check{display:flex;align-items:flex-start}
-  aside section label.check.kx{display:none}
-  aside[data-kind="text"] section label.check.kx.k-text{display:flex}
-  section .check input{margin-top:1px}
-  .actions button{min-width:0}
-  /* --- Chân thanh bên: lưu cài đặt --- */
-  section.foot{margin-top:18px;padding:12px 2px 0;border-top:1px solid var(--line)}
-  section.foot .quick{gap:6px}
-  section.foot .hint{background:transparent;padding:4px 0}
-
-  /* --- Thanh trên --- */
-  header{gap:10px}
-  .logo{background:linear-gradient(135deg,#7656d6,#2f78d6);border-radius:10px;width:34px;height:34px}
-  header h1{font-weight:800}
-  .actions button{border-radius:10px;font-weight:600}
-  .actions button.primary{box-shadow:0 3px 10px rgba(107,79,200,.3)}
-  .viewseg{border-radius:12px}
-  @media (max-width:820px){
-    aside{padding:0 12px 100px}
-    .kindtabs{position:relative}
-    .kindtabs::after{left:-12px;right:-12px}
-    section .row label{flex-basis:100px}
-    .actions{gap:6px;padding-left:10px;padding-right:10px}
-    .actions button{padding:10px 4px}
-  }
-
-  /* ================= Tủ bài & Tập phiếu ================= */
-  .workbar{display:flex;align-items:center;gap:6px;margin-left:10px;min-width:0}
-  .libbtn{display:inline-flex;align-items:center;gap:6px;border-radius:10px;font-weight:700;background:#fff7ec;border-color:#f3d7b3;color:#a35a12}
-  .libbtn:hover{background:#ffeed8}
-  .workname{display:inline-flex;align-items:center;gap:6px;max-width:260px;border-radius:10px;background:#f6f4f0;border-color:transparent;color:#4b4855;font-weight:600}
-  .workname .wn{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .workname.unsaved .wn{color:var(--muted);font-style:italic;font-weight:500}
-  .workname .dirty{color:#e8792f;font-style:normal;font-size:12px}
-  .iconbtn{width:36px;height:36px;padding:0;display:inline-grid;place-items:center;border-radius:10px}
-  .iconbtn .ic{margin:0}
-  .lib-backdrop{position:fixed;inset:0;background:rgba(30,25,45,.32);z-index:60}
-  .lib{position:fixed;top:0;right:0;bottom:0;width:min(560px,100vw);background:#fbfaf7;z-index:61;display:flex;flex-direction:column;
-    box-shadow:-10px 0 40px rgba(30,25,45,.18);animation:libIn .18s ease-out}
+  /* ===== Phiếu của tôi & Tập in chung ===== */
+  .lib-backdrop{position:fixed;inset:0;background:rgba(22,48,42,.45);z-index:60}
+  .lib{position:fixed;top:0;right:0;bottom:0;width:min(640px,100vw);background:var(--soft2);z-index:61;display:flex;flex-direction:column;animation:libIn .18s ease-out}
   @keyframes libIn{from{transform:translateX(30px);opacity:.4}to{transform:none;opacity:1}}
-  .lib-top{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line);background:#fff}
-  .lib-title{display:flex;align-items:center;gap:8px;font-weight:800;font-size:16px;color:#a35a12}
-  .lib-title .ic{width:22px;height:22px}
-  .lib-tabs{display:flex;gap:4px;background:#f2efe9;border-radius:11px;padding:3px;margin-left:auto}
-  .lib-tabs button{border:0;background:transparent;border-radius:8px;padding:7px 12px;font-weight:700;font-size:13.5px;color:#5d5a66}
-  .lib-tabs button b{display:inline-block;min-width:20px;padding:0 6px;border-radius:10px;background:#e3dfd7;font-size:11.5px;margin-left:3px}
-  .lib-tabs button.on{background:#fff;color:#a35a12;box-shadow:0 1px 4px rgba(40,30,60,.15)}
-  .lib-tabs button.on b{background:#e8792f;color:#fff}
-  .lib-pane{flex:1;display:flex;flex-direction:column;min-height:0;overflow:auto;padding:12px 14px 14px;gap:10px}
-  .lib-pane[hidden]{display:none!important}
-  .lib-actions{display:flex;flex-wrap:wrap;gap:6px}
-  .lib-actions button{border-radius:10px;font-weight:600}
-  .lib-filter{display:flex;flex-direction:column;gap:6px}
-  .lib-filter input{padding:8px 10px;border-radius:10px;border:1px solid #e1dcd2;font:inherit}
-  .fchips{display:flex;flex-wrap:wrap;gap:5px}
-  .fchips button{--tc:#888;border-radius:20px;padding:4px 10px;font-size:12.5px;font-weight:600;border:1.5px solid var(--line);background:#fff;color:#5d5a66}
-  .fchips button.on{background:var(--tc);border-color:var(--tc);color:#fff}
-  .wlist{display:flex;flex-direction:column;gap:8px}
-  .wempty{padding:30px 10px;text-align:center;color:var(--muted);line-height:1.6;background:#fff;border:1.5px dashed var(--line);border-radius:14px}
-  .wcard{--tc:#888;display:grid;grid-template-columns:auto 64px 1fr;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px 10px 8px 8px}
-  .wcard.cur{border-color:var(--tc);box-shadow:0 0 0 2px color-mix(in srgb,var(--tc) 20%,transparent)}
-  .wcard .pick{width:18px;height:18px;accent-color:#e8792f}
-  .wcard img{width:64px;height:90px;object-fit:cover;border-radius:6px;border:1px solid #eee;background:#fff;cursor:pointer}
+  @media (prefers-reduced-motion:reduce){ .lib{animation:none} *{transition:none!important} }
+  .lib-top{display:flex;align-items:center;gap:10px;padding:12px 18px;background:#fff}
+  body[data-screen="home"] .lib-actions{display:none}
+  .mob{display:none!important}
+  .lib-tabs{display:flex;gap:6px;flex:1}
+  .lib-tabs button{border-color:transparent;background:transparent;border-radius:22px}
+  .lib-tabs button b{min-width:24px;padding:0 7px;border-radius:12px;background:var(--soft);font-size:13px;text-align:center}
+  .lib-tabs button.on{background:var(--y);border-color:var(--g)} .lib-tabs button.on b{background:#fff}
+  .iconbtn{width:44px;padding:0}
+  .lib-pane{flex:1;display:flex;flex-direction:column;min-height:0;overflow:auto;padding:16px 18px;gap:12px}
+  .lib-actions,.fchips{display:flex;flex-wrap:wrap;gap:8px}
+  .lib-filter{display:flex;flex-direction:column;gap:10px}
+  .fchips button{min-height:40px;border-radius:20px;padding:0 14px;font-size:14px}
+  .fchips button.on{background:var(--y);border-color:var(--g)}
+  .wlist,.blist{display:flex;flex-direction:column;gap:10px}
+  .wempty,.bempty{padding:26px 16px;text-align:center;color:var(--muted);background:#fff;border-radius:14px}
+  .wcard{display:grid;grid-template-columns:auto 72px 1fr;gap:14px;align-items:center;background:#fff;border:2px solid transparent;border-radius:16px;padding:12px}
+  .wcard.cur{border-color:var(--g)}
+  .wcard .pick{width:24px;height:24px;accent-color:var(--g);margin:0}
+  .wcard img{width:72px;height:102px;object-fit:cover;object-position:top;border-radius:6px;box-shadow:0 0 0 1px var(--line2);cursor:pointer}
   .wcard .wi{min-width:0;display:flex;flex-direction:column;gap:3px}
-  .wcard .wt{font-weight:700;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
-  .wcard .wm{font-size:12px;color:var(--muted);display:flex;gap:6px;align-items:center;flex-wrap:wrap}
-  .wcard .tag{background:var(--tc);color:#fff;border-radius:6px;padding:1px 7px;font-weight:700;font-size:11px}
-  .wcard .wb{display:flex;gap:4px;flex-wrap:wrap;margin-top:3px}
-  .wcard .wb button{padding:4px 9px;font-size:12px;border-radius:8px;display:inline-flex;gap:4px;align-items:center}
-  .wcard .wb button .ic{width:14px;height:14px}
-  .wcard .wb .open{background:var(--tc);border-color:var(--tc);color:#fff;font-weight:700}
-  .wcard .wb .del:hover{color:#c0392b;border-color:#c0392b}
-  .lib-sel{position:sticky;bottom:0;display:flex;align-items:center;gap:8px;background:#fff3e6;border:1px solid #f3d7b3;border-radius:12px;padding:8px 10px}
-  .lib-sel span{flex:1;font-weight:600;font-size:13px;color:#a35a12}
-  .lib-backup{margin-top:auto;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px}
+  .wcard .wt{font-weight:600;font-size:16px;overflow-wrap:anywhere;cursor:pointer}
+  .wcard .wm{font-size:14px;color:var(--muted);display:flex;gap:4px 8px;align-items:center;flex-wrap:wrap}
+  .wcard .tag{background:var(--tc);color:#fff;border-radius:6px;padding:1px 8px;font-weight:600;font-size:13px}
+  .wcard .wb{display:flex;gap:2px 16px;flex-wrap:wrap;align-items:center}
+  .wcard .wb button{border:0;background:transparent;padding:0;min-height:40px;text-decoration:underline;text-underline-offset:3px;font-size:14px;border-radius:6px}
+  .wcard .wb .open{background:var(--g);color:#fff;text-decoration:none;padding:0 18px;border-radius:20px}
+  .wcard .wb .del{margin-left:auto;color:#a3241a}
+  .lib-sel{position:sticky;bottom:0;display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:var(--y);border-radius:14px;padding:10px 14px}
+  .lib-sel span{flex:1;font-weight:600}
+  .lib-backup{margin-top:auto;display:flex;flex-wrap:wrap;gap:0 20px;align-items:center;color:var(--muted);font-size:14px}
   .lib-backup span{flex:1 1 100%}
-  .b-head{display:flex;gap:6px}
-  .b-head select{flex:1;padding:7px 8px;border-radius:9px;border:1px solid #e1dcd2;font:inherit;font-weight:700}
-  .b-name{padding:8px 10px;border-radius:10px;border:1px solid #e1dcd2;font:inherit;font-size:15px;font-weight:600}
-  .blist{display:flex;flex-direction:column;gap:6px}
-  .bitem{--tc:#888;display:grid;grid-template-columns:auto 26px 1fr auto auto;gap:8px;align-items:center;background:#fff;border:1px solid var(--line);border-left:4px solid var(--tc);border-radius:12px;padding:7px 8px}
-  .bitem.drag{opacity:.45}
-  .bitem.over{box-shadow:0 -3px 0 #e8792f}
-  .bitem .grip{width:18px;height:18px;color:#b3aea4;cursor:grab}
-  .bitem .no{width:26px;height:26px;border-radius:50%;background:color-mix(in srgb,var(--tc) 14%,#fff);color:var(--tc);display:grid;place-items:center;font-weight:800;font-size:12.5px}
-  .bitem .bi{min-width:0}
-  .bitem .bt{font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .bitem .bm{font-size:12px;color:var(--muted)}
-  .bitem .bm.miss{color:#c0392b}
-  .bitem .cp{display:flex;align-items:center;gap:2px;font-size:12px;color:var(--muted)}
-  .bitem .cp input{width:42px;padding:4px;border-radius:7px;border:1px solid #e1dcd2;text-align:center;font:inherit}
-  .bitem .mv{display:flex;gap:2px}
-  .bitem .mv button{width:28px;height:28px;padding:0;display:grid;place-items:center;border-radius:7px}
-  .bitem .mv .ic{width:16px;height:16px;margin:0}
-  .bempty{padding:22px 10px;text-align:center;color:var(--muted);background:#fff;border:1.5px dashed var(--line);border-radius:14px;line-height:1.6}
-  .b-add{display:flex;gap:6px}
-  .b-add select{flex:1;padding:7px 8px;border-radius:9px;border:1px solid #e1dcd2;font:inherit}
-  .b-opts{display:flex;flex-direction:column;gap:6px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
-  .b-opts .check{display:flex;gap:8px;align-items:flex-start;font-size:13.5px}
-  .b-opts input{accent-color:#e8792f;width:18px;height:18px;flex:0 0 auto;margin-top:1px}
-  .b-foot{position:sticky;bottom:-14px;margin:auto -14px -14px;padding:10px 14px 14px;background:#fff;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
-  .b-sum{font-weight:700;color:#a35a12}
-  .b-exp{display:flex;gap:6px}
-  .b-exp button{flex:1;border-radius:10px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:5px}
-  .b-exp .primary{flex:2}
-  .b-prog{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted)}
-  .b-prog .bar{flex:1;height:8px;border-radius:8px;background:#f0ece4;overflow:hidden}
-  .b-prog .bar i{display:block;height:100%;width:0;background:#e8792f;transition:width .15s}
-  .modal-back{position:fixed;inset:0;background:rgba(30,25,45,.38);z-index:80;display:grid;place-items:center;padding:16px}
-  .modal-back[hidden]{display:none}
-  .modal{background:#fff;border-radius:16px;padding:18px 18px 14px;width:min(420px,100%);box-shadow:0 20px 60px rgba(30,25,45,.3)}
-  .modal h3{margin:0 0 6px;font-size:17px}
-  .modal p{margin:0 0 10px;color:#5d5a66;font-size:14px;line-height:1.5}
-  .modal p:empty{display:none}
-  .modal input[type=text]{width:100%;box-sizing:border-box;padding:9px 11px;border-radius:10px;border:1.5px solid #e1dcd2;font:inherit;font-size:15px}
-  .modal input[type=text]:focus{border-color:#e8792f;outline:none}
-  .md-extra{margin-top:10px;font-size:13.5px}
-  .md-extra:empty{display:none}
-  .md-extra select{width:100%;padding:7px;border-radius:9px;border:1px solid #e1dcd2;font:inherit;margin-top:4px}
-  .md-btns{display:flex;justify-content:flex-end;gap:6px;margin-top:14px;flex-wrap:wrap}
-  .md-btns button{border-radius:10px;font-weight:600}
-  .md-btns .danger{background:#c0392b;border-color:#c0392b;color:#fff}
+  .lib-backup button{border:0;background:transparent;padding:0;text-decoration:underline;color:var(--g)}
+  .b-head,.b-add{display:flex;gap:8px} .b-head select,.b-add select{flex:1;min-width:0}
+  .bitem{display:grid;grid-template-columns:auto 30px 1fr auto auto;gap:10px;align-items:center;background:#fff;border-radius:14px;padding:10px 12px}
+  .bitem.drag{opacity:.45} .bitem.over{box-shadow:0 -4px 0 var(--g)}
+  .bitem .grip{width:20px;height:20px;color:#7d968a;cursor:grab}
+  .bitem .no{width:30px;height:30px;border-radius:50%;background:var(--tc,#4d5f58);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
+  .bitem .bi{min-width:0} .bitem .bt{font-weight:600;overflow-wrap:anywhere} .bitem .bm{font-size:14px;color:var(--muted)} .bitem .bm.miss{color:#a3241a}
+  .bitem .cp{display:flex;align-items:center;gap:4px;font-size:14px} .bitem .cp input{width:56px;min-height:40px;padding:4px;text-align:center}
+  .bitem .mv{display:flex;gap:4px} .bitem .mv button{width:40px;min-height:40px;padding:0}
+  .b-opts{background:#fff;border-radius:14px;padding:8px 16px}
+  .b-foot{position:sticky;bottom:-16px;margin:auto -18px -16px;padding:14px 18px 18px;background:#fff;display:flex;flex-direction:column;gap:10px;border-top:1px solid var(--line2)}
+  .b-sum{font-weight:600}
+  .b-exp{display:flex;gap:8px} .b-exp button{flex:1;padding:0 8px} .b-exp .primary{flex:2}
+  .b-prog{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--muted)}
+  .b-prog .bar{flex:1;height:10px;border-radius:8px;background:var(--soft);overflow:hidden} .b-prog .bar i{display:block;height:100%;width:0;background:var(--g)}
+  .modal-back{position:fixed;inset:0;background:rgba(22,48,42,.5);z-index:80;display:grid;place-items:center;padding:16px}
+  .modal{background:#fff;border-radius:20px;padding:24px;width:min(480px,100%);max-height:92vh;overflow:auto}
+  .modal h3{margin:0 0 8px;font-size:21px}
+  .modal p{margin:0 0 14px;color:var(--muted)} .modal p:empty{display:none} .modal p b{color:var(--ink)}
+  .modal li{margin:0 0 8px} .modal ol,.modal ul{padding-left:22px;margin:0 0 10px;color:var(--ink)}
+  .md-extra{margin-top:14px} .md-extra:empty{display:none} .md-extra select{margin-top:6px}
+  .md-btns{display:flex;justify-content:flex-end;gap:8px;margin-top:20px;flex-wrap:wrap}
+  .md-btns .danger{background:#a3241a;border-color:#a3241a;color:#fff}
+
+  @media (max-width:1180px){ .autosw.hd span{display:none} .pbody{padding:20px 22px} .pfoot{padding:12px 22px 16px} .steps button{font-size:14px} }
+  @media (max-width:1000px){ .pfoot button,#stepNext{padding:0 16px;font-size:15px} #home{padding:18px 24px} .kinds{grid-template-columns:repeat(2,minmax(0,1fr))} .mine{grid-template-columns:repeat(2,minmax(0,1fr))} }
+  @media (max-height:700px) and (min-width:821px){ .pane h1{font-size:23px} .pane{gap:14px} .pbody{padding-top:16px} .chips.sq .chip{min-height:48px;font-size:20px} .pfoot{padding-top:8px;padding-bottom:10px} .pfoot button{min-height:46px} .steps button{min-height:50px} #studio > header{min-height:58px;padding-top:6px;padding-bottom:6px} }
   @media (max-width:820px){
-    .workbar{margin-left:auto;gap:4px}
-    .workname{max-width:34vw;padding:7px 8px;font-size:12.5px}
-    .libbtn{padding:7px 9px}
-    header h1 span{display:none}
-    .b-exp{flex-wrap:wrap} .b-exp .primary{flex:1 1 100%}
-    header h1{white-space:nowrap;font-size:16px}
-    header #pageInfo{display:none}
-    .lib-title span{display:none}
-    .lib-tabs button{white-space:nowrap;padding:7px 9px}
-    .lib-top{gap:6px;padding:10px 10px}
+    #home{padding:14px 16px 28px;gap:16px} #home h1{font-size:29px}
+    .kinds{gap:10px} .kinds button{flex-direction:column;align-items:flex-start;gap:8px;min-height:128px;padding:14px}
+    .kinds .ki{width:auto;flex:none;text-align:left;height:40px;display:flex;align-items:center;font-size:30px!important} .kinds .ki svg{width:42px;height:42px;margin:0} .kinds b{font-size:17px} .kinds small{font-size:13.5px;line-height:1.3}
+    .mine{grid-template-columns:minmax(0,1fr);gap:10px} .mine img{width:60px;height:84px}
+    #studio{height:auto;min-height:100vh;padding-bottom:84px}
+    #studio > header{padding:8px 12px;gap:8px;position:sticky;top:0;z-index:20;background:var(--bg)}
+    .mob{display:inline-flex!important} .mob[hidden]{display:none!important} #studio > header .sp{display:none} .hbar{flex-wrap:nowrap;gap:4px} .hbar .pill{padding:0 12px;font-size:14px;white-space:nowrap}
+    #aside{scroll-margin-top:66px}
+    #btnHome span,.autosw.hd,#btnLib{display:none} #btnHome{width:44px;padding:0}
+    .workinfo{flex:1;flex-direction:column;align-items:flex-start;gap:0} .workname{font-size:15px;max-width:100%;min-height:26px;padding:0 4px} .savestate{padding:0 4px;font-size:13px}
+    .cols{display:flex;flex-direction:column;gap:12px;padding:0 12px}
+    .stage{order:-1;height:50vh} .stage.big{height:auto} .resizer{display:none}
+    #aside{overflow:visible;border-radius:16px} .steps{border-radius:16px 16px 0 0;overflow:hidden} .steps button{font-size:13px;min-height:52px;padding:4px 2px}
+    .pbody{overflow:visible;padding:18px 16px 22px} .pane h1{font-size:23px}
+    .pfoot{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;padding:10px 12px;gap:8px} .pfoot .sp{display:none} .pfoot button{flex:1;padding:0 8px;min-height:50px;font-size:15px!important;white-space:nowrap} #stepNext{flex:1.5}
+    .chips.sq{grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:8px} .chips.sq .chip{min-height:48px;font-size:20px}
+    .cards{--n:2!important} .three{grid-template-columns:minmax(0,1fr)} .row > label{flex-basis:100%} .seg{gap:6px} .seg button{font-size:14px;padding:4px}
+    .toast{bottom:84px} .lib-tabs button{padding:0 10px;font-size:14px} .b-exp{flex-wrap:wrap} .b-exp .primary{flex:1 1 100%} .bitem{grid-template-columns:30px 1fr auto} .bitem .grip{display:none} .bitem .mv{grid-column:1/-1;justify-content:flex-end}
   }
+  .toast{width:max-content;max-width:min(560px,calc(100vw - 24px))}
+  .undo{display:flex;gap:2px} .undo .pill{display:inline-flex;align-items:center;gap:7px;min-height:44px;min-width:44px;justify-content:center;padding:0 12px} .undo .pill:disabled{color:var(--muted);opacity:.55;background:transparent;cursor:default}
+  @media (max-width:1240px){ .undo span{display:none} }
+  @media (max-width:820px){ .undo .pill{padding:0;background:#fff} .undo #btnRedo:disabled{display:none} }
+  .trashlink{align-self:flex-start;border:0;background:transparent;padding:0 4px;min-height:44px;text-decoration:underline;text-underline-offset:3px;font-weight:600}
+  .trashlink[hidden]{display:none}
+  .lib-pane.trash > :not(.wlist){display:none!important}
+  .trhead{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px} .trhead b{font-size:18px} .trhead p{flex-basis:100%;margin:0;color:var(--muted);font-size:14px}
+  .trhead .clr{margin-left:auto;border:0;background:transparent;color:#a3241a;text-decoration:underline;text-underline-offset:3px;min-height:44px}
+  .wcard.gone{grid-template-columns:72px 1fr} .wcard.gone img{opacity:.6;cursor:default} .wcard.gone .wt{cursor:default}
   @media print{
     @page{size:A4;margin:0}
     html,body{background:#fff;height:auto}
-    .app,.toast,.lib,.lib-backdrop,.modal-back,.updbar{display:none!important}
+    #home,#studio,.toast,.lib,.lib-backdrop,.modal-back,.updbar,.zoom{display:none!important}
     #printArea{display:block}
     #printArea img{display:block;width:210mm;height:297mm;page-break-after:always;break-after:page}
     #printArea img:last-child{page-break-after:auto;break-after:auto}
   }
-  @media (max-width:820px){
-    .app{display:flex;flex-direction:column;height:auto;min-height:100vh}
-    header{order:0;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;position:sticky;top:0;z-index:20}
-    .install{padding:6px 10px}
-    .kindtabs{position:static}
-    header h1 span{display:none}
-    .resizer{display:none}
-    .stage{order:1;overflow:visible}
-    .stage main{height:auto;overflow:visible;padding:16px 12px 24px}
-    .viewseg{position:static;margin:14px auto 0;width:max-content;box-shadow:none}
-    aside{order:2;border-right:0;border-top:1px solid var(--line);overflow:visible;padding-bottom:90px}
-    .actions{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(255,255,255,.97);border-top:1px solid var(--line);
-      padding:10px 12px calc(10px + env(safe-area-inset-bottom));gap:8px;box-shadow:0 -4px 16px rgba(40,30,80,.08)}
-    .actions button{flex:1;justify-content:center;padding:10px 6px}
-    .lbl-long{display:none}
-    .toast{bottom:84px}
-    main.spread{column-gap:10px;row-gap:30px}
-  }
 </style>
 </head>
-<body>
+<body data-screen="home">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-abc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 19 7 5l4.5 14M4.3 14h5.4"/><circle cx="17.5" cy="15.5" r="3.5"/><path d="M21 12v7"/></symbol><symbol id="i-rhyme" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="8" height="10" rx="2"/><rect x="14" y="7" width="8" height="10" rx="2"/><path d="M10 12h4"/></symbol><symbol id="i-num" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 8 8 5.5V19"/><path d="M12.5 9a3.2 3.2 0 1 1 5.6 2.1L12.5 19H19"/></symbol><symbol id="i-math" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h6M7 4v6M14 7h6M14 15h6M14 19h6M5 15l4 4M9 15l-4 4"/></symbol><symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></symbol><symbol id="i-shuffle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></symbol><symbol id="i-strokes" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 9 4"/><path d="M12 6c2-3 6-2 6 2v12"/><path d="M15 15a3 3 0 1 0 6 0"/></symbol><symbol id="i-save" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></symbol><symbol id="i-task" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/><path d="m15 15 1.5 1.5L19 14"/></symbol><symbol id="i-review" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/><path d="m12 13 1.2 2.4 2.6.4-1.9 1.8.5 2.6-2.4-1.3-2.4 1.3.5-2.6-1.9-1.8 2.6-.4z"/></symbol><symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></symbol><symbol id="i-install" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 7v7"/><path d="m9 11 3 3 3-3"/></symbol><symbol id="i-logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.4 3.6a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></symbol><symbol id="i-printer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8" rx="1"/></symbol><symbol id="i-image" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></symbol><symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></symbol><symbol id="i-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></symbol><symbol id="i-pen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.6 7.6"/><circle cx="11" cy="11" r="2"/></symbol><symbol id="i-type" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/></symbol><symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></symbol><symbol id="i-rows" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M3 12h18" stroke-dasharray="2 2"/><path d="M3 16h18" stroke-dasharray="2 2"/><path d="M3 20h12"/></symbol><symbol id="i-heading" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4v16M18 4v16M6 12h12"/></symbol><symbol id="i-settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></symbol><symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M17 8l-5-5-5 5"/><path d="M12 3v12"/></symbol><symbol id="i-fade" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 10 4l6 16"/><path d="M6.5 14h7" /><path d="M18 8v12" opacity=".35"/><path d="M21 8v12" opacity=".2"/></symbol><symbol id="i-dash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20c2-6 4-14 8-14s4 8 8 14" stroke-dasharray="2.5 2.5"/></symbol><symbol id="i-page1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="3" width="10" height="18" rx="1.5"/></symbol><symbol id="i-page2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="8.5" height="16" rx="1.2"/><rect x="13" y="4" width="8.5" height="16" rx="1.2"/></symbol><symbol id="i-folder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol><symbol id="i-stack" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></symbol><symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></symbol><symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></symbol><symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></symbol><symbol id="i-edit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol><symbol id="i-new" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M12 12v6M9 15h6"/></symbol><symbol id="i-grip" viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></symbol><symbol id="i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 15 6-6 6 6"/></symbol><symbol id="i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></symbol><symbol id="i-add" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></symbol></svg>
-<div class="app">
+<div id="home">
+  <div class="hbar"><span class="brand">Tập Viết</span><div class="sp"></div>
+    <button id="btnInstall" class="pill" hidden><svg class="ic"><use href="#i-install"/></svg>Cài app</button>
+    <button id="btnHomeBundle" class="pill">In chung nhiều phiếu</button>
+    <button id="btnHelp" class="pill ghost">Trợ giúp</button></div>
+  <h1>Hôm nay bé tập gì?</h1>
+  <nav class="kinds" id="kindTabs" aria-label="Chọn phần luyện tập">
+    <button data-v="stroke"><span class="ki" aria-hidden="true"><svg viewBox="0 0 72 72" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><path d="M12 14v44M28 58 42 14M52 14v32c0 8 4 12 10 10"/></svg></span><span><b>Luyện nét</b><small>Nét thẳng, móc, cong, khuyết</small></span></button>
+    <button data-v="letter"><span class="ki" aria-hidden="true" style="font-size:45px">Aa</span><span><b>Chữ cái</b><small>29 chữ, thường và hoa</small></span></button>
+    <button data-v="rhyme"><span class="ki" aria-hidden="true" style="font-size:36px">ang</span><span><b>Vần</b><small id="hkRhyme"></small></span></button>
+    <button data-v="text"><span class="ki" aria-hidden="true"><svg viewBox="0 0 72 72" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><path d="M12 18h40M12 31h48M12 44h34M12 57h44"/></svg></span><span><b>Câu, bài thơ</b><small id="hkText"></small></span></button>
+    <button data-v="number"><span class="ki" aria-hidden="true" style="font-size:38px">123</span><span><b>Chữ số, làm toán</b><small>Số 0 đến 20, cộng, trừ, so sánh</small></span></button>
+    <button data-v="review"><span class="ki" aria-hidden="true"><svg viewBox="0 0 72 72" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 18h48v42H12zM12 31h48M24 10v12M48 10v12M28 45l6 6 12-11"/></svg></span><span><b>Ôn tập theo tuần</b><small>Trộn nét, chữ, vần, số đã học</small></span></button>
+  </nav>
+  <div>
+    <div class="mine-h"><h2>Phiếu của tôi</h2><span class="hint">Lưu trên máy này, bấm để làm tiếp</span><div class="sp"></div><button id="btnAllWorks" class="lnk">Xem tất cả</button></div>
+    <div id="mine"></div>
+  </div>
+</div>
+
+<div id="studio">
   <header>
-    <div class="logo"><svg class="ic"><use href="#i-logo"/></svg></div>
-    <h1>Tập Viết <span>· tạo bài luyện chữ</span></h1>
-    <div class="workbar">
-      <button id="btnLib" class="libbtn" title="Tủ bài: bài đã lưu và tập phiếu"><svg class="ic"><use href="#i-folder"/></svg><span class="lbl-long">Tủ bài</span></button>
-      <button id="workName" class="workname" title="Bài đang sửa – bấm để lưu"><span class="wn">Bài chưa lưu</span><i class="dirty" hidden>●</i></button>
-      <button id="btnSaveWork" class="iconbtn" title="Lưu bài (Ctrl+S)"><svg class="ic"><use href="#i-save"/></svg></button>
+    <button id="btnHome" class="pill" title="Về trang đầu" aria-label="Về trang đầu"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg><span>Trang đầu</span></button>
+    <div class="workinfo">
+      <button id="workName" class="workname"><span class="wn">Phiếu mới</span><svg class="ic"><use href="#i-edit"/></svg></button>
+      <span id="saveState" class="savestate" role="status"></span>
     </div>
     <div class="sp"></div>
-    <span class="pages" id="pageInfo"></span>
-    <button id="btnInstall" class="install" hidden><svg class="ic"><use href="#i-install"/></svg>Cài app</button>
-    <div class="actions">
-    <button id="btnPrint"><svg class="ic"><use href="#i-printer"/></svg>In</button>
-    <button id="btnPng"><svg class="ic"><use href="#i-image"/></svg>PNG</button>
-    <button id="btnJpg"><svg class="ic"><use href="#i-image"/></svg>JPG</button>
-    <button id="btnPdf" class="primary"><svg class="ic"><use href="#i-download"/></svg><span class="lbl-long">Xuất </span>PDF</button>
+    <div class="undo">
+      <button id="btnUndo" class="pill ghost" title="Hoàn tác (Ctrl+Z)" aria-label="Hoàn tác" disabled><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg><span>Hoàn tác</span></button>
+      <button id="btnRedo" class="pill ghost" title="Làm lại (Ctrl+Y)" aria-label="Làm lại" disabled><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m15 14 5-5-5-5M20 9H9.500a5.5 5.5 0 0 0 0 11H13"/></svg><span>Làm lại</span></button>
     </div>
+    <button id="btnLib" class="pill ghost">Phiếu của tôi</button>
+    <label class="autosw hd" title="Tự lưu sau mỗi thay đổi"><input type="checkbox" class="autoChk" aria-label="Tự lưu"><i></i><span>Tự lưu</span></label>
+    <button id="btnSaveWork" class="savebtn" title="Lưu phiếu (Ctrl+S)">Lưu phiếu</button>
   </header>
+  <div class="cols">
+    <aside id="aside">
+      <nav class="steps" id="stepTabs" aria-label="Các bước"><button></button><button></button><button></button><button></button></nav>
+      <div class="pbody" id="pbody">
 
-  <aside id="aside">
-    <div class="kindtabs" id="kindTabs">
-      <button data-v="stroke"><svg class="ic"><use href="#i-strokes"/></svg><span>Luyện nét</span></button>
-      <button data-v="letter"><svg class="ic"><use href="#i-abc"/></svg><span>Chữ cái</span></button>
-      <button data-v="rhyme"><svg class="ic"><use href="#i-rhyme"/></svg><span>Vần</span></button>
-      <button data-v="text"><svg class="ic"><use href="#i-text"/></svg><span>Câu · Thơ</span></button>
-      <button data-v="number"><svg class="ic"><use href="#i-num"/></svg><span>Chữ số</span></button>
-      <button data-v="review"><svg class="ic"><use href="#i-review"/></svg><span>Ôn tập</span></button>
-    </div>
+        <div class="pane" data-step="0">
+          <h1 tabindex="-1" id="h0"></h1>
+          <div class="blk kx k-stroke">
+            <div class="chips stk" id="strokeChips"></div>
+            <div class="quick" id="strokeQuick"></div>
+            <label class="check"><input type="checkbox" data-ck="showName">Ghi tên nét ở đầu mỗi nhóm dòng</label>
+          </div>
+          <div class="blk kx k-letter">
+            <div class="chips sq" id="letterChips"></div>
+            <div class="quick" id="letterQuick"></div>
+            <div class="row"><label>Viết kiểu</label><div class="ctl"><div class="seg" data-ck="case"><button data-v="lower">a ă â</button><button data-v="upper">A Ă Â</button><button data-v="pair">Aa Ăă Ââ</button></div></div></div>
+            <label class="check"><input type="checkbox" data-ck="tones">Thêm dòng nguyên âm có dấu thanh (a á à ả ã ạ)</label>
+          </div>
+          <div class="blk kx k-rhyme">
+            <div class="row"><label for="rhymeGroup">Nhóm vần</label><div class="ctl"><select id="rhymeGroup"></select></div></div>
+            <div class="chips sq" id="rhymeChips"></div>
+            <div class="quick"><button id="rhymeAll">Cả nhóm này</button><button id="rhymeNone">Bỏ chọn hết</button></div>
+            <p class="hint" id="rhymeSelInfo"></p>
+            <div class="row"><label>Bé viết</label><div class="ctl checks">
+              <label class="check"><input type="checkbox" data-ck="lvV">Vần</label><label class="check"><input type="checkbox" data-ck="lvT">Tiếng</label><label class="check"><input type="checkbox" data-ck="lvW">Từ</label></div></div>
+            <details class="more"><summary>Tự nhập từ ghép vần</summary><div class="blk">
+              <textarea id="rhymeCustom" aria-label="Từ ghép vần tự nhập" spellcheck="false" style="min-height:110px" placeholder="an: bàn, lan | cái bàn, hoa lan"></textarea>
+              <div class="quick plain"><button id="rhymeFill">Chép bộ từ của các vần đã chọn vào đây</button></div>
+              <p class="hint">Mỗi dòng theo mẫu <b>vần: tiếng, tiếng | từ, từ</b>. Dòng ở đây sẽ <b>thay</b> bộ từ soạn sẵn của vần đó, và dùng được cả vần chưa có trong thư viện.</p></div></details>
+          </div>
+          <div class="blk kx k-text">
+            <div class="three">
+              <label>Loại<select id="sLoai"></select></label><label>Chủ đề<select id="sChude"></select></label><label>Bài có sẵn<select id="sample"></select></label></div>
+            <label class="cap" for="text">Nội dung bé viết</label>
+            <textarea id="text" spellcheck="false"></textarea>
+            <p class="hint">Mỗi dòng gõ ở đây là một dòng luyện. Để trống một dòng nếu muốn chèn một dòng kẻ trống.</p>
+          </div>
+          <div class="blk kx k-number">
+            <div class="chips sq" id="numChips"></div>
+            <div class="quick"><button data-nq="0-9">0 đến 9</button><button data-nq="1-5">1 đến 5</button><button data-nq="6-10">6 đến 10</button><button data-nq="11-20">11 đến 20</button><button data-nq="none">Bỏ chọn hết</button></div>
+            <label class="check"><input type="checkbox" data-ck="dots">Vòng tròn đếm cạnh số, để bé đếm và tô màu</label>
+          </div>
+          <div class="blk kx k-review">
+            <div class="row"><label>Tuần học</label><div class="ctl"><input type="range" data-ck="week" aria-label="Tuần học" min="1" max="35" step="1"></div><span class="val"></span></div>
+            <div class="row"><label>Ôn phần</label><div class="ctl checks">
+              <label class="check"><input type="checkbox" data-ck="useStroke">Nét</label><label class="check"><input type="checkbox" data-ck="useLetter">Chữ cái</label><label class="check"><input type="checkbox" data-ck="useRhyme">Vần</label><label class="check"><input type="checkbox" data-ck="useNumber">Chữ số</label></div></div>
+            <span class="cap">Lấy nội dung từ đâu?</span>
+            <div class="seg" data-ck="source"><button data-v="current">Đang học</button><button data-v="mix">Đang học + ôn cũ</button><button data-v="history">Tất cả đã học</button></div>
+            <p class="hint" id="reviewInfo"></p>
+            <p class="hint">“Đang học” là những nét, chữ, vần, số bạn chọn gần nhất ở từng phần. “+ ôn cũ” thêm khoảng 30% nội dung bé đã học trước đó.</p>
+          </div>
+        </div>
 
-    <div class="zone z1">
-      <div class="zone-h"><span class="zn">1</span><div><b>Chọn nội dung</b><small>Hôm nay bé tập gì?</small></div></div>
-    <section data-s="review" class="coll kx k-review">
-      <h2 tabindex="0" role="button"><svg class="ic"><use href="#i-review"/></svg>Phiếu ôn tập tổng hợp<svg class="ic chev"><use href="#i-chev"/></svg></h2>
-      <div class="row"><label>Tuần</label><div class="ctl"><input type="range" data-ck="week" min="1" max="35" step="1"></div><span class="val"></span></div>
-      <div class="row"><label>Ôn phần</label><div class="ctl checks">
-        <label class="check"><input type="checkbox" data-ck="useStroke"> Nét</label>
-        <label class="check"><input type="checkbox" data-ck="useLetter"> Chữ cái</label>
-        <label class="check"><input type="checkbox" data-ck="useRhyme"> Vần</label>
-        <label class="check"><input type="checkbox" data-ck="useNumber"> Chữ số</label></div></div>
-      <div class="row"><label>Nội dung</label><div class="ctl"><div class="seg" data-ck="source"><button data-v="current">Đang chọn</button><button data-v="mix">Trộn ôn cũ</button><button data-v="history">Đã học</button></div></div></div>
-      <p class="hint" id="reviewInfo"></p>
-      <div class="row"><label>Mức độ</label><div class="ctl"><div class="seg" data-ck="exLevel"><button data-v="de">Dễ</button><button data-v="vua">Vừa</button><button data-v="kho">Khó</button></div></div></div>
-      <div class="row"><label>Câu mỗi dạng</label><div class="ctl"><input type="range" data-ck="exCount" min="1" max="4" step="1"></div><span class="val"></span></div>
-      <label class="check"><input type="checkbox" data-ck="warmup"> Khởi động bằng một dòng nét vui</label>
-      <label class="check"><input type="checkbox" data-ck="freeWrite"> Phần “Bé tự viết” (nhớ lại, không có mẫu)</label>
-      <label class="check"><input type="checkbox" data-ck="exPics"> Hình minh hoạ gợi nghĩa</label>
-      <label class="check"><input type="checkbox" data-ck="exStars"> Ô “Bé tự chấm” và lời nhắn cho phụ huynh</label>
-      <label class="check"><input type="checkbox" data-ck="exAnswers"> Trang đáp án cho phụ huynh</label>
-      <div class="quick"><button class="small-btn" id="btnNewReview"><svg class="ic"><use href="#i-shuffle"/></svg>Tạo đề khác</button></div>
-      <p class="hint">Phiếu lấy nội dung đang chọn ở các tab <b>Luyện nét, Chữ cái, Vần, Chữ số</b>. “Trộn ôn cũ” thêm khoảng 30% nội dung bé đã học ở các lần trước, “Đã học” chọn ngẫu nhiên trong tất cả những gì đã học.</p>
-    </section>
-    <section data-s="stroke" class="coll kx k-stroke">
-      <h2 tabindex="0" role="button"><svg class="ic"><use href="#i-strokes"/></svg>Chọn nét cơ bản<svg class="ic chev"><use href="#i-chev"/></svg></h2>
-      <div class="chips" id="strokeChips"></div>
-      <div class="quick" id="strokeQuick"></div>
-      <label class="check"><input type="checkbox" data-ck="showName"> Ghi tên nét ở đầu mỗi nhóm dòng</label>
-    </section>
-    <section data-s="letter" class="coll kx k-letter">
-      <h2 tabindex="0" role="button"><svg class="ic"><use href="#i-abc"/></svg>Chọn chữ cái<svg class="ic chev"><use href="#i-chev"/></svg></h2>
-      <div class="chips" id="letterChips"></div>
-      <div class="quick" id="letterQuick"></div>
-      <div class="row"><label>Kiểu chữ</label><div class="ctl"><div class="seg" data-ck="case">
-        <button data-v="lower">thường</button><button data-v="upper">HOA</button><button data-v="pair">Hoa-thường</button></div></div></div>
-      <label class="check"><input type="checkbox" data-ck="tones"> Thêm dòng nguyên âm có dấu thanh (a á à ả ã ạ)</label>
-    </section>
-    <section data-s="rhyme" class="coll kx k-rhyme">
-      <h2 tabindex="0" role="button"><svg class="ic"><use href="#i-rhyme"/></svg>Chọn vần<svg class="ic chev"><use href="#i-chev"/></svg></h2>
-      <div class="row"><label>Nhóm vần</label><div class="ctl"><select id="rhymeGroup"></select></div></div>
-      <div class="chips" id="rhymeChips"></div>
-      <div class="quick"><button class="small-btn" id="rhymeAll">Chọn cả nhóm</button><button class="small-btn" id="rhymeNone">Bỏ chọn tất cả</button></div>
-      <p class="hint" id="rhymeSelInfo"></p>
-      <div class="row"><label>Luyện</label><div class="ctl checks">
-        <label class="check"><input type="checkbox" data-ck="lvV"> Vần</label>
-        <label class="check"><input type="checkbox" data-ck="lvT"> Tiếng</label>
-        <label class="check"><input type="checkbox" data-ck="lvW"> Từ</label></div></div>
-    </section>
-    <section data-s="rcustom" class="coll kx k-rhyme">
-      <h2 tabindex="0" role="button"><svg class="ic"><use href="#i-book"/></svg>Từ ghép vần (tự nhập)<svg class="ic chev"><use href="#i-chev"/></svg></h2>
-      <textarea id="rhymeCustom" class="short" spellcheck="false" placeholder="an: bàn, lan | cái bàn, hoa lan"></textarea>
-      <div class="quick"><button class="small-btn" id="rhymeFill">Chép bộ từ của các vần đã chọn vào đây</button></div>
-      <p class="hint">Mỗi dòng theo mẫu <b>vần: tiếng, tiếng | từ, từ</b>. Dòng ở đây sẽ <b>thay</b> bộ từ soạn sẵn của vần đó. Mọi vần gõ ở đây đều được đưa vào bài, kể cả vần chưa có trong thư viện.</p>
-    </section>
-    <section data-s="number" class="coll kx k-number">
-      <h2 tabindex="0" role="button"><svg class="ic"><use href="#i-num"/></svg>Chọn số<svg class="ic chev"><use href="#i-chev"/></svg></h2>
-      <div class="chips" id="numChips"></div>
-      <div class="quick"><button class="small-btn" data-nq="0-9">0 – 9</button><button class="small-btn" data-nq="1-5">1 – 5</button><button class="small-btn" data-nq="6-10">6 – 10</button><button class="small-btn" data-nq="11-20">11 – 20</button><button class="small-btn" data-nq="none">Bỏ chọn</button></div>
-      <label class="check"><input type="checkbox" data-ck="dots"> Vòng tròn đếm cạnh số (để trẻ đếm, tô màu)</label>
-    </section>
-    <section data-s="text" class="coll kx k-text">
-      <h2 tabindex="0" role="button"><svg class="ic"><use href="#i-text"/></svg>Chọn bài thơ, câu<svg class="ic chev"><use href="#i-chev"/></svg></h2>
-      <div class="row"><label>Loại</label><div class="ctl"><select id="sLoai"></select></div></div>
-      <div class="row"><label>Chủ đề</label><div class="ctl"><select id="sChude"></select></div></div>
-      <div class="row"><label>Bài mẫu</label><div class="ctl"><select id="sample"></select></div></div>
-      <textarea id="text" spellcheck="false"></textarea>
-      <p class="hint">Mỗi dòng gõ ở đây là một dòng luyện. Dòng quá dài sẽ tự xuống dòng. Để trống một dòng nếu muốn chèn một dòng kẻ trống.</p>
-    </section>
-    </div>
-    <div class="zone z2">
-      <div class="zone-h"><span class="zn">2</span><div><b>Bài tập</b><small>Dạng bài, mức độ, đáp án</small></div></div>
-    <section data-s="ex" class="coll kx k-stroke k-letter k-rhyme k-text">
-      <h2 tabindex="0" role="button"><svg class="ic"><use href="#i-task"/></svg>Dạng bài &amp; mức độ<svg class="ic chev"><use href="#i-chev"/></svg></h2>
-      <div class="row"><label>Phiếu gồm</label><div class="ctl"><div class="seg" data-ck="exLayout"><button data-v="both">Tô + bài tập</button><button data-v="ex">Chỉ bài tập</button><button data-v="trace">Chỉ tô</button></div></div></div>
-      <div class="row"><label>Mức độ</label><div class="ctl"><div class="seg" data-ck="exLevel" id="exLevelSeg"><button data-v="de">Dễ</button><button data-v="vua">Vừa</button><button data-v="kho">Khó</button></div></div></div>
-      <p class="hint" style="margin-top:0">Chọn mức độ sẽ tự chọn sẵn dạng bài phù hợp; có thể bật/tắt từng dạng bên dưới.</p>
-      <div class="chips" id="exTypes"></div>
-      <div class="row"><label>Số câu mỗi dạng</label><div class="ctl"><input type="range" data-ck="exCount" min="1" max="8" step="1"></div><span class="val"></span></div>
-      <label class="check"><input type="checkbox" data-ck="exPics"> Hình minh hoạ gợi nghĩa</label>
-      <label class="check"><input type="checkbox" data-ck="exReview"> Trộn ôn tập (khoảng 30% chữ đã học trước)</label>
-      <label class="check"><input type="checkbox" data-ck="exStars"> Ô “Bé tự chấm” và lời nhắn cho phụ huynh</label>
-      <label class="check"><input type="checkbox" data-ck="exAnswers"> Trang đáp án cho phụ huynh</label>
-      <label class="check kx k-text"><input type="checkbox" data-ck="readTrack"> Ô “Bé đọc thuộc” (1 lần · 2 lần · 3 lần · Thuộc lòng)</label>
-      <label class="check kx k-text"><input type="checkbox" data-ck="drawBox"> Khung “Vẽ tranh cho bài thơ”</label>
-      <div class="quick"><button class="small-btn" id="btnNewEx"><svg class="ic"><use href="#i-shuffle"/></svg>Tạo đề khác</button></div>
-    </section>
-    <section data-s="math" class="coll kx k-number">
-      <h2 tabindex="0" role="button"><svg class="ic"><use href="#i-math"/></svg>Bài toán<svg class="ic chev"><use href="#i-chev"/></svg></h2>
-      <label class="check"><input type="checkbox" data-ck="math"> Thêm bài toán với các số vừa tô</label>
-      <div class="row"><label>Phạm vi</label><div class="ctl"><select data-ck="range">
-        <option value="5">Trong phạm vi 5</option><option value="10">Trong phạm vi 10</option><option value="20">Trong phạm vi 20</option><option value="100">Trong phạm vi 100</option><option value="1000">Trong phạm vi 1000</option></select></div></div>
-      <div class="chips" id="mathTypes"></div>
-      <div class="row"><label>Số bài</label><div class="ctl"><input type="range" data-ck="count" min="2" max="40" step="1"></div><span class="val"></span></div>
-      <div class="row"><label>Số trong bài</label><div class="ctl"><div class="seg" data-ck="mathStyle"><button data-v="model">In đậm</button><button data-v="trace">Để tô</button></div></div></div>
-      <label class="check"><input type="checkbox" data-ck="answers"> Thêm trang đáp án cho phụ huynh</label>
-      <div class="quick"><button class="small-btn" id="btnNewMath"><svg class="ic"><use href="#i-shuffle"/></svg>Tạo đề khác</button></div>
-    </section>
-    </div>
-    <div class="zone z3">
-      <div class="zone-h"><span class="zn">3</span><div><b>Trình bày trang</b><small>Cách tô, phông chữ, giấy, tiêu đề</small></div></div>
-    <section data-s="grid" class="coll kx k-stroke k-letter k-rhyme k-number">
-      <h2 tabindex="0" role="button"><svg class="ic"><use href="#i-rows"/></svg>Bố cục ô<svg class="ic chev"><use href="#i-chev"/></svg></h2>
-      <div class="row"><label>Số chữ / dòng</label><div class="ctl"><input type="range" data-ck="perRow" min="0" max="16" step="1"></div><span class="val"></span></div>
-      <div class="row"><label>Rộng mỗi chữ</label><div class="ctl"><select data-ck="span"><option value="auto">Tự động</option><option value="1">1 ô lớn</option><option value="2">2 ô lớn</option><option value="3">3 ô lớn</option><option value="4">4 ô lớn</option></select></div></div>
-      <div class="row"><label>Số dòng mỗi chữ</label><div class="ctl"><input type="range" data-ck="rowsEach" min="1" max="10" step="1"></div><span class="val"></span></div>
-      <div class="row"><label>Cách tô</label><div class="ctl"><div class="seg" data-ck="style"><button data-v="model">Mẫu đầu dòng</button><button data-v="fade">Mờ dần</button><button data-v="all">Tô cả dòng</button></div></div></div>
-      <div class="row"><label>Ô trống cuối</label><div class="ctl"><input type="range" data-ck="empty" min="0" max="8" step="1"></div><span class="val"></span></div>
-      <div class="row"><label>Dòng trống sau</label><div class="ctl"><input type="range" data-ck="blank" min="0" max="4" step="1"></div><span class="val"></span></div>
-    </section>
-    <section data-s="tlayout" class="coll kx k-text">
-      <h2 tabindex="0" role="button"><svg class="ic"><use href="#i-rows"/></svg>Bố cục luyện viết<svg class="ic chev"><use href="#i-chev"/></svg></h2>
-      <label class="check"><input type="checkbox" id="model"> Dòng mẫu chữ đậm ở đầu mỗi câu</label>
-      <div class="row"><label>Số dòng tô</label><div class="ctl"><input type="range" id="repeat" min="0" max="10" step="1"></div><span class="val" id="repeatV"></span></div>
-      <div class="row"><label>Dòng trống tự viết</label><div class="ctl"><input type="range" id="blankAfter" min="0" max="6" step="1"></div><span class="val" id="blankAfterV"></span></div>
-    </section>
-    <section data-s="mode" class="coll">
-      <h2 tabindex="0" role="button"><svg class="ic"><use href="#i-pen"/></svg>Kiểu chữ tô<svg class="ic chev"><use href="#i-chev"/></svg></h2>
-      <div class="seg" id="modeSeg">
-        <button data-v="fade"><svg class="ic"><use href="#i-fade"/></svg>Chữ mờ</button>
-        <button data-v="dash"><svg class="ic"><use href="#i-dash"/></svg>Nét đứt</button>
-      </div>
-      <div class="sub" id="fadeOpts">
-        <div class="row"><label>Độ đậm</label><div class="ctl"><input type="range" id="fade" min="5" max="70" step="1"></div><span class="val" id="fadeV"></span></div>
-      </div>
-      <div class="sub" id="dashOpts">
-        <div class="row"><label>Độ dày nét</label><div class="ctl"><input type="range" id="stroke" min="0.1" max="0.8" step="0.05"></div><span class="val" id="strokeV"></span></div>
-        <div class="row"><label>Đoạn nét</label><div class="ctl"><input type="range" id="dash" min="0.3" max="3" step="0.1"></div><span class="val" id="dashV"></span></div>
-        <div class="row"><label>Khoảng hở</label><div class="ctl"><input type="range" id="gap" min="0.2" max="2.5" step="0.1"></div><span class="val" id="gapV"></span></div>
-        <p class="hint">Nét đứt là một đường duy nhất chạy giữa nét chữ, để trẻ tô theo như đường bút. Nét nên dày từ 0,25 mm trở lên để máy in không làm mất nét.</p>
-      </div>
-      <label class="check"><input type="checkbox" id="strokeGuide"> <span>Số thứ tự và <b>hướng đi của nét</b> trên chữ mẫu (chữ thường)</span></label>
-      <label class="check"><input type="checkbox" id="startDot"> <span>Chấm đỏ đánh dấu <b>điểm đặt bút</b></span></label>
-      <div class="row"><label>Màu chữ tô</label><div class="ctl"><input type="color" id="traceColor"><span class="hint" style="margin:0">Nên dùng màu xám.</span></div></div>
-    </section>
-    <section data-s="font" class="coll">
-      <h2 tabindex="0" role="button"><svg class="ic"><use href="#i-type"/></svg>Phông &amp; cỡ chữ<svg class="ic chev"><use href="#i-chev"/></svg></h2>
-      <div class="row"><label>Phông chữ</label><div class="ctl"><select id="font"></select></div></div>
-      <p class="hint" id="fontHint" hidden></p>
-      <div class="row"><label></label><div class="ctl"><button class="small-btn" id="btnFont"><svg class="ic"><use href="#i-plus"/></svg>Thêm phông từ máy…</button><input type="file" id="fontFile" accept=".ttf,.otf,.woff,.woff2" multiple hidden></div></div>
-      <label class="check"><input type="checkbox" id="autoFit"> Tự khớp chữ với ô li (chữ thường cao 2 li)</label>
-      <div class="row" id="ptRow"><label>Cỡ chữ (pt)</label><div class="ctl"><input type="range" id="pt" min="12" max="120" step="1"></div><span class="val" id="ptV"></span></div>
-      <div class="row"><label>Giãn chữ</label><div class="ctl"><input type="range" id="spacing" min="0" max="4" step="0.1"></div><span class="val" id="spacingV"></span></div>
-    </section>
-    <section data-s="paper" class="coll">
-      <h2 tabindex="0" role="button"><svg class="ic"><use href="#i-grid"/></svg>Giấy<svg class="ic chev"><use href="#i-chev"/></svg></h2>
-      <div class="row"><label>Kiểu giấy</label><div class="ctl"><select id="paper">
-        <option value="oli4">Vở 4 ô li</option>
-        <option value="oli5">Vở 5 ô li</option>
-        <option value="lines3">Kẻ 3 dòng (kiểu Anh)</option>
-        <option value="lines">Kẻ ngang</option>
-        <option value="blank">Giấy trắng</option>
-      </select></div></div>
-      <div class="row"><label>Cao 1 li</label><div class="ctl"><input type="range" id="li" min="1.5" max="6" step="0.1"></div><span class="val" id="liV"></span></div>
-      <div class="row"><label>Mỗi dòng chữ</label><div class="ctl"><select id="rowCells">
-        <option value="2">2 ô lớn (giống vở)</option>
-        <option value="3">3 ô lớn (thoáng)</option>
-        <option value="4">4 ô lớn (rất thoáng)</option>
-      </select></div></div>
-      <div class="row"><label>Màu dòng kẻ</label><div class="ctl"><select id="gridColor">
-        <option value="tim">Tím (giống vở)</option>
-        <option value="xanh">Xanh dương</option>
-        <option value="xam">Xám</option>
-      </select></div></div>
-      <div class="row"><label>Lề trái (gáy)</label><div class="ctl"><input type="range" id="marginL" min="12" max="35" step="1"></div><span class="val" id="marginLV"></span></div>
-      <label class="check"><input type="checkbox" id="duplex"> In 2 mặt (trang chẵn đổi lề gáy sang phải)</label>
-    </section>
-    <section data-s="head" class="coll">
-      <h2 tabindex="0" role="button"><svg class="ic"><use href="#i-heading"/></svg>Đầu trang<svg class="ic chev"><use href="#i-chev"/></svg></h2>
-      <div class="row"><label>Tiêu đề</label><div class="ctl"><input type="text" id="title" placeholder="(không có tiêu đề)"><button class="small-btn" id="btnTitleAuto" title="Dùng tiêu đề tự động theo nội dung">↺ Tự động</button></div></div>
-      <p class="hint" id="titleInfo" style="margin-top:0"></p>
-      <label class="check"><input type="checkbox" id="header"> Dòng “Họ và tên / Lớp / Ngày”</label>
-    </section>
-    </div>
-    <section data-s="foot" class="foot">
-      <div class="quick">
-        <button id="btnSaveDef" class="small-btn"><svg class="ic"><use href="#i-save"/></svg>Lưu cài đặt làm mặc định</button>
-        <button id="btnReset" class="small-btn"><svg class="ic"><use href="#i-settings"/></svg>Khôi phục cài đặt mặc định</button>
-      </div>
-      <p class="hint" id="defInfo"></p>
-      <p class="hint">Nội dung và cài đặt đang dùng được tự động lưu trên trình duyệt này. “Lưu cài đặt làm mặc định” ghi lại phông, giấy, kiểu tô, bố cục… để nút Khôi phục quay về đúng các cài đặt đó. Phông thêm từ máy cũng được lưu lại trên thiết bị này.</p>
-    </section>
-  </aside>
+        <div class="pane" data-step="1">
+          <h1 tabindex="-1" id="h1"></h1>
+          <div class="cards" id="lvlCards"></div>
+          <div class="blk kx k-stroke k-letter k-rhyme k-text" id="exBox">
+            <label class="check"><input type="checkbox" data-ck="exAnswers">In kèm trang đáp án cho ba mẹ</label>
+            <div class="row"><button id="btnNewEx">Đổi đề khác</button></div>
+            <details class="more"><summary>Tự chọn từng dạng bài</summary><div class="blk">
+              <div class="seg" data-ck="exLayout"><button data-v="both">Tô chữ + bài tập</button><button data-v="ex">Chỉ bài tập</button></div>
+              <div class="chips" id="exTypes"></div>
+              <div class="row"><label>Số câu mỗi dạng</label><div class="ctl"><input type="range" data-ck="exCount" aria-label="Số câu mỗi dạng" min="1" max="8" step="1"></div><span class="val"></span></div>
+              <div class="checks2">
+                <label class="check"><input type="checkbox" data-ck="exPics">Hình minh hoạ gợi nghĩa</label>
+                <label class="check"><input type="checkbox" data-ck="exReview">Trộn khoảng 30% chữ đã học</label>
+                <label class="check"><input type="checkbox" data-ck="exStars">Ô “Bé tự chấm” và lời nhắn</label>
+                <label class="check kx k-text"><input type="checkbox" data-ck="readTrack">Ô “Bé đọc thuộc”</label>
+                <label class="check kx k-text"><input type="checkbox" data-ck="drawBox">Khung “Vẽ tranh cho bài thơ”</label></div>
+            </div></details>
+          </div>
+          <div class="blk kx k-number" id="mathBox">
+            <label class="check"><input type="checkbox" data-ck="answers">In kèm trang đáp án cho ba mẹ</label>
+            <div class="row"><button id="btnNewMath">Đổi đề khác</button></div>
+            <details class="more"><summary>Tự chọn từng dạng bài</summary><div class="blk">
+              <div class="chips" id="mathTypes"></div>
+              <div class="row"><label>Số bài</label><div class="ctl"><input type="range" data-ck="count" aria-label="Số bài" min="2" max="40" step="1"></div><span class="val"></span></div>
+              <div class="row"><label>Số trong bài</label><div class="ctl"><div class="seg" data-ck="mathStyle"><button data-v="model">In đậm</button><button data-v="trace">Để bé tô</button></div></div></div>
+            </div></details>
+          </div>
+          <div class="blk kx k-review">
+            <label class="check"><input type="checkbox" data-ck="exAnswers">In kèm trang đáp án cho ba mẹ</label>
+            <div class="row"><button id="btnNewReview">Đổi đề khác</button></div>
+            <details class="more"><summary>Tuỳ chọn thêm</summary><div class="blk">
+              <div class="row"><label>Số câu mỗi dạng</label><div class="ctl"><input type="range" data-ck="exCount" aria-label="Số câu mỗi dạng" min="1" max="4" step="1"></div><span class="val"></span></div>
+              <div class="checks2">
+                <label class="check"><input type="checkbox" data-ck="warmup">Khởi động bằng một dòng nét vui</label>
+                <label class="check"><input type="checkbox" data-ck="freeWrite">Phần “Bé tự viết”, không có mẫu</label>
+                <label class="check"><input type="checkbox" data-ck="exPics">Hình minh hoạ gợi nghĩa</label>
+                <label class="check"><input type="checkbox" data-ck="exStars">Ô “Bé tự chấm” và lời nhắn</label></div>
+            </div></details>
+          </div>
+        </div>
 
-  <div class="resizer" id="resizer" title="Kéo để đổi độ rộng"></div>
+        <div class="pane" data-step="2">
+          <h1 tabindex="-1">Trang giấy trông thế nào?</h1>
+          <div class="cards" id="paperCards"></div>
+          <div class="two">
+            <div class="blk" style="gap:6px"><span class="cap">Chữ để bé tô</span><div class="seg" id="modeSeg"><button data-v="fade">Chữ mờ</button><button data-v="dash">Nét đứt</button></div></div>
+            <div class="blk kx k-stroke k-letter k-rhyme k-number" style="gap:6px"><span class="cap">Số dòng cho mỗi chữ</span><div class="row"><div class="ctl"><input type="range" data-ck="rowsEach" aria-label="Số dòng cho mỗi chữ" min="1" max="10" step="1"></div><span class="val"></span></div></div>
+            <div class="blk kx k-text" style="gap:6px"><span class="cap">Số dòng tô cho mỗi câu</span><div class="row"><div class="ctl"><input type="range" id="repeat" aria-label="Số dòng tô" min="0" max="10" step="1"></div><span class="val" id="repeatV"></span></div></div>
+          </div>
+          <label class="check"><input type="checkbox" id="startDot">Chấm đỏ chỗ bé đặt bút</label>
+          <details class="more" id="adv"><summary>Cài đặt nâng cao: phông, lề, tiêu đề</summary><div class="blk">
+            <section data-s="head" class="coll"><h2 tabindex="0" role="button"><svg class="ic"><use href="#i-heading"/></svg>Tiêu đề phiếu<svg class="ic chev"><use href="#i-chev"/></svg></h2><div class="body">
+              <div class="row"><label for="title">Tiêu đề</label><div class="ctl"><input type="text" id="title" placeholder="(không có tiêu đề)"><button id="btnTitleAuto" title="Dùng tiêu đề tự động theo nội dung">Tự động</button></div></div>
+              <p class="hint" id="titleInfo"></p>
+              <label class="check"><input type="checkbox" id="header">Dòng “Họ và tên / Lớp / Ngày”</label></div></section>
+            <section data-s="grid" class="coll kx k-stroke k-letter k-rhyme k-number"><h2 tabindex="0" role="button"><svg class="ic"><use href="#i-rows"/></svg>Cách xếp chữ trên dòng<svg class="ic chev"><use href="#i-chev"/></svg></h2><div class="body">
+              <div class="row"><label>Số chữ mỗi dòng</label><div class="ctl"><input type="range" data-ck="perRow" aria-label="Số chữ mỗi dòng" min="0" max="16" step="1"></div><span class="val"></span></div>
+              <div class="row"><label>Rộng mỗi chữ</label><div class="ctl"><select data-ck="span" aria-label="Rộng mỗi chữ"><option value="auto">Tự động</option><option value="1">1 ô lớn</option><option value="2">2 ô lớn</option><option value="3">3 ô lớn</option><option value="4">4 ô lớn</option></select></div></div>
+              <div class="row"><label>Cách tô</label><div class="ctl"><div class="seg" data-ck="style"><button data-v="model">Mẫu đầu dòng</button><button data-v="fade">Mờ dần</button><button data-v="all">Tô cả dòng</button></div></div></div>
+              <div class="row"><label>Ô trống cuối dòng</label><div class="ctl"><input type="range" data-ck="empty" aria-label="Ô trống cuối dòng" min="0" max="8" step="1"></div><span class="val"></span></div>
+              <div class="row"><label>Dòng trống sau</label><div class="ctl"><input type="range" data-ck="blank" aria-label="Dòng trống sau" min="0" max="4" step="1"></div><span class="val"></span></div></div></section>
+            <section data-s="tlayout" class="coll kx k-text"><h2 tabindex="0" role="button"><svg class="ic"><use href="#i-rows"/></svg>Cách xếp câu<svg class="ic chev"><use href="#i-chev"/></svg></h2><div class="body">
+              <label class="check"><input type="checkbox" id="model">Dòng mẫu chữ đậm ở đầu mỗi câu</label>
+              <div class="row"><label>Dòng trống tự viết</label><div class="ctl"><input type="range" id="blankAfter" aria-label="Dòng trống tự viết" min="0" max="6" step="1"></div><span class="val" id="blankAfterV"></span></div></div></section>
+            <section data-s="mode" class="coll"><h2 tabindex="0" role="button"><svg class="ic"><use href="#i-pen"/></svg>Nét chữ tô<svg class="ic chev"><use href="#i-chev"/></svg></h2><div class="body">
+              <div class="sub" id="fadeOpts"><div class="row"><label>Độ đậm</label><div class="ctl"><input type="range" id="fade" aria-label="Độ đậm" min="5" max="70" step="1"></div><span class="val" id="fadeV"></span></div></div>
+              <div class="sub" id="dashOpts">
+                <div class="row"><label>Độ dày nét</label><div class="ctl"><input type="range" id="stroke" aria-label="Độ dày nét" min="0.1" max="0.8" step="0.05"></div><span class="val" id="strokeV"></span></div>
+                <div class="row"><label>Đoạn nét</label><div class="ctl"><input type="range" id="dash" aria-label="Đoạn nét" min="0.3" max="3" step="0.1"></div><span class="val" id="dashV"></span></div>
+                <div class="row"><label>Khoảng hở</label><div class="ctl"><input type="range" id="gap" aria-label="Khoảng hở" min="0.2" max="2.5" step="0.1"></div><span class="val" id="gapV"></span></div>
+                <p class="hint">Nét nên dày từ 0,25 mm trở lên để máy in không làm mất nét.</p></div>
+              <label class="check"><input type="checkbox" id="strokeGuide"><span>Số thứ tự và hướng đi của nét trên chữ mẫu (chữ thường)</span></label>
+              <div class="row"><label for="traceColor">Màu chữ tô</label><div class="ctl"><input type="color" id="traceColor"><span class="hint">Nên dùng màu xám.</span></div></div></div></section>
+            <section data-s="font" class="coll"><h2 tabindex="0" role="button"><svg class="ic"><use href="#i-type"/></svg>Phông và cỡ chữ<svg class="ic chev"><use href="#i-chev"/></svg></h2><div class="body">
+              <div class="row"><label for="font">Phông chữ</label><div class="ctl"><select id="font"></select></div></div>
+              <p class="hint" id="fontHint" hidden></p>
+              <div class="row"><button id="btnFont">Thêm phông từ máy</button><input type="file" id="fontFile" accept=".ttf,.otf,.woff,.woff2" multiple hidden></div>
+              <label class="check"><input type="checkbox" id="autoFit">Tự khớp chữ với ô li (chữ thường cao 2 li)</label>
+              <div class="row" id="ptRow"><label>Cỡ chữ (pt)</label><div class="ctl"><input type="range" id="pt" aria-label="Cỡ chữ" min="12" max="120" step="1"></div><span class="val" id="ptV"></span></div>
+              <div class="row"><label>Giãn chữ</label><div class="ctl"><input type="range" id="spacing" aria-label="Giãn chữ" min="0" max="4" step="0.1"></div><span class="val" id="spacingV"></span></div></div></section>
+            <section data-s="paper" class="coll"><h2 tabindex="0" role="button"><svg class="ic"><use href="#i-grid"/></svg>Dòng kẻ và lề<svg class="ic chev"><use href="#i-chev"/></svg></h2><div class="body">
+              <div class="row"><label for="paper">Kiểu giấy</label><div class="ctl"><select id="paper"><option value="oli4">Vở 4 ô li</option><option value="oli5">Vở 5 ô li</option><option value="lines3">Kẻ 3 dòng (kiểu Anh)</option><option value="lines">Kẻ ngang</option><option value="blank">Giấy trắng</option></select></div></div>
+              <div class="row"><label>Cao mỗi ô li nhỏ</label><div class="ctl"><input type="range" id="li" aria-label="Cao mỗi ô li nhỏ" min="1.5" max="6" step="0.1"></div><span class="val" id="liV"></span></div>
+              <div class="row"><label for="rowCells">Mỗi dòng chữ</label><div class="ctl"><select id="rowCells"><option value="2">2 ô lớn (giống vở)</option><option value="3">3 ô lớn (thoáng)</option><option value="4">4 ô lớn (rất thoáng)</option></select></div></div>
+              <div class="row"><label for="gridColor">Màu dòng kẻ</label><div class="ctl"><select id="gridColor"><option value="tim">Tím (giống vở)</option><option value="xanh">Xanh dương</option><option value="xam">Xám</option></select></div></div>
+              <div class="row"><label>Lề để đóng quyển</label><div class="ctl"><input type="range" id="marginL" aria-label="Lề để đóng quyển" min="12" max="35" step="1"></div><span class="val" id="marginLV"></span></div></div></section>
+          </div></details>
+          <div class="quick plain"><button id="btnSaveDef">Dùng cách trình bày này cho phiếu mới</button><button id="btnReset">Trở về cách trình bày mặc định</button></div>
+          <p class="hint" id="defInfo"></p>
+        </div>
 
-  <div class="stage">
-    <div class="viewseg" id="viewSeg">
-      <button data-v="1" title="Xem từng trang"><svg class="ic"><use href="#i-page1"/></svg><span>1 trang</span></button>
-      <button data-v="2" title="Xem 2 trang cạnh nhau"><svg class="ic"><use href="#i-page2"/></svg><span>2 trang</span></button>
+        <div class="pane" data-step="3">
+          <h1 tabindex="-1">Phiếu xong rồi, in thôi!</h1>
+          <p class="hint" style="font-size:15px">Phiếu có <b id="pageInfo"></b>.</p>
+          <button id="btnPrint" class="bigbtn y"><b>In ngay</b><span>Trong hộp in, chọn khổ A4 và tỉ lệ 100%</span></button>
+          <button id="btnPdf" class="bigbtn"><b>Tải file PDF</b><span>Để gửi qua Zalo hoặc mang ra tiệm in</span></button>
+          <label class="check"><input type="checkbox" id="duplex">In 2 mặt giấy (lề đóng quyển tự đổi bên)</label>
+          <div class="quick plain"><button id="btnPng">Tải ảnh PNG</button><button id="btnJpg">Tải ảnh JPG</button><button id="btnToBundle">In chung với phiếu khác</button></div>
+        </div>
+      </div>
+      <div class="pfoot"><button id="stepBack">Quay lại</button><div class="sp"></div><button id="stepSkip" class="lnk">In luôn</button><button id="stepNext" class="primary"></button><button id="fPdf" class="mob" hidden>Tải PDF</button><button id="fPrint" class="mob primary" hidden>In ngay</button></div>
+    </aside>
+
+    <div class="resizer" id="resizer" title="Kéo để đổi độ rộng, bấm đúp để về mặc định"></div>
+
+    <div class="stage" id="stage">
+      <div class="bigbar">
+        <div class="viewseg" id="viewSeg"><button data-v="1">1 trang</button><button data-v="2">2 trang</button></div>
+        <button class="rnd" id="zOut" aria-label="Thu nhỏ">−</button><span id="zoomPct"></span><button class="rnd" id="zIn" aria-label="Phóng to">+</button>
+        <button id="zFit">Vừa trang</button><button id="btnSmall" class="primary">Đóng</button>
+      </div>
+      <main id="preview" aria-label="Xem trước phiếu"></main>
+      <div class="pnav">
+        <button class="rnd" id="pgPrev" aria-label="Trang trước"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+        <span id="pgLabel"></span>
+        <button class="rnd" id="pgNext" aria-label="Trang sau"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+        <button id="btnBig">Xem lớn</button>
+      </div>
     </div>
-    <main id="preview"></main>
   </div>
 </div>
 <div id="printArea"></div>
@@ -593,27 +535,28 @@
   </div>
 </div>
 <div class="lib-backdrop" id="libBack" hidden></div>
-<div class="lib" id="lib" hidden role="dialog" aria-label="Tủ bài">
+<div class="lib" id="lib" hidden role="dialog" aria-label="Phiếu của tôi">
   <div class="lib-top">
-    <div class="lib-title"><svg class="ic"><use href="#i-folder"/></svg><span>Tủ bài</span></div>
-    <div class="lib-tabs" id="libTabs"><button data-v="works" class="on">Bài đã lưu <b id="cntWorks">0</b></button><button data-v="bundle">Tập phiếu <b id="cntBundle">0</b></button></div>
+    <div class="lib-tabs" id="libTabs"><button data-v="works" class="on">Phiếu của tôi <b id="cntWorks">0</b></button><button data-v="bundle">Tập in chung <b id="cntBundle">0</b></button></div>
     <button class="iconbtn" id="libClose" title="Đóng"><svg class="ic"><use href="#i-x"/></svg></button>
   </div>
 
   <div class="lib-pane" data-p="works">
     <div class="lib-actions">
-      <button class="primary" id="wSave"><svg class="ic"><use href="#i-save"/></svg>Lưu bài đang làm</button>
-      <button id="wSaveNew"><svg class="ic"><use href="#i-copy"/></svg>Lưu thành bản mới</button>
-      <button id="wNew"><svg class="ic"><use href="#i-new"/></svg>Bài mới</button>
+      <button class="primary" id="wSave"><svg class="ic"><use href="#i-save"/></svg>Lưu</button>
+      <button id="wSaveNew"><svg class="ic"><use href="#i-copy"/></svg>Lưu thành phiếu mới</button>
+      <button id="wNew"><svg class="ic"><use href="#i-new"/></svg>Phiếu mới</button>
     </div>
+    <label class="autosw big"><input type="checkbox" class="autoChk"><i></i><span><b>Tự lưu</b> sau mỗi thay đổi</span></label>
     <div class="lib-filter">
-      <input type="search" id="wSearch" placeholder="Tìm theo tên bài…">
+      <input type="search" id="wSearch" placeholder="Tìm theo tên phiếu…">
       <div class="fchips" id="wFilter"></div>
     </div>
     <div class="wlist" id="wList"></div>
-    <div class="lib-sel" id="wSelBar" hidden><span id="wSelInfo"></span><button class="primary" id="wAddSel"><svg class="ic"><use href="#i-add"/></svg>Thêm vào tập phiếu</button><button id="wClearSel">Bỏ chọn</button></div>
+    <div class="lib-sel" id="wSelBar" hidden><span id="wSelInfo"></span><button class="primary" id="wAddSel"><svg class="ic"><use href="#i-add"/></svg>Thêm vào tập in chung</button><button id="wClearSel">Bỏ chọn</button></div>
+    <button class="trashlink" id="wTrash" hidden></button>
     <div class="lib-backup">
-      <span>Dữ liệu chỉ lưu trên máy này.</span>
+      <span>Phiếu chỉ nằm trên máy này. Nên sao lưu, hoặc dùng file sao lưu để chuyển sang máy khác.</span>
       <button class="small-btn" id="wExport"><svg class="ic"><use href="#i-download"/></svg>Sao lưu ra file</button>
       <button class="small-btn" id="wImport"><svg class="ic"><use href="#i-plus"/></svg>Nhập file sao lưu</button>
       <input type="file" id="wImportFile" accept=".tapviet,.json" hidden>
@@ -628,15 +571,15 @@
     </div>
     <input type="text" id="bName" class="b-name" placeholder="Tên tập, ví dụ: Tuần 3 – lớp 1">
     <div class="blist" id="bList"></div>
-    <div class="b-add"><select id="bAddSel"></select><button class="small-btn" id="bAdd"><svg class="ic"><use href="#i-add"/></svg>Thêm bài</button></div>
+    <div class="b-add"><select id="bAddSel"></select><button class="small-btn" id="bAdd"><svg class="ic"><use href="#i-add"/></svg>Thêm phiếu</button></div>
     <div class="b-opts">
-      <label class="check"><input type="checkbox" id="boAns"><span>Kèm <b>đáp án ở cuối tập</b> (cho các bài có bài tập)</span></label>
-      <label class="check"><input type="checkbox" id="boDuplex"><span><b>In 2 mặt</b>: mỗi bài bắt đầu ở trang lẻ, gáy đổi bên</span></label>
+      <label class="check"><input type="checkbox" id="boAns"><span>Kèm <b>đáp án ở cuối tập</b> (cho các phiếu có bài tập)</span></label>
+      <label class="check"><input type="checkbox" id="boDuplex"><span><b>In 2 mặt</b>: mỗi phiếu bắt đầu ở trang lẻ, gáy đổi bên</span></label>
       <label class="check"><input type="checkbox" id="boNum"><span>Đánh số trang ở chân trang</span></label>
       <label class="check"><input type="checkbox" id="boCover"><span>Thêm <b>trang bìa</b> (họ tên, mục lục, bảng bé tự chấm)</span></label>
     </div>
     <div class="b-foot">
-      <div class="b-sum" id="bSum">Chưa có bài nào</div>
+      <div class="b-sum" id="bSum">Chưa có phiếu nào</div>
       <div class="b-prog" id="bProg" hidden><div class="bar"><i id="bBar"></i></div><span id="bProgTxt"></span><button class="small-btn" id="bCancel">Huỷ</button></div>
       <div class="b-exp">
         <button id="bPrint"><svg class="ic"><use href="#i-printer"/></svg>In</button>
@@ -665,6 +608,8 @@
 const EMBED = {
   hp4:"fonts/hp4.ttf", hp4b:"fonts/hp4b.ttf", hp5:"fonts/hp5.ttf", hp5b:"fonts/hp5b.ttf", borel:"fonts/Borel-Regular.ttf", uni0:"fonts/uni0.ttf", uni5:"fonts/uni5.ttf"
 };
+/* Phông HP001 đặt nhầm chữ Việt vào 98 mã ký hiệu (ví dụ “·” thành “ế”, “<” thành “ớ”). Chỉ cho dùng các mã vẽ đúng; ký hiệu còn lại lấy từ Arial. */
+const HP_RANGE = 'U+20-3B, U+3D, U+3F-5A, U+5F, U+61-7A, U+A0, U+C0-C3, U+C8-CA, U+CC-CD, U+D2-D5, U+D9-DA, U+DD, U+E0-E3, U+E8-EA, U+EC-ED, U+F2-F5, U+F9-FA, U+FD, U+100-151, U+154-15F, U+162-177, U+179-17C, U+17F-191, U+193-203, U+2C7, U+2C9, U+2D8-2DB, U+2DD-2DE, U+37D-37E, U+384-38A, U+38C, U+38E-3A1, U+3A3-3CE, U+3D0-3DC, U+1E80-1E85, U+1EA0-1EF9, U+2013-2014, U+2017-2019, U+201C-201D, U+2026, U+2033, U+203C, U+2044, U+207F, U+20A7, U+2113, U+2126, U+21A8, U+2202, U+2206, U+2211-2212, U+222B, U+2248, U+2260-2261, U+2265, U+2302, U+2310, U+25AB, U+25CA, U+25E6, U+2666, U+266A-266B';
 const FONTS = [
   {id:'hp4',  name:'HP001 4 hàng',        fam:'HP001-4'},
   {id:'hp4b', name:'HP001 4 hàng (đậm)',  fam:'HP001-4-Bold'},
@@ -753,7 +698,7 @@ async function loadEmbeddedFonts(){
   for(const f of FONTS){
     if(!EMBED[f.id]) continue;
     const src = EMBED[f.id];
-    const face = new FontFace(f.fam, /^(fonts\/|https?:)/.test(src) ? `url(${src})` : b64ToBuf(src));
+    const face = new FontFace(f.fam, /^(fonts\/|https?:)/.test(src) ? `url(${src})` : b64ToBuf(src), /^hp/.test(f.id) ? {unicodeRange: HP_RANGE} : {});
     document.fonts.add(face);
     jobs.push(face.load().catch(e=>console.warn('Không nạp được phông', f.name, e)));
   }
@@ -771,7 +716,7 @@ const fontOf = id => FONTS.find(f=>f.id===id) || FONTS[0];
 const mctx = document.createElement('canvas').getContext('2d');
 const MS = 10; // đo ở 10px / mm
 function setFont(ctx, fam, sizePx, spacingPx){
-  ctx.font = `${sizePx}px "${fam}"`;
+  ctx.font = `${sizePx}px "${fam}", Arial, sans-serif`;
   if('letterSpacing' in ctx) ctx.letterSpacing = spacingPx + 'px';
 }
 function xHeightRatio(fam){
@@ -1069,7 +1014,7 @@ function autoTitle(){
     case 'letter': return 'Tập viết chữ: ' + listStr(LETTERS.filter(l=>k.letter.letters.includes(l)).map(l=>caseOf(l, k.letter.case)));
     case 'rhyme':  return 'Tập viết vần: ' + listStr(rhymeEntries().map(r=>r.v), 6);
     case 'number': return 'Tập viết số: ' + listStr([...k.number.nums].sort((a,b)=>a-b).map(String), 10);
-    case 'review': return 'Phiếu ôn tập · Tuần ' + k.review.week;
+    case 'review': return 'Phiếu ôn tập – Tuần ' + k.review.week;
     default: { const sm = currentSample(); if(sm) return sm.ten; const first = cfg.text.trim().split('\n')[0]||''; return first.length>40 ? first.slice(0,40)+'…' : first; }
   }
 }
@@ -1204,7 +1149,7 @@ const strokeById = id => (typeof BASIC_STROKES!=='undefined' ? BASIC_STROKES : [
 function rowsStroke(G){
   const o = cfg.k.stroke, rows = [];
   const list = (typeof BASIC_STROKES!=='undefined' ? BASIC_STROKES : []).filter(x=>o.sel.includes(x.id));
-  if(!list.length) return [{kind:'heading', text:'Hãy chọn ít nhất một nét ở thanh bên.'}];
+  if(!list.length) return [{kind:'heading', text:'Hãy chọn ít nhất một nét ở bước 1.'}];
   o.history = [...new Set([...(o.history||[]), ...list.map(x=>x.id)])].slice(-30);
   const exRows = o.exLayout==='trace' ? [] : exercisesStroke(G, o, list);
   if(o.exLayout==='ex') return exRows.length ? exRows : [{kind:'heading', text:'Hãy chọn ít nhất một dạng bài tập.'}];
@@ -1619,7 +1564,7 @@ function rowsReview(G){
   };
   const head = {kind:'blank'};
   const main = build(false);
-  if(!main.rows.length) return [head, {kind:'note', text:'Hãy bật ít nhất một phần (Nét, Chữ cái, Vần, Chữ số) và chọn nội dung ở các tab tương ứng.'}];
+  if(!main.rows.length) return [head, {kind:'note', text:'Hãy bật ít nhất một phần (Nét, Chữ cái, Vần, Chữ số) và chọn nội dung ở từng phần tương ứng.'}];
   const rows = [...main.rows];
   if(o.exAnswers){ const ans = build(true); if(ans.practice.length) rows.push({kind:'break'}, {kind:'heading', text:`ĐÁP ÁN · PHIẾU ÔN TẬP TUẦN ${o.week}`}, ...ans.practice); }
   return rows;
@@ -1965,7 +1910,7 @@ const EX_KINDS = {
 function rowsLetter(G){
   const o = cfg.k.letter, rows = [];
   const list = LETTERS.filter(l=>o.letters.includes(l));
-  if(!list.length) return [{kind:'heading', text:'Hãy chọn ít nhất một chữ cái ở thanh bên.'}];
+  if(!list.length) return [{kind:'heading', text:'Hãy chọn ít nhất một chữ cái ở bước 1.'}];
   const texts = list.map(g=>caseOf(g,o.case));
   const span = spanFor(texts, G, o);
   // lịch sử chữ đã học (cho phần trộn ôn tập)
@@ -2000,7 +1945,7 @@ function rhymeEntries(){
 function rowsRhyme(G){
   const o = cfg.k.rhyme, rows = [];
   const list = rhymeEntries();
-  if(!list.length) return [{kind:'heading', text:'Hãy chọn vần ở thanh bên, hoặc tự nhập vần và từ.'}];
+  if(!list.length) return [{kind:'heading', text:'Hãy chọn vần ở bước 1, hoặc tự nhập vần và từ.'}];
   const span = spanFor(list.map(r=>r.v), G, o);
   const textLines = arr => wrapLine(arr.join(',  '), G.maxW, G.font.fam, G.fontMM, +cfg.spacing);
   o.history = [...new Set([...(o.history||[]), ...list.map(r=>r.v)])].slice(-60);
@@ -2024,7 +1969,7 @@ function rowsRhyme(G){
 function rowsNumber(G){
   const o = cfg.k.number, rows = [];
   const nums = [...o.nums].sort((a,b)=>a-b);
-  if(!nums.length) return [{kind:'heading', text:'Hãy chọn ít nhất một số ở thanh bên.'}];
+  if(!nums.length) return [{kind:'heading', text:'Hãy chọn ít nhất một số ở bước 1.'}];
   const span = spanFor(nums.map(String), G, o, 0.6);
   const dotW = n => Math.max(1, Math.ceil(((n>10 ? 10 : 5)*2.1*G.li + G.li)/G.cell));
   for(const x of nums){
@@ -2151,8 +2096,10 @@ function drawHeader(ctx, s, L){
   ctx.save();
   if(L.titleH){
     const fam = L.font.ownLines ? 'UNI-Tapviet-0' : L.font.fam;
-    const size = (L.font.dotted ? 11 : 7.5)*s;
+    let size = (L.font.dotted ? 11 : 7.5)*s;
     setFont(ctx, fam, size, 0);
+    const wMax = (L.gridRight - L.ml)*s, wT = ctx.measureText(effTitle()).width;
+    if(wT > wMax){ size = Math.max(size*0.55, size*wMax/wT); setFont(ctx, fam, size, 0); }
     ctx.fillStyle = ctx.strokeStyle = '#2b2a33'; ctx.textAlign='center'; ctx.textBaseline='alphabetic';
     const T = effTitle(), cxT = (L.ml + L.gridRight)/2*s;
     ctx.fillText(T, cxT, (M.t + 9)*s);
@@ -2481,24 +2428,32 @@ function renderPreview(){
     w.innerHTML = '<div class="page-tag"></div><canvas></canvas>';
     box.appendChild(w);
   }
-  const spread = cfg.view==='2';
+  const big = $('stage').classList.contains('big'), spread = big && cfg.view==='2';
   box.classList.toggle('spread', spread);
+  $('pageInfo').textContent = `${n} trang A4`;
+  if(STEP.seek){ STEP.seek = false; STEP.page = exPage(); }
+  STEP.page = Math.max(0, Math.min(n-1, STEP.page));
+  $('pgLabel').textContent = `Trang ${STEP.page+1} / ${n}`;
+  $('pgPrev').disabled = STEP.page===0; $('pgNext').disabled = STEP.page>=n-1;
+  if(!box.clientWidth) return;                                  // đang ở trang đầu: chưa cần vẽ
   const cs = getComputedStyle(box);
   const avail = box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
   const gapX = spread ? parseFloat(cs.columnGap)||22 : 0;
-  const cssW = Math.max(120, spread ? Math.min((avail - gapX)/2, 640) : Math.min(avail, 820));
+  const cssW = big ? Math.max(120, (spread ? Math.min((avail - gapX)/2, 640) : Math.min(avail, 820)) * STEP.zoom)
+                   : Math.max(120, Math.min(avail-6, (box.clientHeight-6)*PAGE_W/PAGE_H));
+  $('zoomPct').textContent = Math.round(STEP.zoom*100) + '%';
   const dpr = Math.min(window.devicePixelRatio||1, 2.5);
   [...box.children].forEach((w,i)=>{
+    w.hidden = !big && i!==STEP.page; if(w.hidden) return;
     const c = w.querySelector('canvas');
     c.style.width = cssW+'px'; c.style.height = (cssW*PAGE_H/PAGE_W)+'px';
     c.width = Math.round(cssW*dpr); c.height = Math.round(cssW*dpr*PAGE_H/PAGE_W);
     w.querySelector('.page-tag').textContent = `Trang ${i+1} / ${n}`;
     drawPage(c.getContext('2d'), c.width/PAGE_W, layout, i);
   });
-  $('pageInfo').textContent = `${n} trang A4`;
 }
 let timer=null;
-function schedule(){ clearTimeout(timer); timer=setTimeout(()=>{ save(); renderPreview(); updateSummaries(); updateWorkBar(); }, 120); }
+function schedule(){ clearTimeout(timer); timer=setTimeout(()=>{ save(); renderPreview(); histCommit(); updateSummaries(); updateWorkBar(); queueAuto(); }, 120); }
 function save(){ try{ localStorage.setItem(STORE_KEY, JSON.stringify(cfg)); }catch(e){} }
 
 /* ===== Phóng to chữ mẫu khi bấm ===== */
@@ -2679,11 +2634,12 @@ async function addUserFonts(files){
   if(last){ cfg.font = last; fillFontSelect(); schedule(); toast('Đã thêm phông.'); }
 }
 
-/* ===================== TỦ BÀI (bài đã lưu) & TẬP PHIẾU ===================== */
+/* ===================== TỦ BÀI (phiếu đã lưu) & TẬP PHIẾU ===================== */
+const APP_VERSION = 'v20';
 const KIND_INFO = {stroke:['Luyện nét','--c-stroke'], letter:['Chữ cái','--c-letter'], rhyme:['Vần','--c-rhyme'],
-  text:['Câu · Thơ','--c-text'], number:['Chữ số','--c-number'], review:['Ôn tập','--c-review']};
+  text:['Câu, bài thơ','--c-text'], number:['Chữ số','--c-number'], review:['Ôn tập','--c-review']};
 const kColor = k => `var(${(KIND_INFO[k]||[])[1]||'--c-page'})`;
-const kName = k => (KIND_INFO[k]||['Bài'])[0];
+const kName = k => (KIND_INFO[k]||['Phiếu'])[0];
 const CUR_KEY = 'tapviet.current', BUNDLE_KEY = 'tapviet.bundle';
 const uid = p => p + Date.now().toString(36) + Math.random().toString(36).slice(2,6);
 const esc = t => String(t??'').replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -2693,12 +2649,17 @@ const slug = t => (t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replac
 /* --- IndexedDB --- */
 const reqP = r => new Promise((res,rej)=>{ r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error); });
 async function dbStore(name, mode='readonly'){ const db = await idb(); return db.transaction(name, mode).objectStore(name); }
-async function dbAll(name){ try{ return (await reqP((await dbStore(name)).getAll())) || []; }catch(e){ console.warn(e); return []; } }
+async function dbRaw(name){ try{ return (await reqP((await dbStore(name)).getAll())) || []; }catch(e){ console.warn(e); return []; } }
+/* Phiếu đã xoá vẫn nằm trong kho 30 ngày, có dấu "deleted"; mọi danh sách thường đều bỏ qua */
+async function dbAll(name){ return (await dbRaw(name)).filter(r=>!r.deleted); }
+const TRASH_DAYS = 30, dayMs = 864e5;
+const trashAll = async () => (await dbRaw('works')).filter(r=>r.deleted).sort((a,b)=>b.deleted-a.deleted);
+async function purgeTrash(){ for(const w of await trashAll()) if(Date.now()-w.deleted > TRASH_DAYS*dayMs) await dbDel('works', w.id); }
 async function dbGet(name, id){ try{ return id ? await reqP((await dbStore(name)).get(id)) : null; }catch(e){ return null; } }
 async function dbPut(name, rec){ await reqP((await dbStore(name,'readwrite')).put(rec)); }
 async function dbDel(name, id){ await reqP((await dbStore(name,'readwrite')).delete(id)); }
 
-/* --- Trạng thái bài đang sửa --- */
+/* --- Trạng thái phiếu đang sửa --- */
 function snapshot(c=cfg){ const o = JSON.parse(JSON.stringify(c)); delete o.sideW; delete o.view; return o; }
 function normCfg(sv){
   const c = mergeCfg(DEFAULTS, sv);
@@ -2708,16 +2669,40 @@ function normCfg(sv){
   return c;
 }
 function getCur(){ try{ return JSON.parse(localStorage.getItem(CUR_KEY)||'null') || {}; }catch(e){ return {}; } }
-function setCur(o){ try{ localStorage.setItem(CUR_KEY, JSON.stringify(o)); }catch(e){} updateWorkBar(); }
-/* Chữ ký để so "đã sửa chưa": bỏ phần lịch sử nội bộ (history) mà app tự ghi khi vẽ */
-const sig = c => JSON.stringify(c, (k,v)=> k==='history' ? undefined : v);
+function setCur(o){ try{ localStorage.setItem(CUR_KEY, JSON.stringify({...o, v:2})); }catch(e){} updateWorkBar(); }
+/* Chữ ký để so "đã sửa chưa": chỉ gồm phần thuộc chế độ đang soạn, bỏ lịch sử nội bộ app tự ghi khi vẽ */
+function sig(c){
+  const o = {...c, tt: {[c.kind]: (c.tt||{})[c.kind]}}; delete o.sLoai; delete o.sChude; delete o.sideW; delete o.view;
+  if(c.kind!=='review') o.k = {[c.kind]: (c.k||{})[c.kind]};
+  if(c.kind!=='text') delete o.text;
+  return JSON.stringify(o, (k,v)=> k==='history' ? undefined : v);
+}
 const isDirty = () => { const c=getCur(); return c.snap!=null && c.snap !== sig(snapshot()); };
+/* Nội dung chính của phiếu, để biết phiếu đang soạn còn là phiếu cũ hay đã thành phiếu khác */
+function contentOf(c){
+  const k = c.k || {};
+  const a = {stroke: ()=>k.stroke.sel, letter: ()=>k.letter.letters, rhyme: ()=>k.rhyme.sel, number: ()=>k.number.nums, review: ()=>['tuan'+k.review.week],
+    text: ()=>(c.text||'').toLowerCase().split(/[^\p{L}\d]+/u).filter(Boolean)}[c.kind];
+  return new Set((a ? a() : []).map(String));
+}
+function sameWork(a, b){
+  if(a.kind!==b.kind) return false;
+  const A = contentOf(a), B = contentOf(b); let n = 0; A.forEach(x=>{ if(B.has(x)) n++; });
+  return A.size===0 && B.size===0 ? true : n/Math.max(A.size, B.size) >= 0.5;
+}
+const AUTO_KEY = 'tapviet.autosave';
+const autoOn = () => { try{ return localStorage.getItem(AUTO_KEY)==='1'; }catch(e){ return false; } };
+const hhmm = t => { const d=new Date(t), p=n=>String(n).padStart(2,'0'); return p(d.getHours())+':'+p(d.getMinutes()); };
 function updateWorkBar(){
   const c = getCur(), b = $('workName'); if(!b) return;
-  b.querySelector('.wn').textContent = c.id ? c.name : 'Bài chưa lưu';
-  b.classList.toggle('unsaved', !c.id);
-  const d = isDirty(); b.querySelector('.dirty').hidden = !d;
-  b.title = (c.id ? `Đang sửa: ${c.name}` : 'Bài này chưa được lưu') + (d ? ' · có thay đổi chưa lưu' : '') + ' – bấm để lưu';
+  const d = isDirty(), auto = autoOn(), st = $('saveState');
+  b.querySelector('.wn').textContent = c.id ? c.name : 'Phiếu mới';
+  b.title = c.id ? 'Bấm để đổi tên phiếu' : 'Bấm để đặt tên và lưu phiếu';
+  st.className = 'savestate ' + (d && !auto ? 'warn' : c.id && !d ? 'ok' : '');
+  st.textContent = d && auto && !contentOf(cfg).size ? 'Chưa chọn nội dung' : d ? (auto ? 'Đang tự lưu…' : c.id ? 'Có thay đổi chưa lưu' : 'Chưa lưu')
+    : c.id ? ((c.auto ? 'Đã tự lưu' : 'Đã lưu') + (c.at ? ' lúc ' + hhmm(c.at) : '')) : 'Chưa lưu';
+  $('btnSaveWork').classList.toggle('need', d && !auto);
+  document.querySelectorAll('.autoChk').forEach(x=>x.checked = auto);
 }
 function defaultName(){
   const o = ko(); let n = effTitle() || kName(cfg.kind);
@@ -2730,7 +2715,7 @@ function makeThumb(){
   return c.toDataURL('image/jpeg', 0.75);
 }
 function reloadUI(){
-  syncUI(); syncKind(); applySideW();
+  syncUI(); syncKind();
   clearTimeout(timer); save(); renderPreview(); updateSummaries(); updateWorkBar();
 }
 
@@ -2745,7 +2730,7 @@ function modal({title, msg='', input=null, extra='', buttons}){
       res(v==null ? null : {btn:v, value:inp.value, extra: $('mdSel') ? $('mdSel').value : ''}); };
     let primary = null;
     for(const [lb, v, cls] of buttons){ const b=document.createElement('button'); b.textContent=lb; if(cls) b.className=cls; b.onclick=()=>done(v); bx.appendChild(b); if(cls==='primary') primary=v; }
-    const key = e => { if(e.key==='Escape'){ e.preventDefault(); done(null); } else if(e.key==='Enter' && primary!=null && e.target.tagName!=='SELECT'){ e.preventDefault(); done(primary); } };
+    const key = e => { if(e.key==='Escape'){ e.preventDefault(); e.stopPropagation(); done(null); } else if(e.key==='Enter' && primary!=null && e.target.tagName!=='SELECT'){ e.preventDefault(); done(primary); } };
     document.addEventListener('keydown', key, true);
     back.onclick = e => { if(e.target===back) done(null); };
     back.hidden = false;
@@ -2753,90 +2738,226 @@ function modal({title, msg='', input=null, extra='', buttons}){
   });
 }
 
-/* --- Lưu / mở / bài mới --- */
-async function saveWork(asNew){
-  clearTimeout(timer); save(); renderPreview(); updateSummaries();
+/* --- Hoàn tác / Làm lại: nhớ tối đa 60 bước của phiếu đang soạn --- */
+const HIST = {u: [], r: [], cur: null, el: null, lastEl: null, t: 0, busy: Promise.resolve()};
+const histShot = () => { const snap = snapshot(); return {snap, sg: sig(snap), kind: cfg.kind, step: STEP.cur, wid: getCur().id || null}; };
+function histUI(){ $('btnUndo').disabled = !HIST.u.length; $('btnRedo').disabled = !HIST.r.length; }
+function histReset(){ HIST.u = []; HIST.r = []; HIST.cur = histShot(); HIST.el = HIST.lastEl = null; histUI(); }
+function histCommit(){
+  const n = histShot(), c = HIST.cur;
+  if(!c || c.kind!==n.kind) return histReset();
+  if(c.sg===n.sg) return;
+  const now = Date.now(), same = HIST.el && HIST.el===HIST.lastEl && now-HIST.t < 1000 && HIST.u.length;   // gõ liền tay, kéo thanh trượt = một bước
+  if(!same){ HIST.u.push({...c, step: n.step, wid: n.wid}); if(HIST.u.length>60) HIST.u.shift(); }
+  HIST.cur = n; HIST.r = []; HIST.lastEl = HIST.el; HIST.t = now; histUI();
+}
+function histGo(redo){ return HIST.busy = HIST.busy.then(()=>histStep(redo)).catch(e=>console.warn(e)); }
+async function histStep(redo){
+  clearTimeout(autoT); flushRender(); await saveQ.catch(()=>{});
+  const from = redo ? HIST.r : HIST.u, to = redo ? HIST.u : HIST.r, e = from.pop(); if(!e) return;
+  const keep = HIST.u, keepR = HIST.r;
+  to.push({...HIST.cur, step: e.step, wid: getCur().id || null});
+  cfg = {...normCfg(keepHist(e.snap)), view: cfg.view};
   const cur = getCur();
-  const existing = (!asNew && cur.id) ? await dbGet('works', cur.id) : null;
-  let name = existing ? existing.name : defaultName(), addTo = '';
-  if(!existing){
-    const bundles = (await dbAll('bundles')).sort((a,b)=>b.updated-a.updated);
-    const extra = `<label>Thêm vào tập phiếu:<select id="mdSel"><option value="">(không thêm)</option>${bundles.map(b=>`<option value="${b.id}">${esc(b.name)}</option>`).join('')}<option value="__new">＋ Tập phiếu mới</option></select></label>`;
-    const r = await modal({title: asNew ? 'Lưu thành bản mới' : 'Lưu bài', msg: 'Đặt tên để dễ tìm lại trong <b>Tủ bài</b>.',
-      input: asNew && cur.id ? (cur.name + ' (bản mới)') : name, extra, buttons:[['Huỷ',null],['Lưu','ok','primary']]});
-    if(!r) return false;
-    name = r.value.trim() || name; addTo = r.extra;
+  if(e.wid && e.wid!==cur.id){                       // Tự lưu đã tách sang phiếu khác: quay về đúng phiếu của bước này
+    const w = await dbGet('works', e.wid); if(w && !w.deleted) setCur({id: w.id, name: w.name, snap: sig(normCfg(w.cfg)), at: w.updated});
   }
+  HIST.cur = histShot(); reloadUI();
+  HIST.u = keep; HIST.r = keepR; HIST.cur = histShot(); HIST.lastEl = HIST.el = null; histUI();
+  if(e.step!==STEP.cur) setStep(e.step, false);
+  queueAuto();
+}
+function bindHist(){
+  $('btnUndo').onclick = ()=>histGo(false); $('btnRedo').onclick = ()=>histGo(true);
+  const soft = t => t.tagName==='TEXTAREA' || (t.tagName==='INPUT' && ['text','range','number'].includes(t.type));
+  $('aside').addEventListener('input', e=>{ HIST.el = soft(e.target) ? e.target : null; }, true);
+  $('aside').addEventListener('pointerdown', ()=>{ HIST.el = HIST.lastEl = null; }, true);
+  document.addEventListener('keydown', e=>{
+    if(!(e.ctrlKey || e.metaKey) || e.altKey) return;
+    const k = e.key.toLowerCase(), redo = k==='y' || (k==='z' && e.shiftKey); if(k!=='z' && k!=='y') return;
+    if(document.body.dataset.screen!=='studio' || !$('lib').hidden || !$('mdBack').hidden || !$('zoom').hidden) return;
+    e.preventDefault(); histGo(redo);
+  });
+  histReset();
+}
+
+/* --- Lưu / mở / phiếu mới --- */
+let saveQ = Promise.resolve(), autoT = null;
+const flushRender = () => { clearTimeout(timer); save(); renderPreview(); histCommit(); updateSummaries(); };
+/* Chụp phiếu ngay lúc gọi, để việc ghi vào kho không lẫn với thay đổi đến sau */
+const capture = () => ({kind: cfg.kind, cfg: snapshot(), thumb: makeThumb(), pages: layout.pages.length, auto: defaultName()});
+async function uniqueName(n, exceptId){
+  const used = new Set((await dbAll('works')).filter(w=>w.id!==exceptId).map(w=>w.name)); if(!used.has(n)) return n;
+  let i = 2; while(used.has(`${n} (${i})`)) i++; return `${n} (${i})`;
+}
+async function writeWork(cap, old, name, autoNamed, isAuto){
   const now = Date.now();
-  const rec = {id: existing ? existing.id : uid('w'), name, kind: cfg.kind, cfg: snapshot(), thumb: makeThumb(),
-    pages: layout.pages.length, created: existing ? existing.created : now, updated: now};
-  try{ await dbPut('works', rec); }
-  catch(e){ toast('Không lưu được: ' + e.message); return false; }
-  setCur({id: rec.id, name: rec.name, snap: sig(rec.cfg)});
+  const rec = {id: old ? old.id : uid('w'), name, autoNamed, kind: cap.kind, cfg: cap.cfg, thumb: cap.thumb, pages: cap.pages,
+    base: old && isAuto ? (old.base || old.cfg) : cap.cfg, created: old ? old.created : now, updated: now};
+  await dbPut('works', rec);
+  setCur({id: rec.id, name: rec.name, snap: sig(rec.cfg), at: now, auto: isAuto});
+  return rec;
+}
+async function saveWork(asNew){
+  clearTimeout(autoT); flushRender();
+  const cur = getCur(), cap = capture();
+  let old = (!asNew && cur.id) ? await dbGet('works', cur.id) : null, other = false;
+  if(old && !sameWork(old.base || old.cfg, cap.cfg)){
+    const r = await modal({title: 'Đây có phải phiếu khác không?', msg: `Nội dung bây giờ khác nhiều so với phiếu “<b>${esc(old.name)}</b>” đã lưu. Lưu thành phiếu mới thì phiếu cũ vẫn còn.`,
+      buttons: [['Huỷ',null],['Thay phiếu cũ','over'],['Lưu thành phiếu mới','new','primary']]});
+    if(!r) return false;
+    if(r.btn==='new'){ old = null; other = true; }
+  }
+  let name, autoNamed, addTo = '';
+  if(old){ autoNamed = !!old.autoNamed; name = autoNamed ? await uniqueName(cap.auto, old.id) : old.name; }
+  else {
+    const bundles = (await dbAll('bundles')).sort((a,b)=>b.updated-a.updated);
+    const extra = `<label>Thêm vào tập in chung:<select id="mdSel"><option value="">(không thêm)</option>${bundles.map(b=>`<option value="${b.id}">${esc(b.name)}</option>`).join('')}<option value="__new">＋ Tập in chung mới</option></select></label>`;
+    const sug = await uniqueName(cap.auto);
+    const r = await modal({title: asNew || other ? 'Lưu thành phiếu mới' : 'Lưu phiếu', msg: 'Đặt tên để dễ tìm lại trong <b>Phiếu của tôi</b>.',
+      input: sug, extra, buttons:[['Huỷ',null],['Lưu','ok','primary']]});
+    if(!r) return false;
+    name = r.value.trim() || sug; autoNamed = name===sug; addTo = r.extra;
+  }
+  let rec; const isOld = !!old;
+  try{ saveQ = saveQ.then(()=>writeWork(cap, old, name, autoNamed, false)); rec = await saveQ; }
+  catch(e){ saveQ = Promise.resolve(); toast('Không lưu được: ' + e.message); return false; }
   if(addTo){ const b = addTo==='__new' ? await newBundle(false) : await dbGet('bundles', addTo);
     if(b){ b.items.push({wid: rec.id, copies: 1}); await putBundle(b); toast(`Đã lưu “${name}” và thêm vào tập “${b.name}”.`); } }
-  else toast(existing ? `Đã lưu “${name}”.` : `Đã lưu “${name}” vào Tủ bài.`);
+  else toast(isOld ? `Đã lưu “${name}”.` : `Đã lưu “${name}” vào Phiếu của tôi.`);
   await refreshLib();
   return true;
 }
+/* Tự lưu: không hỏi gì. Nội dung đã thành phiếu khác thì ghi thành phiếu mới, không đè phiếu cũ. */
+function autoSaveNow(){
+  clearTimeout(autoT);
+  if(!autoOn() || !isDirty() || !contentOf(cfg).size) return saveQ.catch(()=>{});
+  flushRender();
+  const cap = capture(), sg = sig(cap.cfg);
+  saveQ = saveQ.catch(()=>{}).then(async ()=>{
+    const cur = getCur(); if(cur.snap===sg) return;
+    let old = cur.id ? await dbGet('works', cur.id) : null;
+    const split = old && !sameWork(old.base || old.cfg, cap.cfg); if(split) old = null;
+    const autoNamed = old ? !!old.autoNamed : true;
+    const name = autoNamed ? await uniqueName(cap.auto, old && old.id) : old.name;
+    await writeWork(cap, old, name, autoNamed, true);
+    if(split) toast(`Đã tự lưu thành phiếu mới “${name}”. Phiếu cũ vẫn còn trong Phiếu của tôi.`);
+    await refreshLib();
+  }).catch(e=>{ toast('Không tự lưu được: ' + e.message); });
+  return saveQ;
+}
+function queueAuto(){ clearTimeout(autoT); if(autoOn()) autoT = setTimeout(()=>{ $('mdBack').hidden ? autoSaveNow() : queueAuto(); }, 1200); }
+function setAuto(on){
+  try{ localStorage.setItem(AUTO_KEY, on ? '1' : '0'); }catch(e){}
+  updateWorkBar(); toast(on ? 'Đã bật Tự lưu. Mỗi thay đổi sẽ được lưu vào Phiếu của tôi.' : 'Đã tắt Tự lưu. Nhớ bấm Lưu khi làm xong.');
+  if(on) autoSaveNow();
+}
 async function guardUnsaved(){
+  if(autoOn()) await autoSaveNow();
   if(!isDirty()) return true;
+  if(autoOn() && !contentOf(cfg).size) return true;
   const c = getCur();
-  const r = await modal({title: 'Bài đang sửa chưa lưu', msg: c.id ? `Các thay đổi trong “<b>${esc(c.name)}</b>” chưa được lưu.` : 'Bài đang làm chưa được lưu vào Tủ bài.',
-    buttons: [['Huỷ',null],['Bỏ thay đổi','drop'],['Lưu rồi tiếp tục','save','primary']]});
+  const r = await modal({title: 'Lưu phiếu đang làm?', msg: c.id ? `“<b>${esc(c.name)}</b>” có thay đổi chưa lưu.` : 'Phiếu đang làm chưa được lưu vào Phiếu của tôi.',
+    buttons: [['Huỷ',null],['Không lưu','drop'],['Lưu','save','primary']]});
   if(!r) return false;
   if(r.btn==='save') return await saveWork(false);
   return true;
 }
+/* Đổi chế độ: phiếu đã lưu được giữ nguyên trong Phiếu của tôi, chế độ mới là một phiếu mới */
+async function switchKind(v, fresh){
+  if(v===cfg.kind && !fresh) return true;
+  clearTimeout(timer); save();
+  if(autoOn()) await autoSaveNow();
+  let cur = getCur();
+  if(cur.id && !await guardUnsaved()) return false;
+  cur = getCur(); const keepDirty = !cur.id && isDirty();
+  cfg.kind = v; syncKind(); flushRender(); histReset();
+  if(!keepDirty) setCur({id: null, name: '', snap: sig(snapshot())}); else updateWorkBar();
+  if(cur.id) toast(`Đang làm phiếu mới. Phiếu “${cur.name}” vẫn còn trong Phiếu của tôi.`, {label: 'Quay lại phiếu đó', fn: ()=>openWork(cur.id)});
+  return true;
+}
+/* Giữ danh sách "bé đã học" (dùng cho Ôn tập) khi mở phiếu khác hoặc tạo phiếu mới */
+function keepHist(c){
+  const o = JSON.parse(JSON.stringify(c)); o.k = o.k || {};
+  for(const kk in cfg.k){ const h = cfg.k[kk].history; if(h) (o.k[kk] = o.k[kk] || {}).history = [...new Set([...(o.k[kk].history||[]), ...h])].slice(-60); }
+  return o;
+}
 async function openWork(id){
   const cur = getCur();
-  if(cur.id===id && !isDirty()){ closeLib(); return; }
+  if(cur.id===id){ closeLib(); showStudio(0); return; }
   if(!await guardUnsaved()) return;
-  const rec = await dbGet('works', id); if(!rec) return toast('Không tìm thấy bài này.');
-  cfg = {...normCfg(rec.cfg), sideW: cfg.sideW, view: cfg.view};
+  const rec = await dbGet('works', id); if(!rec) return toast('Không tìm thấy phiếu này.');
+  cfg = {...normCfg(keepHist(rec.cfg)), view: cfg.view};
   reloadUI();
-  setCur({id: rec.id, name: rec.name, snap: sig(snapshot())});
-  closeLib(); toast(`Đã mở “${rec.name}”.`);
+  setCur({id: rec.id, name: rec.name, snap: sig(snapshot()), at: rec.updated}); histReset();
+  closeLib(); showStudio(0); toast(`Đã mở “${rec.name}”.`);
 }
 async function newWork(){
   if(!await guardUnsaved()) return;
   const kind = cfg.kind;
-  cfg = {...normCfg(mergeCfg(DEFAULTS, myDefaults())), kind, sideW: cfg.sideW, view: cfg.view};
+  cfg = {...normCfg(keepHist(mergeCfg(DEFAULTS, myDefaults()))), kind, view: cfg.view};
   reloadUI();
-  setCur({id: null, name: '', snap: sig(snapshot())});
-  closeLib(); toast('Đã tạo bài mới.');
+  setCur({id: null, name: '', snap: sig(snapshot())}); histReset();
+  closeLib(); showHome();
 }
 async function renameWork(id){
   const rec = await dbGet('works', id); if(!rec) return;
-  const r = await modal({title: 'Đổi tên bài', input: rec.name, buttons: [['Huỷ',null],['Đổi tên','ok','primary']]});
+  const r = await modal({title: 'Đổi tên phiếu', input: rec.name, buttons: [['Huỷ',null],['Đổi tên','ok','primary']]});
   if(!r || !r.value.trim()) return;
-  rec.name = r.value.trim(); rec.updated = Date.now(); await dbPut('works', rec);
+  rec.name = r.value.trim(); rec.autoNamed = false; await dbPut('works', rec);
   const c = getCur(); if(c.id===id) setCur({...c, name: rec.name});
   refreshLib();
 }
 async function dupWork(id){
   const rec = await dbGet('works', id); if(!rec) return;
-  const now = Date.now(), cp = {...rec, id: uid('w'), name: rec.name + ' (bản sao)', created: now, updated: now};
+  const now = Date.now(), cp = {...rec, id: uid('w'), name: rec.name + ' (bản sao)', autoNamed: false, created: now, updated: now};
   await dbPut('works', cp); toast(`Đã nhân bản thành “${cp.name}”.`); refreshLib();
 }
 async function delWork(id){
-  const rec = await dbGet('works', id); if(!rec) return;
-  const bs = (await dbAll('bundles')).filter(b=>b.items.some(i=>i.wid===id));
-  const r = await modal({title: 'Xoá bài?', msg: `Xoá “<b>${esc(rec.name)}</b>” khỏi Tủ bài. Không khôi phục được.` + (bs.length ? `<br>Bài cũng sẽ được bỏ khỏi ${bs.length} tập phiếu.` : ''),
-    buttons: [['Huỷ',null],['Xoá','del','danger']]});
-  if(!r) return;
-  await dbDel('works', id);
-  for(const b of bs){ b.items = b.items.filter(i=>i.wid!==id); await putBundle(b); }
+  await saveQ.catch(()=>{});
+  const rec = await dbGet('works', id); if(!rec || rec.deleted) return;
+  const was = [];
+  for(const b of await dbAll('bundles')){
+    const at = b.items.map((it,i)=>({i, copies: it.copies, wid: it.wid})).filter(x=>x.wid===id); if(!at.length) continue;
+    was.push({id: b.id, at: at.map(({i,copies})=>({i,copies}))}); b.items = b.items.filter(x=>x.wid!==id); await putBundle(b); if(LIB.bundle?.id===b.id) LIB.bundle = b;
+  }
+  await dbPut('works', {...rec, deleted: Date.now(), was});
   const c = getCur(); if(c.id===id) setCur({id: null, name: '', snap: c.snap});
-  LIB.sel.delete(id); toast('Đã xoá bài.'); refreshLib();
+  LIB.sel.delete(id); await refreshLib();
+  toast(`Đã xoá “${rec.name}”. Giữ thêm ${TRASH_DAYS} ngày.`, {label: 'Lấy lại', fn: ()=>restoreWork(id)});
+}
+async function restoreWork(id, quiet){
+  const rec = await dbGet('works', id); if(!rec || !rec.deleted) return;
+  const {deleted, was, ...w} = rec; w.name = await uniqueName(w.name, id);
+  await dbPut('works', w);
+  for(const x of was||[]){ const b = await dbGet('bundles', x.id); if(!b) continue;
+    for(const a of x.at) b.items.splice(Math.min(a.i, b.items.length), 0, {wid: id, copies: a.copies}); await putBundle(b); if(LIB.bundle?.id===b.id) LIB.bundle = b; }
+  const c = getCur(); if(!c.id && sig(snapshot())===sig(normCfg(w.cfg))) setCur({id, name: w.name, snap: sig(snapshot()), at: w.updated});
+  if(quiet) return;
+  if(!(await trashAll()).length) LIB.trash = false;
+  await refreshLib(); toast(`Đã lấy lại “${w.name}”.`);
+}
+async function wipeTrash(ids, msg){
+  const r = await modal({title: 'Xoá hẳn?', msg: msg + ' Không lấy lại được nữa.', buttons: [['Huỷ',null],['Xoá hẳn','del','danger']]});
+  if(!r) return;
+  for(const id of ids) await dbDel('works', id);
+  if(!(await trashAll()).length) LIB.trash = false;
+  await refreshLib(); toast('Đã xoá hẳn.');
+}
+function renderTrash(list){
+  $('wList').innerHTML = `<div class="trhead"><button class="small-btn" data-t="back">Quay lại</button><b>Phiếu đã xoá</b>${list.length ? '<button class="clr" data-t="all">Xoá hẳn tất cả</button>' : ''}<p>Phiếu được giữ ${TRASH_DAYS} ngày kể từ lúc xoá, sau đó tự mất.</p></div>`
+    + (list.map(w=>{ const left = Math.max(1, Math.ceil(TRASH_DAYS - (Date.now()-w.deleted)/dayMs));
+      return `<div class="wcard gone" data-id="${w.id}" style="--tc:${kColor(w.kind)}"><img src="${w.thumb||''}" alt=""><div class="wi"><div class="wt">${esc(w.name)}</div>
+        <div class="wm"><span class="tag">${kName(w.kind)}</span>${w.pages||'?'} trang, còn ${left} ngày</div>
+        <div class="wb"><button class="open" data-t="back1">Lấy lại</button><button class="del" data-t="wipe">Xoá hẳn</button></div></div></div>`; }).join('') || '<div class="wempty">Không có phiếu nào đã xoá.</div>');
 }
 
-/* --- Tập phiếu --- */
+/* --- Tập in chung --- */
 const BUNDLE_OPTS = {ans: true, duplex: true, num: true, cover: false};
 async function putBundle(b){ b.updated = Date.now(); await dbPut('bundles', b); }
 async function newBundle(select=true){
   const n = (await dbAll('bundles')).length + 1;
-  const b = {id: uid('b'), name: `Tập phiếu ${n}`, items: [], opts: {...BUNDLE_OPTS}, created: Date.now(), updated: Date.now()};
+  const b = {id: uid('b'), name: `Tập in chung ${n}`, items: [], opts: {...BUNDLE_OPTS}, created: Date.now(), updated: Date.now()};
   await putBundle(b);
   if(select){ LIB.bundle = b; try{ localStorage.setItem(BUNDLE_KEY, b.id); }catch(e){} }
   return b;
@@ -2853,10 +2974,10 @@ async function ensureBundle(create=true){
 async function addToBundle(ids){
   const b = await ensureBundle(); let n = 0;
   for(const id of ids){ b.items.push({wid: id, copies: 1}); n++; }
-  await putBundle(b); toast(`Đã thêm ${n} bài vào tập “${b.name}”.`);
+  await putBundle(b); toast(`Đã thêm ${n} phiếu vào tập “${b.name}”.`);
 }
 
-/* Bố cục một bài khi đưa vào tập (đáp án bật/tắt theo tuỳ chọn của tập) */
+/* Bố cục một phiếu khi đưa vào tập (đáp án bật/tắt theo tuỳ chọn của tập) */
 const PLAN_CACHE = new Map();
 function withCfg(c, fn){ const keep = cfg; cfg = c; try{ return fn(); } finally { cfg = keep; } }
 function planFor(rec, opts){
@@ -2918,9 +3039,9 @@ function drawCover(ctx, s, b, plan){
   ctx.fillText('VỞ LUYỆN VIẾT', cx*s, (T+20)*s);
   // tên tập
   const fam = fontOf('hp4b').fam; let fs = 15;
-  ctx.fillStyle = '#2b2a33'; ctx.font = `${fs*s}px "${fam}"`;
-  while(ctx.measureText(b.name).width/s > R-L-24 && fs>8){ fs -= 0.5; ctx.font = `${fs*s}px "${fam}"`; }
-  ctx.fillText(b.name || 'Tập phiếu', cx*s, (T+42)*s);
+  ctx.fillStyle = '#2b2a33'; ctx.font = `${fs*s}px "${fam}", Arial, sans-serif`;
+  while(ctx.measureText(b.name).width/s > R-L-24 && fs>8){ fs -= 0.5; ctx.font = `${fs*s}px "${fam}", Arial, sans-serif`; }
+  ctx.fillText(b.name || 'Tập in chung', cx*s, (T+42)*s);
   // thông tin bé
   ctx.font = `${4.3*s}px Arial, sans-serif`; ctx.fillStyle = '#3d3a48'; ctx.textAlign = 'left';
   const x0 = L+14, y0 = T+62, xr = R-14;
@@ -2937,7 +3058,7 @@ function drawCover(ctx, s, b, plan){
   const cols = {no: x0, name: x0+10, kind: R-86, page: R-58, star: R-45};
   const hY = tTop + 9;
   ctx.font = `bold ${3.4*s}px Arial, sans-serif`; ctx.fillStyle = '#6d6a78'; ctx.textAlign = 'left';
-  ctx.fillText('STT', cols.no*s, hY*s); ctx.fillText('Tên bài', cols.name*s, hY*s); ctx.fillText('Phần', cols.kind*s, hY*s);
+  ctx.fillText('STT', cols.no*s, hY*s); ctx.fillText('Tên phiếu', cols.name*s, hY*s); ctx.fillText('Phần', cols.kind*s, hY*s);
   ctx.fillText('Trang', cols.page*s, hY*s); ctx.fillText('Bé tự chấm', cols.star*s, hY*s);
   ctx.strokeStyle = '#d8d2e6'; ctx.lineWidth = 0.35*s; ctx.beginPath(); ctx.moveTo(x0*s, (hY+2.5)*s); ctx.lineTo((R-12)*s, (hY+2.5)*s); ctx.stroke();
   const rowH = Math.max(6, Math.min(11, (tBot - hY - 4)/Math.max(1, rows.length)));
@@ -2957,7 +3078,7 @@ function drawCover(ctx, s, b, plan){
     ctx.strokeStyle = '#eeeaf4'; ctx.lineWidth = 0.25*s; ctx.beginPath(); ctx.moveTo(x0*s, (y+rowH*0.3)*s); ctx.lineTo((R-12)*s, (y+rowH*0.3)*s); ctx.stroke();
   });
   ctx.fillStyle = '#a6a2b0'; ctx.font = `${2.8*s}px Arial, sans-serif`; ctx.textAlign = 'center';
-  ctx.fillText(`${plan.toc.length} bài · tạo bằng Tập Viết`, cx*s, (B-6)*s);
+  ctx.fillText(`${plan.toc.length} phiếu · tạo bằng Tập Viết`, cx*s, (B-6)*s);
   ctx.restore();
 }
 function renderPlanPage(plan, g, scale){
@@ -2999,7 +3120,7 @@ async function exportBundle(kind){
   if(LIB.running) return;
   const b = await ensureBundle(); const works = await worksMap();
   const plan = buildPlan(b, works);
-  if(!plan.toc.length) return toast('Tập phiếu chưa có bài nào.');
+  if(!plan.toc.length) return toast('Tập in chung chưa có phiếu nào.');
   const N = plan.pages.length, name = 'tap-phieu-' + (slug(b.name) || 'tap-viet');
   LIB.running = true; LIB.cancel = false;
   const prog = $('bProg'), bar = $('bBar'), txt = $('bProgTxt');
@@ -3027,35 +3148,40 @@ async function exportBundle(kind){
 /* Sao lưu / nhập */
 async function exportBackup(){
   const data = {app: 'tap-viet', v: 1, exported: new Date().toISOString(), works: await dbAll('works'), bundles: await dbAll('bundles')};
-  if(!data.works.length) return toast('Tủ bài đang trống, chưa có gì để sao lưu.');
+  if(!data.works.length) return toast('Phiếu của tôi đang trống, chưa có gì để sao lưu.');
   const d = new Date(), p = n=>String(n).padStart(2,'0');
   download(new Blob([JSON.stringify(data)], {type: 'application/json'}), `tap-viet-sao-luu-${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}.tapviet`);
-  toast(`Đã sao lưu ${data.works.length} bài và ${data.bundles.length} tập phiếu.`);
+  toast(`Đã sao lưu ${data.works.length} phiếu và ${data.bundles.length} tập in chung.`);
 }
 async function importBackup(file){
   let data; try{ data = JSON.parse(await file.text()); }catch(e){ return toast('File không đúng định dạng sao lưu của Tập Viết.'); }
   if(!data || data.app!=='tap-viet' || !Array.isArray(data.works)) return toast('File không đúng định dạng sao lưu của Tập Viết.');
   let nw = 0, nb = 0;
-  for(const w of data.works){ if(!w.id || !w.cfg) continue; const ex = await dbGet('works', w.id); if(!ex || (ex.updated||0) < (w.updated||0)){ await dbPut('works', w); nw++; } }
+  for(const w of data.works){ if(!w.id || !w.cfg) continue; let ex = await dbGet('works', w.id); if(ex?.deleted){ await restoreWork(w.id, true); nw++; ex = await dbGet('works', w.id); if((ex.updated||0) < (w.updated||0)) await dbPut('works', w); continue; } if(!ex || (ex.updated||0) < (w.updated||0)){ await dbPut('works', w); nw++; } }
   for(const b of (data.bundles||[])){ if(!b.id || !Array.isArray(b.items)) continue; const ex = await dbGet('bundles', b.id); if(!ex || (ex.updated||0) < (b.updated||0)){ await dbPut('bundles', b); nb++; } }
   LIB.bundle = null; PLAN_CACHE.clear();
-  toast(`Đã nhập ${nw} bài và ${nb} tập phiếu.`); refreshLib();
+  toast(`Đã nhập ${nw} phiếu và ${nb} tập in chung.`); refreshLib();
 }
 
-/* --- Giao diện Tủ bài --- */
+/* --- Giao diện Phiếu của tôi --- */
 const LIB = {tab: 'works', filter: 'all', q: '', sel: new Set(), bundle: null, running: false, cancel: false};
 async function worksMap(){ return new Map((await dbAll('works')).map(w=>[w.id, w])); }
 function openLib(tab){ if(tab) LIB.tab = tab; $('lib').hidden = false; $('libBack').hidden = false; refreshLib(); }
-function closeLib(){ $('lib').hidden = true; $('libBack').hidden = true; }
+function closeLib(){ LIB.trash = false; $('lib').hidden = true; $('libBack').hidden = true; }
 async function refreshLib(){
+  if(document.body.dataset.screen==='home') renderHome();
   const works = (await dbAll('works')).sort((a,b)=>b.updated-a.updated);
   const b = await ensureBundle(!$('lib').hidden && LIB.tab==='bundle');
   $('cntWorks').textContent = works.length;
-  $('cntBundle').textContent = b ? b.items.length : 0;
+  $('cntBundle').textContent = (await dbAll('bundles')).length;
   document.querySelectorAll('#libTabs button').forEach(x=>x.classList.toggle('on', x.dataset.v===LIB.tab));
   document.querySelectorAll('.lib-pane').forEach(p=>p.hidden = p.dataset.p!==LIB.tab);
   if($('lib').hidden) return;
-  if(LIB.tab==='works') renderWorks(works); else await renderBundle(b, new Map(works.map(w=>[w.id,w])));
+  const gone = await trashAll();
+  $('wTrash').hidden = !gone.length; $('wTrash').textContent = `Phiếu đã xoá (${gone.length})`;
+  document.querySelector('.lib-pane[data-p="works"]').classList.toggle('trash', !!LIB.trash);
+  if(LIB.tab==='works' && LIB.trash) renderTrash(gone);
+  else if(LIB.tab==='works') renderWorks(works); else await renderBundle(b, new Map(works.map(w=>[w.id,w])));
 }
 function renderWorks(works){
   const kinds = ['all', ...Object.keys(KIND_INFO).filter(k=>works.some(w=>w.kind===k))];
@@ -3064,31 +3190,31 @@ function renderWorks(works){
   const list = works.filter(w=>(LIB.filter==='all' || w.kind===LIB.filter) && (!q || w.name.toLowerCase().includes(q)));
   const cur = getCur().id;
   $('wList').innerHTML = !works.length
-    ? `<div class="wempty">Chưa có bài nào được lưu.<br>Làm xong một phiếu, bấm <b>Lưu bài đang làm</b> (hoặc Ctrl+S) để cất vào đây.</div>`
-    : !list.length ? `<div class="wempty">Không có bài nào khớp.</div>`
+    ? `<div class="wempty">Chưa có phiếu nào được lưu.<br>Làm xong một phiếu, bấm <b>Lưu</b> (hoặc Ctrl+S) để cất vào đây, hoặc bật <b>Tự lưu</b>.</div>`
+    : !list.length ? `<div class="wempty">Không có phiếu nào khớp.</div>`
     : list.map(w=>`<div class="wcard${w.id===cur?' cur':''}" data-id="${w.id}" style="--tc:${kColor(w.kind)}">
-        <input type="checkbox" class="pick" ${LIB.sel.has(w.id)?'checked':''} title="Chọn để thêm vào tập phiếu">
+        <input type="checkbox" class="pick" ${LIB.sel.has(w.id)?'checked':''} aria-label="Chọn để in chung">
         <img src="${w.thumb||''}" alt="" data-a="open">
         <div class="wi"><div class="wt" data-a="open" title="${esc(w.name)}">${esc(w.name)}</div>
-          <div class="wm"><span class="tag">${kName(w.kind)}</span>${w.pages||'?'} trang · ${fmtDate(w.updated)}${w.id===cur?' · <b>đang mở</b>':''}</div>
-          <div class="wb"><button class="open" data-a="open">Mở</button><button data-a="bundle" title="Thêm vào tập phiếu"><svg class="ic"><use href="#i-add"/></svg>Tập</button><button data-a="rename" title="Đổi tên"><svg class="ic"><use href="#i-edit"/></svg></button><button data-a="dup" title="Nhân bản"><svg class="ic"><use href="#i-copy"/></svg></button><button data-a="del" class="del" title="Xoá"><svg class="ic"><use href="#i-trash"/></svg></button></div>
+          <div class="wm"><span class="tag">${kName(w.kind)}</span>${w.pages||'?'} trang, ${fmtDate(w.updated)}${w.id===cur?' · <b>đang mở</b>':''}</div>
+          <div class="wb"><button class="open" data-a="open">Mở</button><button data-a="bundle">In chung</button><button data-a="rename">Đổi tên</button><button data-a="dup">Nhân đôi</button><button data-a="del" class="del">Xoá</button></div>
         </div></div>`).join('');
   updSelBar();
 }
-function updSelBar(){ const n = LIB.sel.size; $('wSelBar').hidden = !n; $('wSelInfo').textContent = `Đã chọn ${n} bài`; }
+function updSelBar(){ const n = LIB.sel.size; $('wSelBar').hidden = !n; $('wSelInfo').textContent = `Đã chọn ${n} phiếu`; }
 async function renderBundle(b, works){
   const all = (await dbAll('bundles')).sort((a,b)=>b.updated-a.updated);
-  $('bPick').innerHTML = all.map(x=>`<option value="${x.id}" ${x.id===b.id?'selected':''}>${esc(x.name)} (${x.items.length} bài)</option>`).join('');
+  $('bPick').innerHTML = all.map(x=>`<option value="${x.id}" ${x.id===b.id?'selected':''}>${esc(x.name)} (${x.items.length} phiếu)</option>`).join('');
   if(document.activeElement!==$('bName')) $('bName').value = b.name;
   const o = b.opts = {...BUNDLE_OPTS, ...(b.opts||{})};
   $('boAns').checked = o.ans; $('boDuplex').checked = o.duplex; $('boNum').checked = o.num; $('boCover').checked = o.cover;
   const wl = [...works.values()];
-  $('bAddSel').innerHTML = wl.length ? wl.map(w=>`<option value="${w.id}">${esc(w.name)} · ${kName(w.kind)}</option>`).join('') : '<option value="">(Tủ bài chưa có bài nào)</option>';
+  $('bAddSel').innerHTML = wl.length ? wl.map(w=>`<option value="${w.id}">${esc(w.name)} · ${kName(w.kind)}</option>`).join('') : '<option value="">(Phiếu của tôi chưa có phiếu nào)</option>';
   const plan = buildPlan(b, works);
   $('bList').innerHTML = !b.items.length
-    ? `<div class="bempty">Tập chưa có bài nào.<br>Chọn bài ở ô dưới rồi bấm <b>Thêm bài</b>, hoặc tick nhiều bài ở tab <b>Bài đã lưu</b>.</div>`
+    ? `<div class="bempty">Tập chưa có phiếu nào.<br>Chọn phiếu ở ô dưới rồi bấm <b>Thêm phiếu</b>, hoặc tick nhiều phiếu ở mục <b>Phiếu của tôi</b>.</div>`
     : b.items.map((it, i)=>{ const w = works.get(it.wid);
-      if(!w) return `<div class="bitem" data-i="${i}"><span></span><span class="no">${i+1}</span><div class="bi"><div class="bt">(bài đã bị xoá)</div><div class="bm miss">Không còn trong Tủ bài</div></div><span></span><div class="mv"><button data-a="rm" title="Bỏ khỏi tập"><svg class="ic"><use href="#i-x"/></svg></button></div></div>`;
+      if(!w) return `<div class="bitem" data-i="${i}"><span></span><span class="no">${i+1}</span><div class="bi"><div class="bt">(phiếu đã bị xoá)</div><div class="bm miss">Không còn trong Phiếu của tôi</div></div><span></span><div class="mv"><button data-a="rm" title="Bỏ khỏi tập"><svg class="ic"><use href="#i-x"/></svg></button></div></div>`;
       const P = planFor(w, o);
       return `<div class="bitem" data-i="${i}" draggable="true" style="--tc:${kColor(w.kind)}">
         <svg class="grip"><use href="#i-grip"/></svg><span class="no">${i+1}</span>
@@ -3097,7 +3223,7 @@ async function renderBundle(b, works){
         <div class="mv"><button data-a="up" title="Lên" ${i===0?'disabled':''}><svg class="ic"><use href="#i-up"/></svg></button><button data-a="down" title="Xuống" ${i===b.items.length-1?'disabled':''}><svg class="ic"><use href="#i-down"/></svg></button><button data-a="rm" title="Bỏ khỏi tập"><svg class="ic"><use href="#i-x"/></svg></button></div>
       </div>`; }).join('');
   const extras = [o.cover && 'bìa', plan.ansPage && 'đáp án', plan.blanks && `${plan.blanks} trang trắng để in 2 mặt`].filter(Boolean);
-  $('bSum').textContent = plan.toc.length ? `${plan.toc.length} bài · ${plan.pages.length} trang A4` + (extras.length ? ` (gồm ${extras.join(', ')})` : '') : 'Chưa có bài nào';
+  $('bSum').textContent = plan.toc.length ? `${plan.toc.length} phiếu · ${plan.pages.length} trang A4` + (extras.length ? ` (gồm ${extras.join(', ')})` : '') : 'Chưa có phiếu nào';
 }
 async function bundleSave(){ await putBundle(LIB.bundle); refreshLib(); }
 
@@ -3106,11 +3232,13 @@ function setupLibrary(){
   $('libClose').addEventListener('click', closeLib);
   $('libBack').addEventListener('click', closeLib);
   $('btnSaveWork').addEventListener('click', ()=>saveWork(false));
-  $('workName').addEventListener('click', ()=>saveWork(false));
+  $('workName').addEventListener('click', ()=>{ const c=getCur(); c.id ? renameWork(c.id) : saveWork(false); });
+  document.querySelectorAll('.autoChk').forEach(x=>x.addEventListener('change', e=>setAuto(e.target.checked)));
+  document.addEventListener('visibilitychange', ()=>{ if(document.hidden) autoSaveNow(); });
   $('wSave').addEventListener('click', ()=>saveWork(false));
   $('wSaveNew').addEventListener('click', ()=>saveWork(true));
   $('wNew').addEventListener('click', newWork);
-  document.querySelectorAll('#libTabs button').forEach(x=>x.addEventListener('click', ()=>{ LIB.tab = x.dataset.v; refreshLib(); }));
+  document.querySelectorAll('#libTabs button').forEach(x=>x.addEventListener('click', ()=>{ LIB.tab = x.dataset.v; LIB.trash = false; refreshLib(); }));
   $('wSearch').addEventListener('input', e=>{ LIB.q = e.target.value; refreshLib(); });
   $('wFilter').addEventListener('click', e=>{ const k = e.target.closest('button')?.dataset.k; if(k){ LIB.filter = k; refreshLib(); } });
   $('wList').addEventListener('change', e=>{ if(e.target.classList.contains('pick')){ const id = e.target.closest('.wcard').dataset.id; e.target.checked ? LIB.sel.add(id) : LIB.sel.delete(id); updSelBar(); } });
@@ -3121,17 +3249,25 @@ function setupLibrary(){
   });
   $('wAddSel').addEventListener('click', async ()=>{ await addToBundle([...LIB.sel]); LIB.sel.clear(); LIB.tab = 'bundle'; refreshLib(); });
   $('wClearSel').addEventListener('click', ()=>{ LIB.sel.clear(); refreshLib(); });
+  $('wTrash').addEventListener('click', ()=>{ LIB.trash = true; refreshLib(); });
+  $('wList').addEventListener('click', async e=>{
+    const t = e.target.closest('[data-t]')?.dataset.t, id = e.target.closest('.wcard')?.dataset.id; if(!t) return;
+    if(t==='back'){ LIB.trash = false; refreshLib(); } else if(t==='back1') restoreWork(id);
+    else if(t==='wipe') wipeTrash([id], `Xoá hẳn “<b>${esc((await dbGet('works', id)).name)}</b>”.`);
+    else if(t==='all'){ const l = await trashAll(); wipeTrash(l.map(w=>w.id), `Xoá hẳn ${l.length} phiếu.`); }
+  });
+  purgeTrash();
   $('wExport').addEventListener('click', exportBackup);
   $('wImport').addEventListener('click', ()=>$('wImportFile').click());
   $('wImportFile').addEventListener('change', e=>{ const f = e.target.files[0]; if(f) importBackup(f); e.target.value=''; });
-  // tập phiếu
+  // tập in chung
   $('bPick').addEventListener('change', async e=>{ LIB.bundle = await dbGet('bundles', e.target.value); try{ localStorage.setItem(BUNDLE_KEY, LIB.bundle.id); }catch(_){} refreshLib(); });
   $('bNew').addEventListener('click', async ()=>{ await newBundle(true); refreshLib(); setTimeout(()=>{ $('bName').focus(); $('bName').select(); }, 50); });
   $('bDel').addEventListener('click', async ()=>{ const b = LIB.bundle; if(!b) return;
-    const r = await modal({title: 'Xoá tập phiếu?', msg: `Xoá tập “<b>${esc(b.name)}</b>”. Các bài trong Tủ bài vẫn được giữ nguyên.`, buttons: [['Huỷ',null],['Xoá tập','del','danger']]});
+    const r = await modal({title: 'Xoá tập in chung?', msg: `Xoá tập “<b>${esc(b.name)}</b>”. Các phiếu trong Phiếu của tôi vẫn được giữ nguyên.`, buttons: [['Huỷ',null],['Xoá tập','del','danger']]});
     if(!r) return; await dbDel('bundles', b.id); LIB.bundle = null; try{ localStorage.removeItem(BUNDLE_KEY); }catch(_){} refreshLib(); });
   let nameT = null;
-  $('bName').addEventListener('input', e=>{ LIB.bundle.name = e.target.value.trim() || 'Tập phiếu'; clearTimeout(nameT); nameT = setTimeout(bundleSave, 400); });
+  $('bName').addEventListener('input', e=>{ LIB.bundle.name = e.target.value.trim() || 'Tập in chung'; clearTimeout(nameT); nameT = setTimeout(bundleSave, 400); });
   $('bAdd').addEventListener('click', async ()=>{ const id = $('bAddSel').value; if(!id) return; LIB.bundle.items.push({wid: id, copies: 1}); await bundleSave(); });
   const optMap = {boAns:'ans', boDuplex:'duplex', boNum:'num', boCover:'cover'};
   for(const [el, k] of Object.entries(optMap)) $(el).addEventListener('change', e=>{ LIB.bundle.opts[k] = e.target.checked; bundleSave(); });
@@ -3159,16 +3295,20 @@ function setupLibrary(){
     else if(e.key==='Escape' && !$('lib').hidden && $('mdBack').hidden) closeLib();
   });
   // mốc so sánh "chưa lưu" cho lần đầu
-  const c = getCur(); if(c.snap==null) setCur({id: null, name: '', snap: sig(snapshot())});
+  const c = getCur();
+  if(c.snap==null) setCur({id: null, name: '', snap: sig(snapshot())});
+  else if(!c.v){ let sn = c.snap; try{ sn = sig(JSON.parse(c.snap)); }catch(e){} setCur({...c, snap: sn}); }
   updateWorkBar();
   refreshLib();
 }
 
 /* ===== Giao diện ===== */
-function toast(msg){ const t=$('toast'); t.textContent=msg; t.classList.add('on'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('on'),2800); }
+function toast(msg, act){ const t=$('toast'); t.textContent=msg; t.classList.toggle('act', !!act);
+  if(act){ const b=document.createElement('button'); b.textContent=act.label; b.onclick=()=>{ t.classList.remove('on','act'); act.fn(); }; t.appendChild(b); }
+  t.classList.add('on'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('on','act'), act ? 8000 : 3200); }
 const fmt = {
   fade: v=>v+'%', stroke: v=>(+v).toFixed(2)+' mm', dash: v=>(+v).toFixed(1)+' mm', gap: v=>(+v).toFixed(1)+' mm',
-  pt: v=>v+' pt', spacing: v=>(+v).toFixed(1)+' mm', li: v=>(+v).toFixed(1)+' mm', repeat: v=>v, blankAfter: v=>v, marginL: v=>v+' mm'
+  pt: v=>v+' pt', spacing: v=>(+v).toFixed(1)+' mm', li: v=>(+v).toFixed(1)+' mm', repeat: v=>v+' dòng', blankAfter: v=>v+' dòng', marginL: v=>v+' mm'
 };
 function syncUI(){
   $('text').value = cfg.text;
@@ -3198,7 +3338,7 @@ function updateMode(){
 function bind(){
   $('text').addEventListener('input', e=>{ cfg.text=e.target.value; schedule(); });
   for(const k of Object.keys(fmt)) $(k).addEventListener('input', e=>{ cfg[k]=+e.target.value; $(k+'V').textContent=fmt[k](cfg[k]); schedule(); });
-  for(const k of ['traceColor','paper','rowCells','gridColor','font']) $(k).addEventListener('input', e=>{ cfg[k]=e.target.value; updateFontHint(); schedule(); });
+  for(const k of ['traceColor','paper','rowCells','gridColor','font']) $(k).addEventListener('input', e=>{ cfg[k]=e.target.value; updateFontHint(); if(k==='paper') renderCards(); schedule(); });
   $('title').addEventListener('input', e=>{ cfg.tt[cfg.kind] = {auto:false, text:e.target.value}; syncTitleUI(); schedule(); });
   $('btnTitleAuto').addEventListener('click', ()=>{ cfg.tt[cfg.kind] = {auto:true, text:''}; syncTitleUI(); schedule(); });
   for(const k of ['autoFit','model','header','duplex','startDot','strokeGuide']) $(k).addEventListener('change', e=>{ cfg[k]=e.target.checked; updateMode(); schedule(); });
@@ -3213,8 +3353,8 @@ function bind(){
     const a = $('clearDef'); if(a) a.onclick = e => { e.preventDefault(); try{ localStorage.removeItem(DEF_KEY); }catch(_){}
       updDefInfo(); toast('Đã xoá mặc định của bạn. Nút Khôi phục sẽ dùng mặc định gốc.'); }; };
   $('btnSaveDef').addEventListener('click', ()=>{ try{ localStorage.setItem(DEF_KEY, JSON.stringify(settingsOnly(cfg))); }catch(e){}
-    updDefInfo(); toast('Đã lưu cài đặt hiện tại làm mặc định.'); });
-  $('btnReset').addEventListener('click', ()=>{ cfg = mergeCfg(DEFAULTS, myDefaults(), contentOf(cfg)); syncUI(); applySideW(); schedule();
+    updDefInfo(); toast('Phiếu mới sẽ dùng cách trình bày này.'); });
+  $('btnReset').addEventListener('click', ()=>{ cfg = mergeCfg(DEFAULTS, myDefaults(), contentOf(cfg)); syncUI(); schedule();
     toast(myDefaults() ? 'Đã khôi phục mặc định của bạn (giữ nguyên nội dung).' : 'Đã khôi phục mặc định gốc (giữ nguyên nội dung).'); });
   updDefInfo();
   bindKind();
@@ -3229,18 +3369,18 @@ function bind(){
 /* ===== Chế độ tô: chữ cái / vần / câu / chữ số ===== */
 const MATH_TYPES = [['add','Phép cộng'],['sub','Phép trừ'],['cmp','So sánh > < ='],['seq','Điền số còn thiếu'],['split','Tách số']];
 const ko = () => cfg.k[cfg.kind];
-const valFmt = {week: v=>'Tuần '+v, perRow: v=> +v ? v : 'Tự động', count: v=>v, exCount: v=>v, rowsEach: v=>v, empty: v=>v, blank: v=>v};
-function chip(label, on, cls){ const b=document.createElement('button'); b.className='chip'+(on?' on':'')+(cls?' '+cls:''); b.textContent=label; return b; }
+const valFmt = {week: v=>'Tuần '+v, perRow: v=> +v ? v : 'Tự động', count: v=>v+' bài', exCount: v=>v+' câu', rowsEach: v=>v+' dòng', empty: v=>v, blank: v=>v};
+function chip(label, on, cls){ const b=document.createElement('button'); b.className='chip'+(on?' on':'')+(cls?' '+cls:''); b.setAttribute('aria-pressed', String(!!on)); b.textContent=label; return b; }
 function toggleIn(arr, v){ const i=arr.indexOf(v); if(i>=0) arr.splice(i,1); else arr.push(v); }
 function renderChips(){
   const L = cfg.k.letter, N = cfg.k.number, R = cfg.k.rhyme, S = cfg.k.stroke;
   const sc = $('strokeChips'); sc.innerHTML='';
-  (typeof BASIC_STROKES!=='undefined' ? BASIC_STROKES : []).forEach(x=>{ const b=chip(x.ten.replace(/^Nét /,''), S.sel.includes(x.id), 'wide'); b.title=x.ten; b.onclick=()=>{ toggleIn(S.sel,x.id); S.sel.sort((p,q)=>BASIC_STROKES.findIndex(z=>z.id===p)-BASIC_STROKES.findIndex(z=>z.id===q)); renderChips(); schedule(); }; sc.appendChild(b); });
+  (typeof BASIC_STROKES!=='undefined' ? BASIC_STROKES : []).forEach(x=>{ const b=chip(x.ten.replace(/^Nét /,''), S.sel.includes(x.id), 'wide'); b.title=x.ten; b.innerHTML = strokeIcon(x) + `<span>${esc(b.textContent)}</span>`; b.onclick=()=>{ toggleIn(S.sel,x.id); S.sel.sort((p,q)=>BASIC_STROKES.findIndex(z=>z.id===p)-BASIC_STROKES.findIndex(z=>z.id===q)); renderChips(); schedule(); }; sc.appendChild(b); });
   const lc = $('letterChips'); lc.innerHTML='';
   LETTERS.forEach(g=>{ const b=chip(caseOf(g, L.case==='upper'?'upper':'lower'), L.letters.includes(g)); b.onclick=()=>{ toggleIn(L.letters,g); renderChips(); schedule(); }; lc.appendChild(b); });
   const et = $('exTypes'); et.innerHTML='';
   const EK = EX_KINDS[cfg.kind];
-  if(EK){ const KO = ko(); EK.types.forEach(([id,label])=>{ const b=chip(id.slice(1)+'. '+label, KO.exTypes.includes(id), 'wide'); b.onclick=()=>{ toggleIn(KO.exTypes,id); renderChips(); schedule(); }; et.appendChild(b); }); }
+  if(EK){ const KO = ko(); EK.types.forEach(([id,label])=>{ const b=chip(label, KO.exTypes.includes(id), 'wide'); b.onclick=()=>{ toggleIn(KO.exTypes,id); renderChips(); schedule(); }; et.appendChild(b); }); }
   const nc = $('numChips'); nc.innerHTML='';
   for(let x=0;x<=20;x++){ const b=chip(String(x), N.nums.includes(x)); b.onclick=()=>{ toggleIn(N.nums,x); renderChips(); schedule(); }; nc.appendChild(b); }
   const mt = $('mathTypes'); mt.innerHTML='';
@@ -3253,7 +3393,6 @@ function renderChips(){
 function syncKind(){
   $('aside').dataset.kind = cfg.kind;
   if($('reviewInfo')) $('reviewInfo').innerHTML = reviewInfoText();
-  document.querySelectorAll('#kindTabs button').forEach(b=>b.classList.toggle('on', b.dataset.v===cfg.kind));
   const o = ko();
   document.querySelectorAll('[data-ck]').forEach(el=>{
     const sec = el.closest('.kx'); if(sec && !sec.classList.contains('k-'+cfg.kind)) return;
@@ -3262,12 +3401,13 @@ function syncKind(){
     else if(el.type==='checkbox') el.checked = !!o[k];
     else { el.value = o[k]; const v = el.closest('.row')?.querySelector('.val'); if(v) v.textContent = (valFmt[k]||(x=>x))(o[k]); }
   });
+  renderSteps(); renderCards();
   $('rhymeGroup').value = cfg.k.rhyme.group;
   $('rhymeCustom').value = cfg.k.rhyme.custom;
   renderChips();
 }
 function bindKind(){
-  document.querySelectorAll('#kindTabs button').forEach(b=>b.addEventListener('click', ()=>{ cfg.kind=b.dataset.v; syncKind(); schedule(); }));
+  document.querySelectorAll('#kindTabs button').forEach(b=>b.addEventListener('click', ()=>startKind(b.dataset.v)));
   document.querySelectorAll('[data-ck]').forEach(el=>{
     const k = el.dataset.ck;
     if(el.classList.contains('seg')){
@@ -3281,13 +3421,13 @@ function bindKind(){
   });
   // nút chọn nhanh nét cơ bản
   const sq = $('strokeQuick'), BS = (typeof BASIC_STROKES!=='undefined' ? BASIC_STROKES : []);
-  [['Tất cả',()=>BS.map(x=>x.id)],['Bỏ chọn',()=>[]], ...[...new Set(BS.map(x=>x.nhom))].map(g=>[g,()=>BS.filter(x=>x.nhom===g).map(x=>x.id)])]
-    .forEach(([label,fn])=>{ const b=document.createElement('button'); b.className='small-btn'; b.textContent=label; b.onclick=()=>{ cfg.k.stroke.sel=fn(); renderChips(); schedule(); }; sq.appendChild(b); });
+  [['Bỏ chọn hết',()=>[]],['Tất cả',()=>BS.map(x=>x.id)], ...[...new Set(BS.map(x=>x.nhom))].map(g=>[g,()=>BS.filter(x=>x.nhom===g).map(x=>x.id)])]
+    .forEach(([label,fn])=>{ const b=document.createElement('button'); b.textContent=label; b.onclick=()=>{ cfg.k.stroke.sel=fn(); renderChips(); schedule(); }; sq.appendChild(b); });
   // nút chọn nhanh chữ cái
   const q = $('letterQuick'), L = cfg.k;
-  const quick = [['Tất cả',()=>LETTERS],['Bỏ chọn',()=>[]],['Nguyên âm',()=>VOWELS],['Phụ âm',()=>LETTERS.filter(x=>!VOWELS.includes(x))],
+  const quick = [['Bỏ chọn hết',()=>[]],['Tất cả',()=>LETTERS],['Nguyên âm',()=>VOWELS],['Phụ âm',()=>LETTERS.filter(x=>!VOWELS.includes(x))],
     ...LETTER_GROUPS.map(g=>[g.name, ()=>g.items])];
-  quick.forEach(([label,fn])=>{ const b=document.createElement('button'); b.className='small-btn'; b.textContent=label;
+  quick.forEach(([label,fn])=>{ const b=document.createElement('button'); b.textContent=label;
     b.onclick=()=>{ cfg.k.letter.letters=[...fn()]; renderChips(); schedule(); }; q.appendChild(b); });
   document.querySelectorAll('[data-nq]').forEach(b=>b.addEventListener('click', ()=>{
     const v=b.dataset.nq; let arr=[];
@@ -3295,7 +3435,6 @@ function bindKind(){
     cfg.k.number.nums=arr; renderChips(); schedule(); }));
   $('btnNewReview').addEventListener('click', ()=>{ cfg.k.review.exSeed++; schedule(); toast('Đã tạo đề mới.'); });
   $('btnNewEx').addEventListener('click', ()=>{ ko().exSeed++; schedule(); toast('Đã tạo đề mới.'); });
-  $('exLevelSeg').querySelectorAll('button').forEach(b=>b.addEventListener('click', ()=>{ const EK = EX_KINDS[cfg.kind]; if(EK){ ko().exTypes=[...EK.preset[b.dataset.v]]; renderChips(); schedule(); } }));
   $('btnNewMath').addEventListener('click', ()=>{ cfg.k.number.seed++; schedule(); toast('Đã tạo đề mới.'); });
   // vần
   const gs = $('rhymeGroup'); RHYMES.forEach((g,i)=>{ const o=document.createElement('option'); o.value=i; o.textContent=g.name+' ('+g.items.length+')'; gs.appendChild(o); });
@@ -3326,18 +3465,125 @@ function bindKind(){
   sm.addEventListener('input', ()=>{ if(sm.value==='') return; const x=SAMPLES[+sm.value]; cfg.text = x.text; $('text').value = cfg.text; sm.value=''; schedule(); });
 }
 
-/* ===== Kéo đổi độ rộng thanh bên ===== */
-const SIDE_MIN = 270, SIDE_MAX = 640;
-function applySideW(){ cfg.sideW = Math.max(SIDE_MIN, Math.min(SIDE_MAX, +cfg.sideW||360, window.innerWidth-360)); document.querySelector('.app').style.setProperty('--sideW', cfg.sideW+'px'); }
-function bindResizer(){
-  const r = $('resizer');
-  r.addEventListener('pointerdown', e=>{
-    e.preventDefault(); r.setPointerCapture(e.pointerId); r.classList.add('drag'); document.body.classList.add('resizing');
-    const move = ev=>{ cfg.sideW = ev.clientX; applySideW(); schedule(); };
-    const up = ()=>{ r.classList.remove('drag'); document.body.classList.remove('resizing'); r.removeEventListener('pointermove',move); r.removeEventListener('pointerup',up); r.removeEventListener('pointercancel',up); save(); };
-    r.addEventListener('pointermove', move); r.addEventListener('pointerup', up); r.addEventListener('pointercancel', up);
-  });
-  r.addEventListener('dblclick', ()=>{ cfg.sideW=360; applySideW(); schedule(); });
+/* ===================== TRANG ĐẦU & BÀN SOẠN 4 BƯỚC ===================== */
+const STEP = {cur: 0, page: 0, zoom: 1, seek: false};
+/* Trang đầu tiên có bài tập, để bước 2 xem thấy ngay bài vừa chọn */
+const exPage = () => Math.max(0, layout.pages.findIndex(p=>p.some(r=>r.kind==='heading' && /^([^\p{L}\d]|Bài tập)/u.test(r.text||''))));
+const STEP1 = {stroke: ['Chọn nét','Bé tập những nét nào?'], letter: ['Chọn chữ','Bé tập những chữ nào?'], rhyme: ['Chọn vần','Bé tập những vần nào?'],
+  text: ['Chọn bài','Bé viết câu hay bài thơ nào?'], number: ['Chọn số','Bé tập những số nào?'], review: ['Chọn phần','Tuần này bé ôn những gì?']};
+const stepNames = () => [STEP1[cfg.kind][0], 'Bài tập', 'Trang giấy', 'In phiếu'];
+function renderSteps(){
+  const n = stepNames();
+  [...$('stepTabs').children].forEach((b,i)=>{ b.textContent = `${i+1}. ${n[i]}`; i===STEP.cur ? b.setAttribute('aria-current','step') : b.removeAttribute('aria-current'); });
+  document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on', +p.dataset.step===STEP.cur));
+  $('h0').textContent = STEP1[cfg.kind][1];
+  $('h1').textContent = cfg.kind==='review' ? 'Bài ôn khó cỡ nào?' : cfg.kind==='number' ? 'Thêm bài toán cho bé?' : 'Thêm bài tập cho bé?';
+  $('stepBack').textContent = STEP.cur ? 'Quay lại' : 'Trang đầu';
+  $('stepNext').hidden = $('stepSkip').hidden = STEP.cur===3;
+  $('fPdf').hidden = $('fPrint').hidden = STEP.cur!==3;
+  $('stepNext').textContent = 'Tiếp: ' + (n[STEP.cur+1]||'');
+}
+function setStep(i, focus=true){
+  const moved = i!==STEP.cur;
+  STEP.cur = Math.max(0, Math.min(3, i)); renderSteps(); $('pbody').scrollTop = 0;
+  if(STEP.cur===1){ STEP.seek = true; renderPreview(); }
+  if(focus) document.querySelector(`.pane[data-step="${STEP.cur}"] h1`).focus({preventScroll: true});
+  if(moved && innerWidth<=820 && scrollY>0) $('aside').scrollIntoView();
+}
+/* Thẻ chọn mức độ, loại giấy */
+function cardBtns(el, n, list){
+  el.style.setProperty('--n', n); el.innerHTML = '';
+  for(const x of list){ const b = document.createElement('button'); b.className = x.on ? 'on' : ''; b.setAttribute('aria-pressed', String(!!x.on));
+    b.innerHTML = `<b>${esc(x.label)}</b>${x.hint ? `<span>${esc(x.hint)}</span>` : ''}`; b.onclick = ()=>{ x.pick(); if(STEP.cur===1) STEP.seek = true; syncKind(); schedule(); }; el.appendChild(b); }
+}
+function renderCards(){
+  const k = cfg.kind, o = ko(), LV = [['de','Dễ'],['vua','Vừa'],['kho','Khó']];
+  if(k==='number'){
+    cardBtns($('lvlCards'), 3, [{label: 'Không cần', hint: 'Chỉ tô số', on: !o.math, pick: ()=>{ o.math = false; }},
+      ...['5','10','20','100','1000'].map(r=>({label: 'Phạm vi ' + r, hint: {5:'Mẫu giáo',10:'Đầu lớp 1',20:'Lớp 1',100:'Lớp 1, lớp 2',1000:'Lớp 2, lớp 3'}[r], on: o.math && String(o.range)===r, pick: ()=>{ o.math = true; o.range = r; }}))]);
+    $('mathBox').hidden = !o.math;
+  } else if(k==='review'){
+    const H = {de:'Nhận biết, nối, khoanh', vua:'Điền, sắp xếp', kho:'Nhớ và tự viết'};
+    cardBtns($('lvlCards'), 3, LV.map(([v,label])=>({label, hint: H[v], on: o.exLevel===v, pick: ()=>{ o.exLevel = v; }})));
+  } else {
+    const EK = EX_KINDS[k], name = id => (EK.types.find(t=>t[0]===id)||['',''])[1];
+    const hint = v => { const s = EK.preset[v].slice(0,2).map(name).filter(Boolean); return s.map((x,i)=> i ? x.charAt(0).toLowerCase()+x.slice(1) : x).join(', '); };
+    const off = o.exLayout==='trace';
+    cardBtns($('lvlCards'), 2, [{label: 'Không cần', hint: k==='stroke' ? 'Chỉ tô nét' : 'Chỉ tô chữ', on: off, pick: ()=>{ o.exLayout = 'trace'; }},
+      ...LV.map(([v,label])=>({label, hint: hint(v), on: !off && o.exLevel===v, pick: ()=>{ if(off) o.exLayout = 'both'; o.exLevel = v; o.exTypes = [...EK.preset[v]]; }}))]);
+    $('exBox').hidden = off;
+  }
+  const P = [['oli4','Vở 4 ô li','Như vở lớp 1'],['oli5','Vở 5 ô li','Ô cao hơn'],['blank','Giấy trắng','Không dòng kẻ']];
+  const more = {lines3: ['lines3','Kẻ 3 dòng','Kiểu vở tiếng Anh'], lines: ['lines','Kẻ ngang','Một dòng kẻ']}[cfg.paper]; if(more) P.push(more);
+  cardBtns($('paperCards'), P.length, P.map(([v,label,hint])=>({label, hint, on: cfg.paper===v, pick: ()=>{ cfg.paper = v; $('paper').value = v; }})));
+}
+/* Hình nhỏ của nét cơ bản trên nút chọn */
+function strokeIcon(x){
+  // cung elip ['E', cx, cy, rx, ry, góc đầu, góc cuối] đổi thành chuỗi điểm
+  const path = x.path.flatMap(c=>{ if(c[0]!=='E') return [c]; const [,cx,cy,rx,ry,a0=0,a1=360] = c, n = 28;
+    return Array.from({length: n+1}, (_,i)=>{ const a = (a0+(a1-a0)*i/n)*Math.PI/180; return [i?'L':'M', cx+rx*Math.cos(a), cy+ry*Math.sin(a)]; }); });
+  const pts = []; for(const c of path) for(let i=1;i+1<c.length;i+=2) pts.push([c[i], c[i+1]]);
+  const X = pts.map(p=>p[0]), Y = pts.map(p=>p[1]), x0 = Math.min(...X), x1 = Math.max(...X), y0 = Math.min(...Y), y1 = Math.max(...Y);
+  const s = Math.max(x1-x0, y1-y0, 2), cx = (x0+x1)/2, cy = (y0+y1)/2, f = n => +n.toFixed(3);
+  const d = path.map(c=>c[0] + c.slice(1).map((v,i)=> f(i%2 ? -v : v)).join(' ')).join('');
+  return `<svg viewBox="${f(cx-s*.6)} ${f(-cy-s*.6)} ${f(s*1.2)} ${f(s*1.2)}" fill="none" stroke="currentColor" stroke-width="${f(s*.075)}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+}
+/* Chuyển màn hình; dùng #soan để nút Quay lại của trình duyệt về được trang đầu */
+function setScreen(name){
+  if(document.body.dataset.screen===name) return;
+  document.body.dataset.screen = name;
+  if(name==='home') renderHome(); else { window.scrollTo(0,0); renderPreview(); }
+}
+function showStudio(step){ if(step!=null){ STEP.page = 0; } setScreen('studio'); if(step!=null) setStep(step); if(location.hash!=='#soan') try{ history.pushState(null, '', '#soan'); }catch(e){} }
+function showHome(){ bigView(false); if(location.hash==='#soan') try{ history.pushState(null, '', location.pathname + location.search); }catch(e){} setScreen('home'); }
+async function startKind(v){
+  const cur = getCur();
+  if(v===cfg.kind && !cur.id){ showStudio(0); return; }
+  if(await switchKind(v, true)) showStudio(0);
+}
+async function renderHome(){
+  const works = (await dbAll('works')).sort((a,b)=>b.updated-a.updated), cur = getCur(), box = $('mine'), items = [];
+  if(!cur.id && isDirty() && layout) items.push(`<button data-go="draft"><img src="${makeThumb()}" alt=""><span class="mi"><b>${esc(defaultName())}</b><small class="warn">Đang làm dở, chưa lưu</small></span></button>`);
+  for(const w of works.slice(0, 4-items.length)) items.push(`<button data-go="${w.id}"><img src="${w.thumb||''}" alt=""><span class="mi"><b>${esc(w.name)}</b><small>${kName(w.kind)}, ${w.pages||'?'} trang</small>${w.id===cur.id && isDirty() ? '<small class="warn">Có thay đổi chưa lưu</small>' : `<small>${fmtDay(w.updated)}</small>`}</span></button>`);
+  box.className = items.length ? 'mine' : ''; box.innerHTML = items.length ? items.join('') : '<p class="mine-empty">Chưa có phiếu nào. Chọn một phần ở trên để làm phiếu đầu tiên.</p>';
+  $('btnAllWorks').textContent = works.length>4 ? `Xem tất cả ${works.length} phiếu` : 'Xem tất cả'; $('btnAllWorks').hidden = false;
+}
+const fmtDay = t => { const a = new Date(t), b = new Date(), d = Math.round((new Date(b.getFullYear(),b.getMonth(),b.getDate()) - new Date(a.getFullYear(),a.getMonth(),a.getDate()))/864e5);
+  return d===0 ? 'Hôm nay ' + hhmm(t) : d===1 ? 'Hôm qua' : fmtDate(t).split(' ')[0]; };
+/* Xem lớn */
+function bigView(on){ $('stage').classList.toggle('big', on); STEP.zoom = 1; if(document.body.dataset.screen==='studio'){ renderPreview(); if(on){ $('preview').scrollTop = 0; $('btnSmall').focus(); } } }
+function setZoom(z){ STEP.zoom = Math.max(0.3, Math.min(2.5, z)); renderPreview(); }
+function goPage(d){ STEP.page = Math.max(0, Math.min(layout.pages.length-1, STEP.page + d)); renderPreview(); }
+const HELP = `<ol><li>Chọn phần bé cần tập ở trang đầu.</li><li>Đi lần lượt 4 bước, hoặc bấm <b>In luôn</b> để bỏ qua.</li><li>Bấm <b>Lưu phiếu</b> để lần sau mở lại, hoặc bật <b>Tự lưu</b>.</li><li>Khi in, chọn khổ <b>A4</b> và tỉ lệ <b>100%</b> để ô li đúng cỡ.</li></ol>
+<ul><li>Bấm vào chữ mẫu trên phiếu để xem to cách viết chữ đó.</li><li>Phiếu chỉ nằm trên máy này. Vào <b>Phiếu của tôi</b>, bấm <b>Sao lưu ra file</b> để giữ thêm một bản hoặc chuyển máy.</li></ul>`;
+function bindScreens(){
+  $('hkRhyme').textContent = `${RHYMES.reduce((n,g)=>n+g.items.length,0)} vần kèm tiếng, từ`;
+  $('hkText').textContent = `${SAMPLES.length} bài có sẵn hoặc tự gõ`;
+  [...$('stepTabs').children].forEach((b,i)=>b.addEventListener('click', ()=>setStep(i)));
+  $('stepNext').onclick = ()=>setStep(STEP.cur+1); $('stepSkip').onclick = ()=>setStep(3);
+  $('stepBack').onclick = ()=> STEP.cur ? setStep(STEP.cur-1) : showHome();
+  $('btnHome').onclick = showHome; $('fPdf').onclick = ()=>$('btnPdf').click(); $('fPrint').onclick = ()=>$('btnPrint').click();
+  $('btnAllWorks').onclick = ()=>openLib('works'); $('btnHomeBundle').onclick = ()=>openLib('bundle');
+  $('btnHelp').onclick = ()=>modal({title: 'Cách dùng', msg: HELP + `<span class="hint">Tập Viết, bản ${APP_VERSION}</span>`, buttons: [['Đã hiểu','ok','primary']]});
+  $('mine').addEventListener('click', e=>{ const g = e.target.closest('[data-go]')?.dataset.go; if(!g) return; g==='draft' ? showStudio(0) : openWork(g); });
+  $('pgPrev').onclick = ()=>goPage(-1); $('pgNext').onclick = ()=>goPage(1);
+  $('btnBig').onclick = ()=>bigView(true); $('btnSmall').onclick = ()=>{ bigView(false); $('btnBig').focus(); };
+  $('zIn').onclick = ()=>setZoom(STEP.zoom*1.2); $('zOut').onclick = ()=>setZoom(STEP.zoom/1.2);
+  $('zFit').onclick = ()=>{ STEP.zoom = 1; renderPreview(); const h = $('preview').clientHeight - 80, c = $('preview').querySelector('canvas'); setZoom(h/parseFloat(c.style.height)); };
+  $('btnToBundle').onclick = async ()=>{
+    if((!getCur().id || isDirty()) && !await saveWork(false)) return;
+    const b = await ensureBundle(), id = getCur().id; if(!b.items.some(i=>i.wid===id)) await addToBundle([id]); openLib('bundle'); };
+  document.addEventListener('keydown', e=>{ if(e.key==='Escape' && $('stage').classList.contains('big') && $('zoom').hidden && $('mdBack').hidden && $('lib').hidden) bigView(false); });
+  window.addEventListener('popstate', ()=>{ if(location.hash==='#soan') setScreen('studio'); else { bigView(false); setScreen('home'); } });
+  // kéo đổi độ rộng phần xem trước
+  const r = $('resizer'), cols = document.querySelector('.cols');
+  const apply = w => { let v = w; if(v) v = Math.max(300, Math.min(innerWidth*0.62, v)); v ? cols.style.setProperty('--pv', v+'px') : cols.style.removeProperty('--pv'); try{ v ? localStorage.setItem('tapviet.pv', v) : localStorage.removeItem('tapviet.pv'); }catch(e){} };
+  try{ const v = +localStorage.getItem('tapviet.pv'); if(v) apply(v); }catch(e){}
+  r.addEventListener('pointerdown', e=>{ e.preventDefault(); r.setPointerCapture(e.pointerId); r.classList.add('drag'); document.body.classList.add('resizing');
+    const move = ev=>{ apply(innerWidth - ev.clientX - 42); renderPreview(); };
+    const up = ()=>{ r.classList.remove('drag'); document.body.classList.remove('resizing'); r.removeEventListener('pointermove',move); r.removeEventListener('pointerup',up); r.removeEventListener('pointercancel',up); };
+    r.addEventListener('pointermove', move); r.addEventListener('pointerup', up); r.addEventListener('pointercancel', up); });
+  r.addEventListener('dblclick', ()=>{ apply(0); renderPreview(); });
 }
 
 /* ===== Tóm tắt cài đặt hiện trên tiêu đề mỗi thẻ khi thu gọn ===== */
@@ -3359,7 +3605,7 @@ const SUMMARY = {
   tlayout: () => `${cfg.model?'Có dòng mẫu · ':''}${cfg.repeat} dòng tô · ${cfg.blankAfter} dòng tự viết`,
   mode: () => (cfg.mode==='dash' ? 'Nét đứt' : 'Chữ mờ') + (cfg.startDot ? ' · chấm đặt bút' : '') + (cfg.strokeGuide ? ' · hướng nét' : ''),
   font: () => fontOf(cfg.font).name + (cfg.autoFit ? ' · tự khớp ô li' : ` · ${cfg.pt} pt`),
-  paper: () => { const P={oli4:'Vở 4 ô li', oli5:'Vở 5 ô li', lines3:'Kẻ 3 dòng', lines:'Kẻ ngang', blank:'Giấy trắng'}[cfg.paper]; return `${P} · li ${cfg.li} mm · gáy ${cfg.marginL} mm${cfg.duplex?' · 2 mặt':''}`; },
+  paper: () => { const P={oli4:'Vở 4 ô li', oli5:'Vở 5 ô li', lines3:'Kẻ 3 dòng', lines:'Kẻ ngang', blank:'Giấy trắng'}[cfg.paper]; return `${P}, ô li ${String(cfg.li).replace('.',',')} mm, lề ${cfg.marginL} mm`; },
   head: () => { const t=(typeof effTitle==='function' ? effTitle() : cfg.title)||''; return (t ? '“'+t+'”' : 'Không tiêu đề') + (cfg.header ? ' · có dòng họ tên' : ''); },
 };
 function updateSummaries(){
@@ -3372,14 +3618,13 @@ function updateSummaries(){
 /* ===== Thu gọn / mở rộng các mục ===== */
 function bindCollapse(){
   document.querySelectorAll('section.coll').forEach((sec,i)=>{
-    const isContent = sec.querySelector('#strokeChips,#letterChips,#rhymeChips,#numChips,#text,#reviewInfo');
-    if(!isContent) sec.classList.add('collapsed');     // mặc định: chỉ mở mục chọn nội dung
+    sec.classList.add('collapsed');
     const h = sec.querySelector('h2');
     const tn = [...h.childNodes].find(n=>n.nodeType===3 && n.textContent.trim());
     if(tn){ const tt=document.createElement('span'); tt.className='tt'; tt.innerHTML='<span class="t1"></span><span class="sum"></span>';
       tt.firstChild.textContent = tn.textContent.trim(); h.replaceChild(tt, tn); }
     h.setAttribute('aria-expanded', String(!sec.classList.contains('collapsed')));
-    const tog = ()=>{ sec.classList.toggle('collapsed'); h.setAttribute('aria-expanded', String(!sec.classList.contains('collapsed'))); };
+    const tog = ()=>{ document.querySelectorAll('section.coll').forEach(x=>{ if(x!==sec){ x.classList.add('collapsed'); x.querySelector('h2').setAttribute('aria-expanded','false'); } }); sec.classList.toggle('collapsed'); h.setAttribute('aria-expanded', String(!sec.classList.contains('collapsed'))); };
     h.addEventListener('click', tog);
     h.addEventListener('keydown', e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); tog(); } });
   });
@@ -3421,12 +3666,13 @@ function setupPWA(){
 }
 
 (async function init(){
-  syncUI(); bind(); syncKind(); bindCollapse(); updateSummaries(); bindResizer(); applySideW(); bindZoom(); setupLibrary();
+  syncUI(); bind(); syncKind(); bindCollapse(); updateSummaries(); bindScreens(); bindZoom(); setupLibrary(); bindHist();
   await loadEmbeddedFonts();
   await loadSavedFonts(); fillFontSelect();
   await document.fonts.ready;
   setupPWA();
   renderPreview();
+  if(location.hash==='#soan') showStudio(0); else renderHome();
 })();
 </script>
 </body>

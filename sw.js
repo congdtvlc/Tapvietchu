@@ -1,5 +1,5 @@
 /* Service worker – Tập Viết. Đổi VERSION mỗi lần phát hành bản mới. */
-const VERSION = 'tapviet-v17';
+const VERSION = 'tapviet-v20';
 const SHELL = [
   './',
   './index.html',
@@ -7,11 +7,12 @@ const SHELL = [
   './data/thu-vien.js',
   './fonts/hp4.ttf', './fonts/hp4b.ttf', './fonts/hp5.ttf', './fonts/hp5b.ttf',
   './fonts/Borel-Regular.ttf', './fonts/uni0.ttf', './fonts/uni5.ttf',
-  './icons/icon-192.png',
-  './icons/icon-512.png',
-  './icons/maskable-512.png',
-  './icons/apple-touch-icon.png',
-  './icons/favicon-32.png'
+  './fonts/ui-latin-400.woff2', './fonts/ui-latin-600.woff2', './fonts/ui-latin-700.woff2', './fonts/ui-vietnamese-400.woff2', './fonts/ui-vietnamese-600.woff2', './fonts/ui-vietnamese-700.woff2',
+  './icons/app-192.png',
+  './icons/app-512.png',
+  './icons/app-maskable-512.png',
+  './icons/app-apple.png',
+  './icons/app-32.png'
 ];
 
 self.addEventListener('install', e => {
