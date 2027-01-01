@@ -1,5 +1,5 @@
 /* Service worker – Tập Viết. Đổi VERSION mỗi lần phát hành bản mới. */
-const VERSION = 'tapviet-v20';
+const VERSION = 'tapviet-v22';
 const SHELL = [
   './',
   './index.html',
@@ -16,7 +16,7 @@ const SHELL = [
 ];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)));
+  e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL.map(u => new Request(u, {cache: 'reload'})))));
 });
 
 self.addEventListener('activate', e => {
@@ -41,6 +41,17 @@ self.addEventListener('fetch', e => {
       } catch {
         return (await caches.match('./index.html')) || (await caches.match('./'));
       }
+    })());
+    return;
+  }
+  // Thông tin cài app và biểu tượng: luôn hỏi mạng trước, để đổi icon là nhận ngay
+  if (/\.webmanifest$|\/icons\//.test(new URL(req.url).pathname)) {
+    e.respondWith((async () => {
+      try {
+        const res = await fetch(req.url, {cache: 'no-cache'});
+        if (res.ok) { const c = await caches.open(VERSION); c.put(req, res.clone()); }
+        return res;
+      } catch { return (await caches.match(req, {ignoreSearch: true})) || Response.error(); }
     })());
     return;
   }

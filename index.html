@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Tạo bài tập viết chữ mờ / nét đứt trên giấy ô li A4 cho trẻ">
 <meta name="theme-color" content="#0f6b4f">
-<link rel="manifest" href="manifest.webmanifest">
+<link rel="manifest" href="manifest.webmanifest?v=22">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/app-32.png">
 <link rel="apple-touch-icon" href="icons/app-apple.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -292,6 +292,21 @@
     .cards{--n:2!important} .three{grid-template-columns:minmax(0,1fr)} .row > label{flex-basis:100%} .seg{gap:6px} .seg button{font-size:14px;padding:4px}
     .toast{bottom:84px} .lib-tabs button{padding:0 10px;font-size:14px} .b-exp{flex-wrap:wrap} .b-exp .primary{flex:1 1 100%} .bitem{grid-template-columns:30px 1fr auto} .bitem .grip{display:none} .bitem .mv{grid-column:1/-1;justify-content:flex-end}
   }
+  select{appearance:none;-webkit-appearance:none;cursor:pointer;padding-right:44px;text-overflow:ellipsis;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%230f6b4f' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3 5.500 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 16px center}
+  select:hover,input[type=text]:hover,input[type=search]:hover,input[type=number]:hover,textarea:hover{border-color:#86b09c}
+  select:focus,select:focus-visible,textarea:focus,textarea:focus-visible,input:is([type=text],[type=search],[type=number]):focus,input:is([type=text],[type=search],[type=number]):focus-visible{outline:none;border-color:var(--g)}
+  @media (forced-colors:active){ select:focus,textarea:focus,input:focus{outline:2px solid} }
+  .steps button,.steps button[aria-current="step"]{border-radius:14px 14px 0 0}
+  .quick.smp{gap:0 20px} .quick button[hidden],.quick[hidden]{display:none} .smpnew{align-items:center}
+  .ed{border:0;border-radius:20px;padding:0;width:min(620px,calc(100vw - 24px));max-height:calc(100dvh - 24px);color:var(--ink);background:#fff;box-shadow:0 20px 60px rgba(10,40,30,.35)}
+  .ed[open]{display:flex;flex-direction:column} .ed::backdrop{background:rgba(16,50,40,.5)}
+  .ed h3{margin:0;padding:22px 24px 10px;font-size:22px} .ed .in{padding:4px 24px 16px;overflow:auto;display:flex;flex-direction:column;gap:14px}
+  .ed label.f{display:flex;flex-direction:column;gap:6px;font-weight:600} .ed label.f > *{font-weight:400} .ed .two{display:grid;grid-template-columns:1fr 1fr;gap:12px} .ed .two .f input{margin-top:2px}
+  .ed textarea{min-height:150px;resize:vertical;line-height:1.6} .ed .op{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center} .ed .op input[type=radio]{width:24px;height:24px;accent-color:var(--g);margin:0}
+  .ed .err{margin:0;padding:0 24px;color:#a3241a;font-weight:600} .ed .err:empty{display:none}
+  .ed .ft{display:flex;flex-wrap:wrap;gap:8px;padding:14px 24px 20px;border-top:1px solid var(--line2)} .ed .ft .sp{flex:1} .ed .ft button{min-height:46px} .ed .lnk{border:0;background:transparent;text-decoration:underline;text-underline-offset:3px;padding:0 6px} .ed .lnk.red{color:#a3241a}
+  .ed .it{display:flex;flex-wrap:wrap;gap:2px 14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line2)} .ed .it > div{flex:1;min-width:180px} .ed .it small{display:block;color:var(--muted);font-size:14px} .ed .it button{min-height:44px} .ed [hidden]{display:none!important}
+  @media (max-width:560px){ .ed .two{grid-template-columns:1fr} .ed .in,.ed h3,.ed .ft,.ed .err{padding-left:16px;padding-right:16px} }
   .toast{width:max-content;max-width:min(560px,calc(100vw - 24px))}
   .undo{display:flex;gap:2px} .undo .pill{display:inline-flex;align-items:center;gap:7px;min-height:44px;min-width:44px;justify-content:center;padding:0 12px} .undo .pill:disabled{color:var(--muted);opacity:.55;background:transparent;cursor:default}
   @media (max-width:1240px){ .undo span{display:none} }
@@ -383,8 +398,10 @@
           <div class="blk kx k-text">
             <div class="three">
               <label>Loại<select id="sLoai"></select></label><label>Chủ đề<select id="sChude"></select></label><label>Bài có sẵn<select id="sample"></select></label></div>
+            <div class="quick plain smp"><button id="smpEdit">Sửa bài này</button><button id="smpAdd">Thêm bài mới</button><button id="smpMine" hidden></button></div>
             <label class="cap" for="text">Nội dung bé viết</label>
             <textarea id="text" spellcheck="false"></textarea>
+            <div class="quick plain smp" id="smpBar" hidden><button id="smpUpd"></button><button id="smpSave"></button></div>
             <p class="hint">Mỗi dòng gõ ở đây là một dòng luyện. Để trống một dòng nếu muốn chèn một dòng kẻ trống.</p>
           </div>
           <div class="blk kx k-number">
@@ -600,6 +617,23 @@
     <div class="md-btns" id="mdBtns"></div>
   </div>
 </div>
+<dialog class="ed" id="edBox" aria-labelledby="edT"><h3 id="edT"></h3><div class="in">
+    <label class="f">Nội dung, mỗi dòng là một dòng bé viết<textarea id="edText" spellcheck="false"></textarea></label>
+    <label class="f">Tên bài<input type="text" id="edTen" placeholder="Để trống sẽ lấy dòng đầu" autocomplete="off"></label>
+    <div class="two"><label class="f">Loại<select id="edLoai"></select><input type="text" id="edLoai2" aria-label="Tên loại mới" placeholder="Tên loại mới" hidden></label>
+      <label class="f">Chủ đề<select id="edChu"></select><input type="text" id="edChu2" aria-label="Tên chủ đề mới" placeholder="Tên chủ đề mới" hidden></label></div>
+    <details class="more" id="edDh"><summary>Câu hỏi đọc hiểu (không bắt buộc)</summary><div class="blk">
+      <label class="f">Câu hỏi<input type="text" id="edQ" placeholder="Ví dụ: Bài thơ nói về ai?" autocomplete="off"></label>
+      <p class="hint">Nhập 2 hoặc 3 lựa chọn, đánh dấu vào đáp án đúng.</p>
+      <div class="op"><input type="radio" name="edOk" value="0" aria-label="Lựa chọn 1 đúng"><input type="text" class="edOp" aria-label="Lựa chọn 1"><input type="radio" name="edOk" value="1" aria-label="Lựa chọn 2 đúng"><input type="text" class="edOp" aria-label="Lựa chọn 2"><input type="radio" name="edOk" value="2" aria-label="Lựa chọn 3 đúng"><input type="text" class="edOp" aria-label="Lựa chọn 3"></div></div></details>
+  </div><p class="err" id="edErr" role="alert"></p>
+  <div class="ft"><button class="lnk red" id="edDel"></button><span class="sp"></span><button id="edNo">Huỷ</button><button class="primary" id="edOk">Lưu bài</button></div></dialog>
+<dialog class="ed" id="mgBox" aria-labelledby="mgT"><h3 id="mgT">Bài bạn đã thêm, đã sửa</h3><div class="in"><div id="mgList"></div>
+    <p class="hint">Các bài này chỉ nằm trên máy này. File sao lưu trong Phiếu của tôi có kèm chúng.</p>
+    <details class="more" id="mgShare"><summary>Chép cho thư viện chung (dành cho người quản lý app)</summary><div class="blk">
+      <p class="hint">Dán từng đoạn vào file <b>data/thu-vien.js</b> trên GitHub, đúng chỗ ghi ở đầu đoạn. Sau đó đổi VERSION trong sw.js.</p>
+      <textarea id="mgCode" readonly spellcheck="false" aria-label="Đoạn để dán" style="font:13px/1.5 Consolas,monospace"></textarea><button id="mgCopy" class="primary">Chép</button></div></details></div>
+  <div class="ft"><button id="mgAdd">Thêm bài mới</button><span class="sp"></span><button class="primary" id="mgNo">Đóng</button></div></dialog>
 <div class="updbar" id="updBar" hidden><span>Đã có phiên bản mới.</span><button id="btnUpdate" class="primary">Tải lại</button></div>
 
 <script src="data/thu-vien.js"></script>
@@ -645,7 +679,7 @@ const DEFAULTS = {
 const STORE_KEY = 'tapviet.v1', DEF_KEY = 'tapviet.mydefaults';
 let cfg = {...DEFAULTS};
 /* Cài đặt mặc định của người dùng (chỉ phần cài đặt, không gồm nội dung) */
-const TOP_CONTENT = ['text','title','titleAuto','tt','kind','sideW','view','sLoai','sChude'];
+const TOP_CONTENT = ['text','title','titleAuto','tt','kind','sideW','view','sLoai','sChude','smp'];
 const K_CONTENT = ['letters','sel','nums','custom','seed','group','exSeed','history','week'];
 function settingsOnly(c){
   const o = JSON.parse(JSON.stringify(c));
@@ -1006,7 +1040,9 @@ function rdp(p, eps){
 
 /* ===== Tiêu đề tự động theo nội dung ===== */
 const listStr = (arr, n=8) => arr.length > n ? arr.slice(0,n).join(' – ')+' …' : arr.join(' – ');
-function currentSample(){ return (typeof SAMPLES!=='undefined' ? SAMPLES : []).find(x=>x.text.trim()===cfg.text.trim()); }
+/* Bài khớp với nội dung đang viết. Phiếu cũ vẫn nhận ra bài của nó dù thư viện đã sửa hay xoá bài đó. */
+function currentSample(){ const t = cfg.text.trim(), hit = x=>x.text.trim()===t; if(!t) return undefined;
+  return cfg.smp && hit(cfg.smp) ? cfg.smp : SAMPLES.find(hit) || SAMPLE_BASE.find(hit); }
 function autoTitle(){
   const k = cfg.k;
   switch(cfg.kind){
@@ -1589,6 +1625,24 @@ for(const l of dataLines(typeof TUC_NGU_VE_DATA!=='undefined' && TUC_NGU_VE_DATA
 const DOC_HIEU = {};
 for(const l of dataLines(typeof DOC_HIEU_DATA!=='undefined' && DOC_HIEU_DATA)){ const [ten,q,op] = l.split('|').map(x=>x.trim()); if(!op) continue;
   DOC_HIEU[ten] = {q, opts: op.split(';').map(x=>x.trim()).filter(Boolean).map(x=>({label: x.replace('✓','').trim(), ok: x.includes('✓')}))}; }
+
+/* ===== Bài mẫu người dùng thêm / sửa: lưu trên máy, chồng lên thư viện gốc =====
+   add: bài mới; edit: bài gốc đã sửa, khoá là tên gốc */
+const SMP_KEY = 'tapviet.samples', SAMPLE_BASE = SAMPLES.map(x=>({...x}));
+function smpStore(){ let o = null; try{ o = JSON.parse(localStorage.getItem(SMP_KEY)||'null'); }catch(e){} return {v:1, add: (o&&o.add)||[], edit: (o&&o.edit)||{}}; }
+function smpWrite(st){ localStorage.setItem(SMP_KEY, JSON.stringify(st)); smpApply(); }
+const dhSame = (a,b) => JSON.stringify(a||null)===JSON.stringify(b||null);
+function smpApply(){
+  const st = smpStore(), base = new Map(SAMPLE_BASE.map(x=>[x.ten, x]));
+  SAMPLES.length = 0;
+  for(const b of SAMPLE_BASE){ const e = st.edit[b.ten];
+    SAMPLES.push(e ? {loai: e.loai, chude: e.chude, ten: e.ten, text: e.text, orig: b.ten, loai0: b.loai, dh: e.dh || null} : {...b}); }
+  // bài gốc đã bị bỏ khỏi thư viện: giữ bản sửa như bài của người dùng
+  for(const [k,e] of Object.entries(st.edit)) if(!base.has(k)) SAMPLES.push({...e, id: 'e:'+k});
+  // bài của tôi; bài đã được đưa vào thư viện chung thì không hiện hai lần
+  for(const a of st.add){ const b = base.get(a.ten); if(b && b.text.trim()===a.text.trim() && (!a.dh || dhSame(a.dh, DOC_HIEU[b.ten]))) continue; SAMPLES.push({...a}); }
+}
+smpApply();
 const STOP = new Set(['và','là','có','như','mà','nó','thì','của','cho','một','những','các','lại','ra','đi','đến','với','ai','gì','nào','này','kia','ơi','mới','đã','sẽ','không','chẳng','cũng','rằng','tuy','nhưng','khi']);
 const clean = w => w.replace(/[.,!?;:"“”()…]/g,'');
 function textLines(){ return cfg.text.replace(/\r/g,'').split('\n').map(s=>s.trim()).filter(Boolean); }
@@ -1738,7 +1792,8 @@ const EXGEN_T = {
   },
   T9(G,o,lines,rand,A){                                  // Đọc hiểu
     const sm = currentSample(); let q, opts;
-    if(sm && DOC_HIEU[sm.ten]){ q = DOC_HIEU[sm.ten].q; opts = DOC_HIEU[sm.ten].opts.map(x=>({...x})); }
+    const dh = sm && (sm.dh || (!sm.id && DOC_HIEU[sm.orig || sm.ten]));
+    if(dh){ q = dh.q; opts = dh.opts.map(x=>({...x})); }
     else {
       const words = [...new Set(lines.flatMap(s=>s.split(' ')).map(w=>clean(w).toLowerCase()).filter(w=>w.length>=2 && !STOP.has(w)))];
       if(!words.length) return [];
@@ -1879,7 +1934,7 @@ const EXGEN_R = {
     if(o.exLevel!=='de' && typeof SAMPLES!=='undefined'){
       const vs = pool.map(e=>stripTone(e.v));
       const fits = s => textWidthMM(s.split(' ').join('  /  '), G.font.fam, G.fontMM, +cfg.spacing) <= G.maxW;
-      const lines = SAMPLES.filter(x=>x.loai==='Câu ngắn cho bé').flatMap(x=>x.text.split('\n')).map(s=>s.trim()).filter(s=>{ const n=s.split(' ').length; return n>=3 && n<=5 && fits(s); });
+      const lines = SAMPLES.filter(x=>!x.id && (x.loai0||x.loai)==='Câu ngắn cho bé').flatMap(x=>x.text.split('\n')).map(s=>s.trim()).filter(s=>{ const n=s.split(' ').length; return n>=3 && n<=5 && fits(s); });
       const pref = lines.filter(s=>s.split(' ').some(wd=>vs.some(v=>stripTone(wd).toLowerCase().endsWith(v))));
       const chosen = shuffle(pref.length>=2 ? pref : lines, rand).slice(0, Math.max(1, Math.ceil(o.exCount/2)));
       if(chosen.length){
@@ -2635,7 +2690,7 @@ async function addUserFonts(files){
 }
 
 /* ===================== TỦ BÀI (phiếu đã lưu) & TẬP PHIẾU ===================== */
-const APP_VERSION = 'v20';
+const APP_VERSION = 'v22';
 const KIND_INFO = {stroke:['Luyện nét','--c-stroke'], letter:['Chữ cái','--c-letter'], rhyme:['Vần','--c-rhyme'],
   text:['Câu, bài thơ','--c-text'], number:['Chữ số','--c-number'], review:['Ôn tập','--c-review']};
 const kColor = k => `var(${(KIND_INFO[k]||[])[1]||'--c-page'})`;
@@ -2672,9 +2727,9 @@ function getCur(){ try{ return JSON.parse(localStorage.getItem(CUR_KEY)||'null')
 function setCur(o){ try{ localStorage.setItem(CUR_KEY, JSON.stringify({...o, v:2})); }catch(e){} updateWorkBar(); }
 /* Chữ ký để so "đã sửa chưa": chỉ gồm phần thuộc chế độ đang soạn, bỏ lịch sử nội bộ app tự ghi khi vẽ */
 function sig(c){
-  const o = {...c, tt: {[c.kind]: (c.tt||{})[c.kind]}}; delete o.sLoai; delete o.sChude; delete o.sideW; delete o.view;
+  const o = {...c, tt: {[c.kind]: (c.tt||{})[c.kind]}}; delete o.sLoai; delete o.sChude; delete o.smp; delete o.sideW; delete o.view;
   if(c.kind!=='review') o.k = {[c.kind]: (c.k||{})[c.kind]};
-  if(c.kind!=='text') delete o.text;
+  if(c.kind!=='text') delete o.text; else if(c.smp && c.smp.text.trim()===(c.text||'').trim()) o.smp = [c.smp.ten, c.smp.loai, c.smp.chude, c.smp.dh];
   return JSON.stringify(o, (k,v)=> k==='history' ? undefined : v);
 }
 const isDirty = () => { const c=getCur(); return c.snap!=null && c.snap !== sig(snapshot()); };
@@ -3147,11 +3202,12 @@ async function exportBundle(kind){
 
 /* Sao lưu / nhập */
 async function exportBackup(){
-  const data = {app: 'tap-viet', v: 1, exported: new Date().toISOString(), works: await dbAll('works'), bundles: await dbAll('bundles')};
-  if(!data.works.length) return toast('Phiếu của tôi đang trống, chưa có gì để sao lưu.');
+  const data = {app: 'tap-viet', v: 1, exported: new Date().toISOString(), works: await dbAll('works'), bundles: await dbAll('bundles'), samples: smpStore()};
+  const ns = data.samples.add.length + Object.keys(data.samples.edit).length;
+  if(!data.works.length && !ns) return toast('Phiếu của tôi đang trống, chưa có gì để sao lưu.');
   const d = new Date(), p = n=>String(n).padStart(2,'0');
   download(new Blob([JSON.stringify(data)], {type: 'application/json'}), `tap-viet-sao-luu-${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}.tapviet`);
-  toast(`Đã sao lưu ${data.works.length} phiếu và ${data.bundles.length} tập in chung.`);
+  toast(`Đã sao lưu ${data.works.length} phiếu, ${data.bundles.length} tập in chung${ns ? ` và ${ns} bài mẫu` : ''}.`);
 }
 async function importBackup(file){
   let data; try{ data = JSON.parse(await file.text()); }catch(e){ return toast('File không đúng định dạng sao lưu của Tập Viết.'); }
@@ -3159,8 +3215,14 @@ async function importBackup(file){
   let nw = 0, nb = 0;
   for(const w of data.works){ if(!w.id || !w.cfg) continue; let ex = await dbGet('works', w.id); if(ex?.deleted){ await restoreWork(w.id, true); nw++; ex = await dbGet('works', w.id); if((ex.updated||0) < (w.updated||0)) await dbPut('works', w); continue; } if(!ex || (ex.updated||0) < (w.updated||0)){ await dbPut('works', w); nw++; } }
   for(const b of (data.bundles||[])){ if(!b.id || !Array.isArray(b.items)) continue; const ex = await dbGet('bundles', b.id); if(!ex || (ex.updated||0) < (b.updated||0)){ await dbPut('bundles', b); nb++; } }
+  let ns = 0;
+  if(data.samples){ const st = smpStore(), okS = x => x && typeof x.ten==='string' && typeof x.text==='string' && x.text.trim() && typeof x.loai==='string' && typeof x.chude==='string' && (!x.dh || (typeof x.dh.q==='string' && Array.isArray(x.dh.opts) && x.dh.opts.every(o=>o && typeof o.label==='string')));
+    for(const a of (Array.isArray(data.samples.add) ? data.samples.add : [])){ if(!okS(a) || typeof a.id!=='string') continue; const i = st.add.findIndex(x=>x.id===a.id);
+      if(i<0){ if(st.add.some(x=>x.ten===a.ten && x.text===a.text)) continue; st.add.push(a); ns++; } else if((st.add[i].updated||0) < (a.updated||0)){ st.add[i] = a; ns++; } }
+    for(const [k,a] of Object.entries(data.samples.edit||{})) if(okS(a) && (!st.edit[k] || (st.edit[k].updated||0) < (a.updated||0))){ st.edit[k] = a; ns++; }
+    if(ns) try{ smpWrite(st); smpChanged(); }catch(e){ ns = 0; } }
   LIB.bundle = null; PLAN_CACHE.clear();
-  toast(`Đã nhập ${nw} phiếu và ${nb} tập in chung.`); refreshLib();
+  toast(`Đã nhập ${nw} phiếu, ${nb} tập in chung${ns ? ` và ${ns} bài mẫu` : ''}.`); refreshLib();
 }
 
 /* --- Giao diện Phiếu của tôi --- */
@@ -3452,17 +3514,157 @@ function bindKind(){
   const sl = $('sLoai'), sc = $('sChude'), sm = $('sample');
   const opt = (sel, v, label) => { const o=document.createElement('option'); o.value=v; o.textContent=label; sel.appendChild(o); };
   const uniq = arr => [...new Set(arr)];
-  const fillLoai = () => { sl.innerHTML=''; opt(sl,'','Tất cả loại'); uniq(SAMPLES.map(x=>x.loai)).forEach(l=>opt(sl,l,l+' ('+SAMPLES.filter(x=>x.loai===l).length+')')); sl.value = cfg.sLoai||''; };
+  const mine = () => SAMPLES.filter(x=>x.id), inLoai = x => !cfg.sLoai || (cfg.sLoai==='@mine' ? !!x.id : x.loai===cfg.sLoai);
+  const fillLoai = () => { sl.innerHTML=''; opt(sl,'','Tất cả loại'); if(mine().length) opt(sl,'@mine',`Bài của tôi (${mine().length})`);
+    uniq(SAMPLES.map(x=>x.loai)).forEach(l=>opt(sl,l,l+' ('+SAMPLES.filter(x=>x.loai===l).length+')'));
+    if(![...sl.options].some(o=>o.value===cfg.sLoai)) cfg.sLoai=''; sl.value = cfg.sLoai||''; };
   const fillChude = () => { sc.innerHTML=''; opt(sc,'','Tất cả chủ đề');
-    const list = SAMPLES.filter(x=>!cfg.sLoai || x.loai===cfg.sLoai);
+    const list = SAMPLES.filter(inLoai);
     uniq(list.map(x=>x.chude)).forEach(c=>opt(sc,c,c+' ('+list.filter(x=>x.chude===c).length+')'));
     if(![...sc.options].some(o=>o.value===cfg.sChude)) cfg.sChude=''; sc.value = cfg.sChude||''; };
-  const fillBai = () => { sm.innerHTML=''; opt(sm,'','— Chọn bài —');
-    SAMPLES.forEach((x,i)=>{ if((!cfg.sLoai || x.loai===cfg.sLoai) && (!cfg.sChude || x.chude===cfg.sChude)) opt(sm,i,(cfg.sLoai?'':x.loai+' · ')+x.ten); }); };
-  fillLoai(); fillChude(); fillBai();
-  sl.addEventListener('input', ()=>{ cfg.sLoai=sl.value; cfg.sChude=''; fillChude(); fillBai(); save(); });
-  sc.addEventListener('input', ()=>{ cfg.sChude=sc.value; fillBai(); save(); });
-  sm.addEventListener('input', ()=>{ if(sm.value==='') return; const x=SAMPLES[+sm.value]; cfg.text = x.text; $('text').value = cfg.text; sm.value=''; schedule(); });
+  const fillBai = () => { sm.innerHTML=''; opt(sm,'','Chọn bài');
+    const show = SAMPLES.map((x,i)=>[x,i]).filter(([x])=>inLoai(x) && (!cfg.sChude || x.chude===cfg.sChude)), my = show.filter(([x])=>x.id);
+    const name = x => (cfg.sLoai||x.id ? '' : x.loai+' · ')+x.ten+(x.orig ? ' (đã sửa)' : '');
+    let box = sm; if(my.length && my.length<show.length){ box = document.createElement('optgroup'); box.label = 'Bài của tôi'; sm.appendChild(box); }
+    my.forEach(([x,i])=>opt(box,i,name(x)));
+    if(box!==sm){ box = document.createElement('optgroup'); box.label = 'Thư viện'; sm.appendChild(box); }
+    show.filter(([x])=>!x.id).forEach(([x,i])=>opt(box,i,name(x))); };
+  const fillAll = () => { fillLoai(); fillChude(); fillBai(); };
+  fillAll();
+  sl.addEventListener('input', ()=>{ cfg.sLoai=sl.value; cfg.sChude=''; fillChude(); fillBai(); syncSample(); save(); });
+  sc.addEventListener('input', ()=>{ cfg.sChude=sc.value; fillBai(); syncSample(); save(); });
+  sm.addEventListener('input', ()=>{ if(sm.value!=='') useSample(SAMPLES[+sm.value]); });
+  bindSamples(fillAll);
+}
+
+/* ===== Sửa / thêm bài mẫu ===== */
+const SMP = {ref: null, ed: null, first: '', ask: false, gone: new Map(), fill: null};
+const smpKey = x => x.orig || x.id || x.ten;
+const smpFind = k => SAMPLES.find(x=>smpKey(x)===k);
+const smpIdx = () => { const t = cfg.text.trim(), s = cfg.smp; let i = -1;
+  if(s && s.text.trim()===t) i = SAMPLES.findIndex(x=>x.ten===s.ten && x.text.trim()===t);
+  return i>=0 ? i : SAMPLES.findIndex(x=>x.text.trim()===t); };
+function useSample(x){
+  cfg.text = x.text; cfg.smp = x.id || x.orig ? {loai: x.loai, chude: x.chude, ten: x.ten, text: x.text, id: x.id||x.orig, dh: x.dh||(x.orig && DOC_HIEU[x.orig])||null} : null;
+  $('text').value = cfg.text; SMP.ref = smpKey(x); schedule();
+}
+/* Cập nhật ô chọn và các nút theo nội dung đang viết */
+function syncSample(){
+  if(cfg.kind!=='text') return;
+  const i = smpIdx(), x = SAMPLES[i], sm = $('sample');
+  sm.value = x && [...sm.options].some(o=>o.value===String(i)) ? String(i) : '';
+  if(x) SMP.ref = smpKey(x);
+  $('smpEdit').hidden = !x;
+  const has = !!cfg.text.trim(), r = !x && SMP.ref && smpFind(SMP.ref), W = t => new Set(t.toLowerCase().split(/[^\p{L}\d]+/u).filter(Boolean));
+  let near = false; if(r){ const A = W(r.text), B = W(cfg.text); let n = 0; A.forEach(w=>{ if(B.has(w)) n++; }); near = n/Math.max(A.size,B.size,1) >= .5; }
+  $('smpBar').hidden = !!x || !has; $('smpUpd').hidden = !near; if(near) $('smpUpd').textContent = `Lưu chỗ vừa sửa vào bài “${r.ten}”`;
+  $('smpSave').textContent = near ? 'Lưu thành bài khác' : 'Lưu vào thư viện';
+  const st = smpStore(), n = SAMPLES.filter(y=>y.id || y.orig).length; $('smpMine').hidden = !n; $('smpMine').textContent = `Bài đã thêm, đã sửa (${n})`;
+}
+function smpChanged(){ PLAN_CACHE.clear(); SMP.fill(); syncSample(); $('hkText').textContent = `${SAMPLES.length} bài có sẵn hoặc tự gõ`; updateSummaries(); }
+const edVal = () => JSON.stringify([$('edText').value,$('edTen').value,$('edLoai').value,$('edLoai2').value,$('edChu').value,$('edChu2').value,$('edQ').value,...[...document.querySelectorAll('.edOp')].map(o=>o.value),document.querySelector('[name=edOk]:checked')?.value]);
+function openEditor(x, draft, back){
+  const d = {loai: 'Câu ngắn cho bé', chude: '', ten: '', text: '', ...(x||{}), ...(draft||{})}, dh = x && (x.dh || DOC_HIEU[x.orig || (x.id ? '' : x.ten)]);
+  SMP.ed = {key: x ? smpKey(x) : null, back}; SMP.ask = false;
+  $('edT').textContent = x ? 'Sửa bài' : 'Thêm bài mới'; $('edText').value = d.text; $('edTen').value = d.ten; $('edErr').textContent = '';
+  const fill = (el, el2, list, v, neu) => { el.innerHTML = ''; list.forEach(t=>el.add(new Option(t,t))); el.add(new Option(neu,'@new')); el.value = list.includes(v) ? v : (v ? '@new' : list[0]); el2.value = list.includes(v) ? '' : v; el2.hidden = el.value!=='@new'; };
+  const uniq = k => [...new Set([...SAMPLE_BASE, ...SAMPLES].map(y=>y[k]))];
+  fill($('edLoai'), $('edLoai2'), uniq('loai'), d.loai, 'Loại khác…'); fill($('edChu'), $('edChu2'), uniq('chude'), d.chude, 'Chủ đề khác…');
+  $('edQ').value = dh ? dh.q : ''; $('edDh').open = false;
+  [...document.querySelectorAll('.edOp')].forEach((o,i)=>{ o.value = dh && dh.opts[i] ? dh.opts[i].label : ''; });
+  document.querySelectorAll('[name=edOk]').forEach((o,i)=>{ o.checked = !!(dh && dh.opts[i] && dh.opts[i].ok); });
+  const del = $('edDel'); del.hidden = !x || !(x.id || x.orig); del.textContent = x && x.orig ? 'Trả về bản gốc' : 'Xoá bài';
+  $('edNo').textContent = 'Huỷ';
+  SMP.first = draft ? '' : edVal(); $('edBox').showModal(); $('edText').focus({preventScroll: true}); $('edText').setSelectionRange(0,0); $('edBox').querySelector('.in').scrollTop = 0;
+}
+function closeEditor(force){
+  if(!force && !SMP.ask && SMP.first!==edVal()){ SMP.ask = true; $('edErr').textContent = 'Bài chưa được lưu. Bấm lần nữa để bỏ các thay đổi.'; $('edNo').textContent = 'Bỏ thay đổi'; return; }
+  $('edBox').close(); if(SMP.ed.back) openManager();
+}
+function saveEditor(){
+  const bad = (m, el) => { $('edErr').textContent = m; if(el){ if($('edDh').contains(el)) $('edDh').open = true; el.focus(); } };
+  const one = t => t.replace(/\s+/g,' ').trim(), text = $('edText').value.split('\n').map(l=>l.replace(/[ \t]+/g,' ').trim()).join('\n').trim();
+  if(!text) return bad('Hãy gõ nội dung bài.', $('edText'));
+  let first = one(text.split('\n')[0]).replace(/[,.;:!?]+$/,''); if(first.length>40) first = first.slice(0,40).replace(/\s\S*$/,'') + '…';
+  const ten = one($('edTen').value) || first;
+  const pick = (a,b) => a.value==='@new' ? one(b.value) : a.value, loai = pick($('edLoai'),$('edLoai2')), chude = pick($('edChu'),$('edChu2'));
+  if(!loai) return bad('Hãy đặt tên cho loại mới.', $('edLoai2')); if(!chude) return bad('Hãy đặt tên cho chủ đề mới.', $('edChu2'));
+  const key = SMP.ed.key, rest = SAMPLES.filter(x=>smpKey(x)!==key);
+  if(rest.some(x=>x.ten.toLowerCase()===ten.toLowerCase()) || SAMPLE_BASE.some(x=>x.ten!==key && x.ten.toLowerCase()===ten.toLowerCase())) return bad(`Đã có bài tên “${ten}”. Hãy đặt tên khác.`, $('edTen'));
+  const dup = rest.find(x=>x.text.trim()===text); if(dup) return bad(`Nội dung giống hệt bài “${dup.ten}” đã có.`, $('edText'));
+  const san = t => one(t.replace(/[|;✓]/g,',')), q = san($('edQ').value), ok = +(document.querySelector('[name=edOk]:checked')?.value ?? -1);
+  const ops = [...document.querySelectorAll('.edOp')].map((o,i)=>({label: san(o.value), ok: i===ok})).filter(o=>o.label); let dh = null;
+  if(q || ops.length){
+    if(!q) return bad('Hãy gõ câu hỏi đọc hiểu, hoặc xoá hết các lựa chọn.', $('edQ'));
+    if(ops.length<2) return bad('Câu hỏi cần ít nhất 2 lựa chọn.', document.querySelector('.edOp'));
+    if(!ops.some(o=>o.ok)) return bad('Hãy đánh dấu đáp án đúng.', document.querySelector('[name=edOk]'));
+    dh = {q, opts: ops};
+  }
+  const st = smpStore(), old = key && smpFind(key), rec = {loai, chude, ten, text, dh, updated: Date.now()}, using = old && smpIdx()>=0 && smpKey(SAMPLES[smpIdx()])===key;
+  let nk = key;
+  if(!old){ nk = uid('s'); st.add.push({id: nk, ...rec}); }
+  else if(old.id && !old.id.startsWith('e:')) st.add = st.add.map(a=>a.id===key ? {id: key, ...rec} : a);
+  else { const k = old.id ? old.id.slice(2) : key, b = SAMPLE_BASE.find(x=>x.ten===k);
+    if(b && b.ten===ten && b.text.trim()===text && b.loai===loai && b.chude===chude && dhSame(dh, DOC_HIEU[k])) delete st.edit[k];
+    else st.edit[k] = {...rec, dh: dhSame(dh, DOC_HIEU[k]) ? null : dh}; }
+  try{ smpWrite(st); }catch(e){ return bad('Không lưu được: bộ nhớ trình duyệt đã đầy.'); }
+  const back = SMP.ed.back; $('edBox').close(); SMP.ref = nk; cfg.sChude = ''; if(cfg.sLoai!=='@mine' && cfg.sLoai!==loai) cfg.sLoai = '';
+  smpChanged(); const now = smpFind(nk);
+  if(now && (!back || using)) useSample(now);
+  if(back) openManager(); else toast(old ? `Đã sửa bài “${ten}” trong thư viện.` : `Đã thêm bài “${ten}” vào Bài của tôi.`);
+}
+/* Xoá bài đã thêm, hoặc trả bài gốc về như cũ. Trả lại hàm để lấy lại. */
+function smpRemove(key){
+  const st = smpStore(), x = smpFind(key); if(!x) return null;
+  const isAdd = x.id && !x.id.startsWith('e:'), k = isAdd ? x.id : x.orig || x.id.slice(2), at = st.add.findIndex(a=>a.id===k), was = isAdd ? st.add[at] : st.edit[k];
+  const using = smpIdx()>=0 && smpKey(SAMPLES[smpIdx()])===key;
+  if(isAdd) st.add.splice(at,1); else delete st.edit[k];
+  smpWrite(st); smpChanged(); if(using && x.orig) useSample(smpFind(x.orig));
+  return () => { const s2 = smpStore(); if(isAdd) s2.add.splice(at,0,was); else s2.edit[k] = was; smpWrite(s2); smpChanged(); if(using) useSample(smpFind(key)); };
+}
+function openManager(){ renderManager(); if(!$('mgBox').open){ $('mgShare').open = false; $('mgBox').showModal(); } }
+function renderManager(){
+  const L = SAMPLES.filter(x=>x.id || x.orig);
+  $('mgList').innerHTML = L.map(x=>`<div class="it" data-k="${esc(smpKey(x))}"><div><b>${esc(x.ten)}</b><small>${esc(x.loai)}, ${esc(x.chude)}${x.orig ? ', đã sửa từ bài có sẵn' : ''}</small></div><button class="lnk" data-m="ed">Sửa</button><button class="lnk red" data-m="rm">${x.orig ? 'Trả về bản gốc' : 'Xoá'}</button></div>`).join('')
+    + [...SMP.gone].map(([k,g])=>`<div class="it" data-k="${esc(k)}"><div>${g.orig ? 'Đã trả về bản gốc' : 'Đã xoá'}: ${esc(g.ten)}</div><button class="lnk" data-m="undo">Lấy lại</button></div>`).join('') || '<p class="hint">Chưa có bài nào.</p>';
+  $('mgCode').value = smpCode(); $('mgShare').hidden = !L.length;
+}
+/* Đoạn mã theo đúng mẫu của data/thu-vien.js */
+function smpCode(){
+  const q = t => "'" + t.replace(/\\/g,'\\\\').replace(/'/g,"\\'") + "'", bt = t => '`' + t.replace(/\\/g,'\\\\').replace(/`/g,'\\`').replace(/\$\{/g,'\\${') + '`';
+  const row = x => `  {loai:${q(x.loai)}, chude:${q(x.chude)}, ten:${q(x.ten)}, text:${bt(x.text)}},`, out = [];
+  const dl = (x, d) => `${x.ten.replace(/\|/g,',')} | ${d.q} | ${d.opts.map(o=>o.label+(o.ok?' ✓':'')).join(' ; ')}`.replace(/\\/g,'\\\\').replace(/`/g,"'").replace(/\$\{/g,'$ {');
+  const add = SAMPLES.filter(x=>x.id), ed = SAMPLES.filter(x=>x.orig);
+  if(add.length) out.push('/* THÊM vào cuối danh sách SAMPLES, ngay trước dấu ]; */\n' + add.map(row).join('\n'));
+  ed.forEach(x=>out.push(`/* THAY cho bài ${q(x.orig).replace(/\*\//g,'')} trong SAMPLES */\n` + row(x)));
+  const d1 = add.filter(x=>x.dh); if(d1.length) out.push('/* THÊM vào cuối DOC_HIEU_DATA, ngay trước dấu `; */\n' + d1.map(x=>dl(x,x.dh)).join('\n'));
+  ed.forEach(x=>{ const d = x.dh || (x.ten!==x.orig && DOC_HIEU[x.orig]); if(d) out.push(`/* ${DOC_HIEU[x.orig] ? 'THAY dòng bắt đầu bằng ' + q(x.orig).replace(/\*\//g,'') + ' trong' : 'THÊM vào cuối'} DOC_HIEU_DATA */\n` + dl(x,d)); });
+  return out.join('\n\n');
+}
+function bindSamples(fill){
+  SMP.fill = fill;
+  $('smpEdit').onclick = ()=>openEditor(SAMPLES[smpIdx()]);
+  $('smpAdd').onclick = ()=>openEditor(null); $('smpMine').onclick = ()=>{ SMP.gone.clear(); openManager(); };
+  $('smpUpd').onclick = ()=>openEditor(smpFind(SMP.ref), {text: cfg.text}); $('smpSave').onclick = ()=>openEditor(null, {text: cfg.text});
+  $('edLoai').onchange = ()=>{ $('edLoai2').hidden = $('edLoai').value!=='@new'; if(!$('edLoai2').hidden) $('edLoai2').focus(); };
+  $('edChu').onchange = ()=>{ $('edChu2').hidden = $('edChu').value!=='@new'; if(!$('edChu2').hidden) $('edChu2').focus(); };
+  $('edBox').addEventListener('input', ()=>{ SMP.ask = false; $('edErr').textContent = ''; $('edNo').textContent = 'Huỷ'; });
+  $('edBox').addEventListener('cancel', e=>{ e.preventDefault(); closeEditor(); });
+  $('edNo').onclick = ()=>closeEditor(); $('edOk').onclick = saveEditor;
+  $('edDel').onclick = ()=>{ const x = smpFind(SMP.ed.key), back = SMP.ed.back, undo = smpRemove(SMP.ed.key); $('edBox').close();
+    if(back){ SMP.gone.set(smpKey(x), {ten: x.ten, orig: x.orig, undo}); openManager(); }
+    else toast(x.orig ? `Bài “${x.orig}” đã về bản gốc.` : `Đã xoá bài “${x.ten}”.`, {label: 'Lấy lại', fn: undo}); };
+  $('mgNo').onclick = ()=>$('mgBox').close(); $('mgAdd').onclick = ()=>{ $('mgBox').close(); openEditor(null, null, true); };
+  $('mgList').addEventListener('click', e=>{ const m = e.target.closest('[data-m]')?.dataset.m, k = e.target.closest('.it')?.dataset.k; if(!m) return;
+    if(m==='ed'){ $('mgBox').close(); openEditor(smpFind(k), null, true); return; }
+    if(m==='rm'){ const x = smpFind(k); SMP.gone.set(k, {ten: x.ten, orig: x.orig, undo: smpRemove(k)}); } else { const g = SMP.gone.get(k); SMP.gone.delete(k); g.undo(); }
+    renderManager(); });
+  $('mgCopy').onclick = async ()=>{ const t = $('mgCode'); let ok = false; try{ await navigator.clipboard.writeText(t.value); ok = true; }catch(e){ t.focus(); t.select(); try{ ok = document.execCommand('copy'); }catch(_){} }
+    $('mgCopy').textContent = ok ? 'Đã chép' : 'Hãy bấm Ctrl+C'; setTimeout(()=>{ $('mgCopy').textContent = 'Chép'; }, 2500); };
+  // phím tắt của phiếu không chạy khi đang mở hộp này (Ctrl+Z vẫn là hoàn tác chữ đang gõ)
+  for(const d of [$('edBox'), $('mgBox')]) d.addEventListener('keydown', e=>{ e.stopPropagation(); if((e.ctrlKey||e.metaKey) && e.key.toLowerCase()==='s'){ e.preventDefault(); if(d.id==='edBox') saveEditor(); } });
+  window.addEventListener('storage', e=>{ if(e.key===SMP_KEY){ smpApply(); smpChanged(); } });
+  syncSample();
 }
 
 /* ===================== TRANG ĐẦU & BÀN SOẠN 4 BƯỚC ===================== */
@@ -3614,6 +3816,7 @@ function updateSummaries(){
     let t=''; try{ t = f() || ''; }catch(e){}
     el.textContent = t; el.title = t;
   });
+  if(SMP.fill) syncSample();
 }
 /* ===== Thu gọn / mở rộng các mục ===== */
 function bindCollapse(){
